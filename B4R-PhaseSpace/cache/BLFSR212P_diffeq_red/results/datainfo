@@ -1,0 +1,12 @@
+{{BL[BLFSR212P, {1, 0, 1, 0, 1}], BL[BLFSR212P, {0, 1, 0, 1, 1}], 
+  BL[BLFSR212P, {1, 0, 1, 0, 2}], BL[BLFSR212P, {1, 1, 1, 1, 0}], 
+  BL[BLFSR212P, {1, 1, 1, 0, 1}], BL[BLFSR212P, {1, 1, 0, 1, 1}], 
+  BL[BLFSR212P, {1, 0, 1, 1, 1}], BL[BLFSR212P, {0, 1, 1, 1, 1}], 
+  BL[BLFSR212P, {1, 2, 1, 1, 0}], BL[BLFSR212P, {1, 1, 1, 2, 0}], 
+  BL[BLFSR212P, {1, 1, 1, 1, 1}], BLInternalUS[2], BLInternalUS[1]}, 
+ {BLInternalEX[1], BLInternalEX[2]}, {BL[BLFSR212P, {1, 1, 0, 1, 1}], 
+  BL[BLFSR212P, {1, 0, 1, 1, 1}], BL[BLFSR212P, {0, 1, 1, 1, 1}], 
+  BL[BLFSR212P, {0, 1, 0, 1, 1}]}, {BL[BLFSR212P, {1, 1, 1, 1, 1}], 
+  BL[BLFSR212P, {1, 1, 1, 1, 0}], BL[BLFSR212P, {1, 1, 1, 0, 1}], 
+  BL[BLFSR212P, {1, 0, 1, 0, 1}]}, {{2}, {2}, {2}, {1}, {2}, {2}, {2}, {2}, 
+  {1}, {1}, {1, 2}, {2}, {1}, {1}, {2}}}

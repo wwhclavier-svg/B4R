@@ -70,4 +70,19 @@ Print["    T = c1*J1 + c2*J2 with J1~1 (tadpole), J2~const + sqrt(delta)"];
 Print["    c*J ~ (a1+a2) delta^-2 + ...  analytic to order alpha_T=-3/2"];
 Print["    ==> a1 + a2 = 0.   BLReduce actual: c1 = -c2 = 2/((s-4)^2 s)  OK"];
 
+(* ---- SR212: 2-loop (L=2) via "Feynman" input ---- *)
+Print["\n== SR212 (2-loop, massless 2-point), L=2 =="];
+Us = z1 z2 + z2 z3 + z3 z1; Fs = s z1 z2 z3;
+ts = TargetSingularity[{a, b, c}, {}, s, 0, {1, 1, 1}, "Feynman" -> {Us, Fs}, "L" -> 2];
+Print["  sunset s=0: ", ts["Type"], "  alphaT=", ts["alphaT"], "   (expect d-3 = 1)"];
+ts = TargetSingularity[{a, b, c}, {}, s, 1, {1, 1, 1}, "Feynman" -> {Us, Fs}, "L" -> 2];
+Print["  sunset s=1: ", ts["Type"], "  (expect regular)"];
+Udb = (z1 + z2) (z3 + z4); Fdb = -s (z1 z2 (z3 + z4) + z3 z4 (z1 + z2));
+ts = TargetSingularity[{a, b, c, d}, {}, s, 0, {1, 1, 1, 1}, "Feynman" -> {Udb, Fdb}, "L" -> 2];
+Print["  double-bubble s=0: ", ts["Type"], "  alphaT=", ts["alphaT"], "   (expect d-4 = 0)"];
+(* massive sunrise: interior-critical branch *)
+UsM = Us; FsM = -s z1 z2 z3 + Us (z1 + z2 + z3);
+ts = TargetSingularity[{a, b, c}, {}, s, 9, {1, 1, 1}, "Feynman" -> {UsM, FsM}, "L" -> 2];
+Print["  massive sunrise s=9m^2: ", ts["Type"], "  alphaT=", ts["alphaT"], "   (expect d-2 = 2)"];
+
 Print["[TestTargetSingularity] ALL DONE"];

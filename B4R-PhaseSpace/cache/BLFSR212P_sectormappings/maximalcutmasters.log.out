@@ -1,0 +1,28 @@
+CalcLoop: a tool for automated multiloop calculation in quantum field theory.
+Version 2022/07/10.
+Number of defined symbols=45. Please see ?CalcLoop`* for help.
+"BladeIBP: a package for generating IBP, LI and Symmetry relations."
+
+FrontEndObject::notavail: A front end is not available; certain operations require a front end.
+Number of Families = 1. Number of Sectors = 4.
+"24 zero sectors found, 8 nonzero sectors found."
+"4 unique sectors found, 4 mapped sectors found, 0 extmapped sectors found."
+"0 subgraph-unique sectors found, 0 subgraph-mapped sectors found"
+"From remote kernel:"
+"{1, 1, 1, 0, 1}\" done in: \"0.150929`5.630317688075535\"s.\"\n"
+"From remote kernel:"
+"{0, 1, 0, 1, 1}\" done in: \"0.154754`5.6411868767485585\"s.\"\n"
+"From remote kernel:"
+"{1, 1, 1, 1, 1}\" done in: \"0.158584`5.651804361457152\"s.\"\n"
+"From remote kernel:"
+"{1, 1, 1, 1, 0}\" done in: \"0.172471`5.688261074941409\"s.\"\n"
+"From remote kernel:"
+"{1, 1, 0, 1, 1}\" done in: \"0.198443`5.749180777439628\"s.\"\n"
+"From remote kernel:"
+"{0, 1, 1, 1, 1}\" done in: \"0.184561`5.717684928137016\"s.\"\n"
+"From remote kernel:"
+"{1, 0, 1, 0, 1}\" done in: \"0.171467`5.685725542965533\"s.\"\n"
+"From remote kernel:"
+"{1, 0, 1, 1, 1}\" done in: \"0.181506`5.710435979473181\"s.\"\n"
+"fast determineMI done in: "1.891183`6.728278548805756
+"# rawmasters(nomap): "3", # rawmasters: "2

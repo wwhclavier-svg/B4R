@@ -84,9 +84,9 @@ FirstOrder[e_] := Module[{m, c},
     {0, 0}
 ];
 
-(* scaling data at critical point zs: {B, D, g, m, q} *)
-ScalingData[F0_, F1s_, vars_, zs_, nu_List] := Module[{
-    n = Length[vars], B, sub, F0e, F1e, om, oq, Dsc, g
+(* scaling data at critical point zs: {B, D, g, gU, m, q} *)
+ScalingData[F0_, F1s_, U0_, vars_, zs_, nu_List, nuExpU_] := Module[{
+    n = Length[vars], B, sub, F0e, F1e, Ue, om, oq, ou, Dsc, g, gU
   },
     B = Select[Range[n], Abs[zs[[#]]] < 10^-6 &];
     If[B === {},
@@ -102,28 +102,45 @@ ScalingData[F0_, F1s_, vars_, zs_, nu_List] := Module[{
     ];
     F0e = F0 /. sub;
     F1e = F1s /. sub;
-    om = FirstOrder[F0e]; oq = FirstOrder[F1e];
-    <|"B" -> B, "D" -> Dsc, "g" -> g, "m" -> om[[1]], "mCoef" -> om[[2]],
-      "q" -> oq[[1]], "qCoef" -> oq[[2]]|>
+    Ue = U0 /. sub;
+    om = FirstOrder[F0e]; oq = FirstOrder[F1e]; ou = FirstOrder[Ue];
+    (* U^(nu-(L+1)d/2) contributes eps^(u_order * nuExpU) *)
+    gU = If[U0 === None, 0, ou[[1]] * nuExpU];
+    <|"B" -> B, "D" -> Dsc, "g" -> g, "gU" -> gU, "m" -> om[[1]],
+      "mCoef" -> om[[2]], "q" -> oq[[1]], "qCoef" -> oq[[2]]|>
 ];
 
-Options[TargetSingularity] = {"d" -> 4, "Verbose" -> False, "Cons" -> {}};
+(* map user-supplied z-symbols (z1, z2 or any z[k]) onto the package z[a] *)
+zMapRules := Join[
+    {h_[k_Integer] /; SymbolName[h] === "z" :> z[k]},
+    Table[ToExpression["z" <> ToString[k]] -> z[k], {k, 1, 16}]
+];
+
+Options[TargetSingularity] = {"d" -> 4, "Verbose" -> False, "Cons" -> {},
+    "L" -> 1, "Feynman" -> None};
 
 TargetSingularity[pd_List, sprule_List, svar_Symbol, s0_, nu_List,
     opts:OptionsPattern[]] := Module[{
     n = Length[pd], U, F, F1, vars, crit, sd, alpha, d = OptionValue["d"],
-    lmb, F0, F1s, p = Total[nu] - OptionValue["d"]/2, verbose = OptionValue["Verbose"],
-    cons = OptionValue["Cons"], pd2
+    lmb, F0, F1s, p, verbose = OptionValue["Verbose"],
+    cons = OptionValue["Cons"], pd2, L = OptionValue["L"],
+    feynman = OptionValue["Feynman"], nuExpU
   },
-    (* apply momentum conservation to the propagators first, so that only
-       the scalar products present in sprule appear in the Symanzik F *)
-    pd2 = If[cons === {}, pd, Expand[pd /. cons]];
-    lmb = LoopMomentum[pd2, sprule];
-    If[lmb === None,
-        Return[<|"s0" -> s0, "Type" -> "error", "alphaT" -> 0,
-            "Note" -> "cannot identify loop momentum"|>]
+    p = Total[nu] - L*d/2;
+    nuExpU = Total[nu] - (L + 1)*d/2;
+    (* Feynman input: explicit {U, F} skips the 1-loop Symanzik construction *)
+    If[feynman =!= None && ListQ[feynman] && Length[feynman] == 2,
+        {U, F} = {feynman[[1]], feynman[[2]]} /. zMapRules;
+    ,
+        (* apply momentum conservation to the propagators first *)
+        pd2 = If[cons === {}, pd, Expand[pd /. cons]];
+        lmb = LoopMomentum[pd2, sprule];
+        If[lmb === None,
+            Return[<|"s0" -> s0, "Type" -> "error", "alphaT" -> 0,
+                "Note" -> "cannot identify loop momentum"|>]
+        ];
+        {U, F} = Symanzik1Loop[pd2, sprule, lmb];
     ];
-    {U, F} = Symanzik1Loop[pd2, sprule, lmb];
     F1 = SimplexReduce[F, n];
     vars = Table[z[a], {a, 1, n - 1}];
 
@@ -131,33 +148,41 @@ TargetSingularity[pd_List, sprule_List, svar_Symbol, s0_, nu_List,
     If[Simplify[F1 /. svar -> s0] === 0,
         Return[<|"s0" -> s0, "Type" -> "degenerate",
             "alphaT" -> -p,
-            "Note" -> "massless pseudo-threshold; endpoint corrections unsupported"|>]
+            "Note" -> "massless pseudo-threshold; alpha = -(nu - L d/2), endpoint corrections unsupported"|>]
     ];
 
     F0 = F1 /. svar -> s0;
     F1s = Simplify[-D[F1, svar]];
     crit = CriticalPoints[F0, vars];
+    (* Landau points: F0 = 0 AND gradient = 0 (allow complex pinches on the
+       real axis by keeping Re[z] >= 0); drop stationary points with F0 != 0 *)
     crit = DeleteDuplicates[Select[crit,
-        (And @@ Thread[# >= -10^-6]) && (Total[#] <= 1 + 10^-6) &]];
+        (Abs[F0 /. Thread[vars -> #]] < 10^-6) &&
+        (And @@ Thread[Re[#] >= -10^-6]) && (Total[Re[#]] <= 1 + 10^-6) &]];
     If[crit === {},
         Return[<|"s0" -> s0, "Type" -> "regular", "alphaT" -> 0,
             "Note" -> "no Landau point at s0"|>]
     ];
 
     (* take the first critical point with a genuine F0 zero *)
-    sd = ScalingData[F0, F1s, vars, crit[[1]], nu];
+    sd = ScalingData[F0, F1s, If[feynman =!= None, SimplexReduce[U, n], None],
+        vars, crit[[1]], nu, nuExpU];
     If[sd["m"] === 0 || sd["m"] <= sd["q"],
-        Return[<|"s0" -> s0, "Type" -> "unsupported", "alphaT" -> 0,
-            "Note" -> "m=" <> ToString[sd["m"]] <> " q=" <> ToString[sd["q"]] <> " scaling inconclusive"|>]
+        (* m <= q: delta enters at the same or slower rate than eps, so the
+           critical point produces no power-law singularity in s *)
+        Return[<|"s0" -> s0, "Type" -> "regular", "alphaT" -> 0,
+            "Note" -> "critical point with m=" <> ToString[sd["m"]] <>
+                " q=" <> ToString[sd["q"]] <> ": no power-law singularity in s"|>]
     ];
-    alpha = (sd["D"] + sd["g"] - sd["m"] * p)/(sd["m"] - sd["q"]);
+    alpha = (sd["D"] + sd["gU"] + sd["g"] - sd["m"] * p)/(sd["m"] - sd["q"]);
 
     If[verbose, Print["  [TS] zStar=", crit[[1]], " B=", sd["B"],
-        " D=", sd["D"], " g=", sd["g"], " m=", sd["m"], " q=", sd["q"]]];
+        " D=", sd["D"], " g=", sd["g"], " gU=", sd["gU"],
+        " m=", sd["m"], " q=", sd["q"]]];
 
     <|"s0" -> s0, "Type" -> If[sd["B"] === {}, "interior-critical", "boundary-critical"],
       "m" -> sd["m"], "q" -> sd["q"], "zStar" -> crit[[1]], "B" -> sd["B"],
-      "alphaT" -> Simplify[alpha], "d" -> d|>
+      "alphaT" -> Simplify[alpha], "d" -> d, "L" -> L|>
 ];
 
 End[]

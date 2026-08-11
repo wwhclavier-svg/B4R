@@ -260,6 +260,8 @@ d=6（eps=−1）时，j[1,1,1,2]、j[2,1,1,1] 的约化系数**整体发散**�
 | Tri d=6 | {0} | s1=0 (λ={1,0}) | 1 / 1 | **`c_{2,0,1}=0`**（R 对角） | `c_{i,0,1}/s1 + p_{i,0}+p_{i,1}s1`，自由 5 |
 | Tri j[1,1,1] | {0} | —（s1=8 ∉ 候选集） | — | 表观极点（J 降秩 ⟹ 留数消去，§3.3/§6.6） | 系数 `2(d−3)/((s1−8)(4−d))`，极点只在 s1=8 |
 | Box d=4 | {0, ½, ⅔, 1, 2} | **无**（全 physical） | — | —（c 的极点为表观极点：`J(s_a)` 降秩 ⟹ 留数消去 `c^{(−1)}·J(s_a)=0`，§4.3 补充） | 纯多项式 `p_{i,0}`，自由 5 |
+| SR212 d=4 | {0} | s=0 (λ={1,0}) | 1 / 1 | **`c_{2,0,1}=0`**（db 分量无 1 阶） | `c_{1,0,1}/s + p_{i,0}+p_{i,1}s`，自由 5 |
+| SR212 d=6 | {0} | s=0 (λ={3,2}) | 3 / 5 | **`c_{2,0,3}=0`**（db 分量最高 2 阶） | `Σ_{k≤λᵢ}c_{i,0,k}/s^k + Σ_{m≤3}p_{i,m}s^m`，自由 13 |
 | Box d=6 | 同上 | **无** | — | — | 纯多项式 `p_{i,0}+p_{i,1}s`，自由 10 |
 
 ### 5.2 验证结论（跨例）
@@ -283,8 +285,9 @@ d=6（eps=−1）时，j[1,1,1,2]、j[2,1,1,1] 的约化系数**整体发散**�
 | `PedagogTri.wl` | Tri 例子驱动（用缓存 DE + 已知约化） |
 | `PedagogBoxBlade.wl` | Box 例子驱动（Blade DE + 流水线 + BLReduce 交叉验证） |
 | `ProbeBladeBox2.wl` | Blade 四点族 DE 可用性探针（运动学约定） |
-| `TargetSingularity.wl` | **解析版目标奇异阶提取**（§6.6，零数值求值） |
-| `TestTargetSingularity.wl` | TargetSingularity 校准套件（bub11/bub00/bub10/Tri/Box） |
+| `TargetSingularity.wl` | **解析版目标奇异阶提取**（§6.6/§7.4，零数值求值；`"L"`/`"Feynman"` 选项支持 L 圈） |
+| `TestTargetSingularity.wl` | TargetSingularity 校准套件（bub11/bub00/bub10/Tri/Box/SR212） |
+| `SR212Bootstrap.wl` | SR212（2-loop）端到端驱动：Blade DE + 流水线 + BLReduce 交叉验证 |
 
 ---
 
@@ -371,3 +374,62 @@ $$\text{c 的极点集} \subseteq \text{T 的 Landau 集} \subseteq \text{族的
 
 **约束落地演示（bub11 j[1,3] 于 s=4）**：α_T = −3/2 ⟹ `c·J` 奇异阶 = −3/2 ⟹ 2 阶系数必须组合相消：
 `c·J ~ (a₁+a₂)δ⁻² + (b₁+b₂)δ⁻³ᐟ² + …`，要求 `a₁+a₂ = 0`。BLReduce 实测 `c₁ = 2/((s−4)²s) = −c₂` **精确满足**——纯 spurious 分析（该点 physical）看不到这个关系，是 α_T 输入触发的 physical 点线性约束（§6.2 落地）。
+
+---
+
+## 7. SR212：首个 2-loop 端到端 bootstrap（2026-08-11）
+
+> 无质量 2-loop 2 点（sunrise 型），PD = `{l1², (l1+p1)², l2², (l2+p1)², (l1+l2+p1)²}`，s=p1²。
+> 驱动：`SR212Bootstrap.wl`（Blade DE + 流水线 + BLReduce 交叉验证）。
+> 意义：把 §1–§6 的全部机制（DE → 候选集 → spurious 分类 → K_a/V_a → 拟设 → 真系数验证）第一次跑在 2-loop 族上。
+
+### 7.1 DE（Blade）与标度互证
+
+Blade `BLDifferentialEquation` 给出 N=2 主积分 `{j[1,0,1,0,1] (sunset), j[1,1,1,1,0] (double-bubble)}`，DE：
+
+$$A(s)=\begin{pmatrix}\dfrac{d-3}{s}&0\\[2pt]0&\dfrac{d-4}{s}\end{pmatrix}$$
+
+**与 TargetSingularity 退化公式互证**：无质量 sunset ∝ `s^{d−3}`、double-bubble ∝ `s^{d−4}`（§6.6/§7.4 的 α = −(Σν−Ld/2)），DE 对角元正是它们的标度导数——两个独立工具（Blade 约化后端 vs 费曼参数缩放）给出同一结果。
+
+### 7.2 奇点分析与拟设（候选集 {0}）
+
+| d | A | λ(s=0) | 类型 | K_a | dim V_a | d∞ | 自由参数 |
+|---|---|---|---|---|---|---|---|
+| 4 | diag(1/s, 0) | {1, 0} | spurious | 1 | 1 | 1 | 5 |
+| 6 | diag(3/s, 2/s) | {3, 2} | spurious | 3 | 5 | 3 | 13 |
+
+**d=4 拟设**（λ={1,0}，R 对角 ⟹ 分量式受迫为零）：
+
+$$c_1(s)=\frac{c_{1,0,1}}{s}+p_{1,0}+p_{1,1}s,\qquad c_2(s)=p_{2,0}+p_{2,1}s,\qquad \boxed{c_{2,0,1}=0}$$
+
+（double-bubble 分量 λ=0 ⟹ 无 1 阶系数；`dim V_a = 1` ✓）
+
+**d=6 拟设**（λ={3,2} ⟹ K_a = max λ = 3，逐分量界由 λ 决定）：
+
+$$c_1(s)=\sum_{k=1}^{3}\frac{c_{1,0,k}}{s^k}+\sum_{m=0}^{3}p_{1,m}s^m,\qquad c_2(s)=\sum_{k=1}^{2}\frac{c_{2,0,k}}{s^k}+\sum_{m=0}^{3}p_{2,m}s^m,\qquad \boxed{c_{2,0,3}=0}$$
+
+（db 分量 λ=2 ⟹ 最高 2 阶，3 阶系数受迫为零；`dim V_a = 3+2 = 5` ✓，自由 5+8=13 ✓）
+
+### 7.3 交叉验证（BLReduce，d=6 干净）
+
+顶角 j[1,1,1,1,1]（Status.md 记录可约）：
+
+| 系数 | d=6 | 极点 | 阶 ≤ K_a=3 | 增长 ≤ d∞=3 |
+|---|---|---|---|---|
+| c[sunset] | 40/s² | {0,2} | ✓ | −2 ✓ |
+| c[db] | −3/s | {0,1} | ✓ | −1 ✓ |
+
+d=4 顶角约化在 eps→0 发散（`ComplexInfinity`，ε 极点/临界维数），需 ε 展开——与 bub11 d=4 的 j[1,3] 同型（K_a 是"目标解析"时的界；目标自身奇异时用 §6.6 的 α_T 分层约束）。
+
+### 7.4 TargetSingularity 的 2-loop 推广（L 圈）
+
+`TargetSingularity` 新增 `"L"->L`（指数 `Ld/2`）与 `"Feynman"->{U,F}`（2-loop Symanzik 显式输入 + U 的 ε 贡献 gU）。SR212 验证：
+
+| 情形 | 类型 | α_T | 验证 |
+|---|---|---|---|
+| 无质量 sunset s=0 | degenerate | d−3（d=4: 1） | ∝ s^{d−3} ✓ |
+| 无质量 double-bubble s=0 | degenerate | d−4（d=4: 0） | ∝ s^{d−4} ✓ |
+| **有质量 sunrise 阈 s=9m²** | interior-critical (m=2,q=0) | **d−2**（d=4: 2） | 1-loop 有质量泡泡 (d−3)/2 交叉验证公式 ✓ |
+| 无质量 s≠0 / 阈下 | regular | 0 | L3 数值（d=3.5）斜率→0 ✓ |
+
+**边界发现**：(a) 有质量 double-bubble（乘积型 J=B²）在阈 s=4m² 处 F0 零集是**退化临界流形**（一维曲线），非孤立临界点——当前孤立点公式不适用，需流形型缩放；(b) α>0（如 sunrise 的 d−2）经 L3 确认为**次项零点型**（主导常数），与 bub11 j[1,1] 的 +1/2 同模式；(c) 修复 m≤q 角点误判（无幂律奇异 ⟹ regular）与 Feynman 输入的 z 符号映射。
