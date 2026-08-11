@@ -464,3 +464,17 @@ $$\dim V_a^{(m)} = \sum_{k\ge 1} \#\{i : \lambda_i \ge k - m\}\qquad(\text{截�
 | 全回归（bub11/bub00/bub10/Tri/Box/SR212） | 无破坏 | ALL DONE ✓ |
 
 **DB313（2-loop 无质量 Double Box，t=3 固定）评估**：FIRep 成功生成 7 边 U,F（U leafcount 76、F 239）。s=0 判 `regular`（无内部临界点）；F0 最小值扫描显示 s≈0..3 处接近零（候选迹象，边界/内部待细化定位）。**DB313 完整 α_T 计算已具备工具链**（FIRep U,F + TargetSingularity），候选 Landau 点定位与逐点 α_T 是下一步。
+
+### 7.6 DB313 交叉检验：DE 候选极点 vs 费曼参数 Landau（2026-08-11）
+
+Blade 生成 DB313 的 DE（`DB313DE.wl`，t=3 固定，**8 masters**，79s）：A(s) 8×8 的分母零点（IBP 行列式）= **候选 Landau 位置 {0, −3}**。
+
+**三方交叉检验一致**：
+
+| 来源 | 结果 |
+|---|---|
+| Blade DE（IBP 行列式） | s=0，s=−3（精确） |
+| 费曼参数扫描（FIRep U,F） | s=0 处 minF₀=2.4e−5（近零）；s<0 区间 minF₀ 全负（含 −3） |
+| `TargetSingularity`（corner 目标） | s=0 与 s=−3 均 **regular（α_T=0）** |
+
+**结论：DB313 与 Box 完全同型**——DE 候选点 {0, −3} 是 **IBP 行列式零点（J(s_a) 降秩）**，不是积分的实轴奇异（费曼参数 α=0、`TargetSingularity` regular）——约化系数的极点为表观极点（留数消去），s=−3 = −t 是 t 通道的割动量归零点（伪阈型）。工具链（FIRep U,F → 候选定位 → DE 交叉检验 → TargetSingularity 分类）在 2-loop 4 点族完整跑通。
