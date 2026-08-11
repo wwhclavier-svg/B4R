@@ -1,0 +1,4 @@
+{BLInternalUS[1], BLInternalUS[2], BLInternalUS[3], BLInternalUS[4], 
+ BLInternalUS[5], BL[BLFBox2, {0, 0, 1, 1}], BL[BLFBox2, {0, 1, 1, 0}], 
+ BL[BLFBox2, {1, 0, 0, 1}], BL[BLFBox2, {1, 1, 0, 0}], 
+ BL[BLFBox2, {1, 1, 1, 1}]}

@@ -1,0 +1,4 @@
+{BL[BLFBox2, {1, 0, 1, 0}], BL[BLFBox2, {0, 1, 0, 1}], 
+ BL[BLFBox2, {1, 0, 0, 0}], BL[BLFBox2, {0, 1, 0, 0}], 
+ BL[BLFBox2, {0, 0, 1, 0}], BL[BLFBox2, {0, 0, 0, 1}], 
+ BL[BLFBox2, {0, 0, 0, 0}]}
