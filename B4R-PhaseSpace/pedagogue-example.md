@@ -452,3 +452,15 @@ $$\dim V_a^{(m)} = \sum_{k\ge 1} \#\{i : \lambda_i \ge k - m\}\qquad(\text{截�
 **物理基尝试（Blade `BLPhysicalMasters`/`BLFactorizeMasters`，Box 族）**：
 - bubble 子扇区：物理基 = 原基（无表观极点）；
 - **box 顶扇区：物理基不可得**（CandidateDot=3、RecursionLimit=300 仍失败）——表观极点是 **IBP 行列式零点的固有结构，有限物理基无法消除**；需 ε-形式（无限阶变换）或接受表观极点走留数消去约束（§4.3/§6.6 路线）。这是"改基消除表观极点"的边界实例，与 L3/`TargetSingularity` 的结论互证。
+
+### 7.5 FIRep 接入与 DB313 评估（2026-08-11）
+
+**`TargetSingularity` 接入 FIRep**：新增 `"LoopMom"`/`"ExtMom"` 选项——提供后自动调用 `FIDev`FIRep`Private`SymanzikPolynomials`（圈-边矩阵行列式法）构造**任意 L 圈**的 U,F（生成树和/1-tree 和），无需手写。验证：
+
+| 族 | 模式 | 结果 |
+|---|---|---|
+| SR212 完整 5 边族 | LoopMom/ExtMom | 退化分支 α = 5−Σν（d=5）✓ |
+| 有质量 sunrise | LoopMom/ExtMom | 内部临界 α = d−2（与手写 U,F 一致）✓ |
+| 全回归（bub11/bub00/bub10/Tri/Box/SR212） | 无破坏 | ALL DONE ✓ |
+
+**DB313（2-loop 无质量 Double Box，t=3 固定）评估**：FIRep 成功生成 7 边 U,F（U leafcount 76、F 239）。s=0 判 `regular`（无内部临界点）；F0 最小值扫描显示 s≈0..3 处接近零（候选迹象，边界/内部待细化定位）。**DB313 完整 α_T 计算已具备工具链**（FIRep U,F + TargetSingularity），候选 Landau 点定位与逐点 α_T 是下一步。

@@ -117,14 +117,15 @@ zMapRules := Join[
 ];
 
 Options[TargetSingularity] = {"d" -> 4, "Verbose" -> False, "Cons" -> {},
-    "L" -> 1, "Feynman" -> None};
+    "L" -> 1, "Feynman" -> None, "LoopMom" -> {}, "ExtMom" -> {}};
 
 TargetSingularity[pd_List, sprule_List, svar_Symbol, s0_, nu_List,
     opts:OptionsPattern[]] := Module[{
     n = Length[pd], U, F, F1, vars, crit, sd, alpha, d = OptionValue["d"],
     lmb, F0, F1s, p, verbose = OptionValue["Verbose"],
     cons = OptionValue["Cons"], pd2, L = OptionValue["L"],
-    feynman = OptionValue["Feynman"], nuExpU
+    feynman = OptionValue["Feynman"], nuExpU,
+    loopmom = OptionValue["LoopMom"], extmom = OptionValue["ExtMom"], firepRes
   },
     p = Total[nu] - L*d/2;
     nuExpU = Total[nu] - (L + 1)*d/2;
@@ -132,14 +133,31 @@ TargetSingularity[pd_List, sprule_List, svar_Symbol, s0_, nu_List,
     If[feynman =!= None && ListQ[feynman] && Length[feynman] == 2,
         {U, F} = {feynman[[1]], feynman[[2]]} /. zMapRules;
     ,
-        (* apply momentum conservation to the propagators first *)
-        pd2 = If[cons === {}, pd, Expand[pd /. cons]];
-        lmb = LoopMomentum[pd2, sprule];
-        If[lmb === None,
-            Return[<|"s0" -> s0, "Type" -> "error", "alphaT" -> 0,
-                "Note" -> "cannot identify loop momentum"|>]
+        (* FIRep backend: construct {U, F} for any loop order from pd + loopmom + extmom *)
+        If[loopmom =!= {} && extmom =!= {},
+            Quiet[Needs["FIDev`FIRep`"]];
+            If[Length[DownValues[FIDev`FIRep`Private`SymanzikPolynomials]] > 0,
+                firepRes = FIDev`FIRep`Private`SymanzikPolynomials[
+                    pd, loopmom, extmom, sprule];
+                {U, F} = {firepRes[[1]], firepRes[[2]]} /. zMapRules /.
+                    {h_[k_Integer] /; SymbolName[h] === "x" :> z[k]};
+                U = Expand[U]; F = Expand[F];
+                If[verbose, Print["  [TS] FIRep U,F constructed (leafcount ",
+                    LeafCount[U], ", ", LeafCount[F], ")"]];
+            ,
+                Return[<|"s0" -> s0, "Type" -> "error", "alphaT" -> 0,
+                    "Note" -> "FIRep not loaded: Get FIDev first or pass \"Feynman\""|>]
+            ];
+        ,
+            (* apply momentum conservation to the propagators first *)
+            pd2 = If[cons === {}, pd, Expand[pd /. cons]];
+            lmb = LoopMomentum[pd2, sprule];
+            If[lmb === None,
+                Return[<|"s0" -> s0, "Type" -> "error", "alphaT" -> 0,
+                    "Note" -> "cannot identify loop momentum"|>]
+            ];
+            {U, F} = Symanzik1Loop[pd2, sprule, lmb];
         ];
-        {U, F} = Symanzik1Loop[pd2, sprule, lmb];
     ];
     F1 = SimplexReduce[F, n];
     vars = Table[z[a], {a, 1, n - 1}];
