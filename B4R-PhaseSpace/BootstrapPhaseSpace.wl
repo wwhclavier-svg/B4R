@@ -10,6 +10,7 @@ CandidateSingularities::usage = "CandidateSingularities[A, s] 用 cyclic vector 
 LocalExponents::usage = "LocalExponents[A, s, s0] 在 s=s0 处计算局部指数多重集。返回 {指数列表, 共振信息}。";
 FundamentalJet::usage = "FundamentalJet[A, s, s0, order] 在 s=s0 处计算基本解矩阵 S(s) 的 jet 到指定阶。";
 AdmissibleTailSpace::usage = "AdmissibleTailSpace[A, s, s0, Kmax] 计算可允 Laurent 尾的零空间。返回 {稳定阶 K_a, 可允空间基}。";
+TailSpaceAtOrder::usage = "TailSpaceAtOrder[A, s, s0, m, opts] 计算 V_a^(m): 目标奇异阶 ≤ m 时的可允尾空间 (V-滤过层)。m=0 即原始 V_a; m 增大删去 ℓ≤m 的 jet 消去行。仅 spurious 点 (W 解析)。";
 (* 2026-08-10 修复: InfinityDegreeBound 原为 Private 未导出 (文档列为公开接口),
    补 usage 导出。 *)
 InfinityDegreeBound::usage = "InfinityDegreeBound[A, s] 由 s=∞ 处局部指数给出约化系数多项式部分的次数上界 d∞。";
@@ -624,6 +625,74 @@ BootstrapSummary[ansatz_Association] := Module[{
     Print["\nAnsatz form: c_i(s) = Σ_{pole} Σ_{k=1}^{K_pole}
       c_{i,pole,k}/(s-pole)^k + Σ_{m=0}^{d∞} p_{i,m} s^m"];
     Print["========================================"];
+];
+
+(* ============================================================ *)
+(* TailSpaceAtOrder — V_a^(m): tail space with target singularity *)
+(* order <= m (V-filtration level).  m = allowed integer pole     *)
+(* order of c.J at s0; m = 0 is the original V_a (target analytic); *)
+(* m grows -> drop the ell <= m rows of the jet-elimination matrix. *)
+(* 2026-08-11: for spurious points only (W analytic).             *)
+(* ============================================================ *)
+Options[TailSpaceAtOrder] = {"Kmax" -> 10, "JetOrder" -> 4, "Tolerance" -> 10^(-8)};
+
+TailSpaceAtOrder[A_, s_, s0_, m_, opts:OptionsPattern[]] := Module[{
+    Nn = Length[A], Kmax = OptionValue["Kmax"], jetOrder = OptionValue["JetOrder"],
+    tol = OptionValue["Tolerance"], R, evals, Sjet, SjetList, rows, V, isSpurious,
+    evalsNNInt, jetNeed, nRows, keep, ellOf, K, jj, M
+  },
+    If[Nn == 0, Return[<|"m" -> m, "dim" -> 0, "Type" -> "empty"|>]];
+    R = Limit[(s - s0) * A, s -> s0];
+    If[!MatrixQ[R] || Max[Abs[Flatten[R]]] == 0,
+        Return[<|"m" -> m, "dim" -> 0, "Type" -> "regular"|>]
+    ];
+    evals = Eigenvalues[R];
+    evalsNNInt = Quiet[Module[{nev = N[evals]},
+        VectorQ[nev, NumericQ] && AllTrue[nev,
+            Im[#] == 0. && # >= -10.^(-9) &&
+            Abs[Round[Re[#]] - Re[#]] < 10.^(-9) &]
+    ]];
+
+    isSpurious = False; SjetList = {};
+    If[evalsNNInt,
+        If[MatrixRank[Eigenvectors[R]] < Nn,
+            (* Jordan -> log -> physical *)
+            Null
+        ,
+            jetNeed = Max[jetOrder, Kmax];
+            Sjet = FundamentalJet[A, s, s0, jetNeed];
+            If[Sjet === $Failed,
+                Null
+            ,
+                isSpurious = True;
+                If[Head[Sjet] === SeriesData,
+                    SjetList = Table[{{SeriesCoefficient[Sjet, j]}}, {j, 0, jetNeed}];
+                ,
+                    If[ListQ[Sjet],
+                        SjetList = Sjet;
+                    ,
+                        SjetList = Join[{{{Sjet}}}, Table[{{0}}, {jetNeed}]];
+                    ];
+                ];
+            ];
+        ];
+    ];
+
+    If[!isSpurious,
+        Return[<|"m" -> m, "dim" -> Null, "Type" -> "physical",
+            "Note" -> "W not analytic at s0; V-filtration needs the real branch structure"|>]
+    ];
+
+    (* full jet-elimination matrix, rows ordered by (ell, j) *)
+    {rows, _} = BuildTailConstraints[Nn, Kmax, SjetList, R, evals, isSpurious];
+    nRows = Length[rows];
+    (* keep only rows with ell > m *)
+    keep = Select[Range[nRows], Ceiling[#/Nn] > m &];
+    If[keep === {},
+        Return[<|"m" -> m, "dim" -> Nn * Kmax, "Type" -> "spurious-unconstrained"|>]
+    ];
+    V = NullSpace[rows[[keep]], Tolerance -> tol];
+    <|"m" -> m, "dim" -> Length[V], "Type" -> "spurious", "N" -> Nn, "Kmax" -> Kmax|>
 ];
 
 End[]  (* `Private` *)
