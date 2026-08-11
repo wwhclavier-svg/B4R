@@ -1,0 +1,73 @@
+Blade: a pacakge for block-triangular form improved Feynman integral decomposition.
+Version 2024/05/23.
+Author: Xin Guan, Xiao Liu, Yan-Qing Ma and Wen-Hao Wu.
+Number of defined symbols=68. Please see ?Blade`* for help.
+
+--------------------------------------------------
+BLSetReducerOptions->"IBPParameter" -> Automatic, "IntegralOrdering" -> 1, "CheckMastersQ" -> True, "FilterLevel" -> 3, "IBPForMapSector" -> False, "MaxIncrement" -> 2, "CloseSymmetry" -> False, "ExternalSymmetry" -> True, "SubgraphSymmetry" -> False, "CutNoDot" -> False, "BlackBoxRank" -> 2, "BlackBoxDot" -> 0, "MaxPrime" -> 200, "MaxDegree" -> 1000, "Reconstructor" -> "FiniteFlow"
+BLSetSchemeOptions->"OperatorExtendGQ" -> True, "MinimalSchemeRank" -> 1, "PartitionDot" -> True, "PartitionRankThreshold" -> 100, "UniqueSubsectorQ" -> True--------------------------------------------------
+
+Part::partw: Part 1 of {} does not exist.
+
+Values::invrl: The argument {}[[1]] is not a valid Association or a list of rules.
+
+Values::invrl: The argument {}[[1]] is not a valid Association or a list of rules.
+
+Values::invrl: The argument {}[[1]] is not a valid Association or a list of rules.
+
+General::stop: Further output of Values::invrl will be suppressed during this calculation.
+
+RowReduce::matrix: Argument {1} at position 1 is not a non-empty rectangular matrix.
+
+RowReduce::matrix: Argument {1} at position 1 is not a non-empty rectangular matrix.
+
+RowReduce::matrix: Argument {1} at position 1 is not a non-empty rectangular matrix.
+
+General::stop: Further output of RowReduce::matrix will be suppressed during this calculation.
+
+Part::pkspec1: The expression RowReduce[{1}] cannot be used as a part specification.
+
+Keys::invrl: The argument {}[[1]] is not a valid Association or a list of rules.
+
+Part::pkspec1: The expression RowReduce[{1}] cannot be used as a part specification.
+
+Part::pkspec1: The expression RowReduce[{1, 1}] cannot be used as a part specification.
+
+General::stop: Further output of Part::pkspec1 will be suppressed during this calculation.
+
+Solve::naqs: (Keys[{}[[1]]] == Values[{}[[1]]])[[RowReduce[{1}]]] is not a quantified system of equations and inequalities.
+
+Complement::heads: Heads Part and List at positions 2 and 1 are expected to be the same.
+
+Complement::heads: Heads Part and List at positions 2 and 1 are expected to be the same.
+
+Join::heads: Heads Part and Rule at positions 1 and 2 are expected to be the same.
+
+Keys::invrl: The argument {}[[1]] is not a valid Association or a list of rules.
+
+Solve::naqs: (Keys[{}[[1]]] == Values[{}[[1]]])[[RowReduce[{1}]]] is not a quantified system of equations and inequalities.
+
+Complement::heads: Heads Part and List at positions 2 and 1 are expected to be the same.
+
+General::stop: Further output of Complement::heads will be suppressed during this calculation.
+
+Join::heads: Heads Part and Rule at positions 1 and 2 are expected to be the same.
+
+Keys::invrl: The argument Join[(Keys[{}[[1]]] == Values[{}[[1]]])[[RowReduce[{1}]]], Complement[{Values[{}[[1]]]}, {Values[{}[[1]]]}[[RowReduce[{1, 1}]]]] -> Complement[{Values[{}[[1]]]}, {Values[{}[[1]]]}[[RowReduce[{1, 1}]]]]] is not a valid Association or a list of rules.
+
+General::stop: Further output of Keys::invrl will be suppressed during this calculation.
+
+Join::heads: Heads Part and Rule at positions 1 and 2 are expected to be the same.
+
+General::stop: Further output of Join::heads will be suppressed during this calculation.
+
+Modify default BLReducerOptions for one-loop reduction.
+Do::iterb: Iterator {Blade`Derivatives`s, Keys[Blade`Derivatives`BLSTUToSP]} does not have appropriate bounds.
+
+CheckMastersQ is set to True when ExternalSymmetry is enabled.
+BLSetReducerOptions->"IBPParameter" -> Automatic, "IntegralOrdering" -> 1, "CheckMastersQ" -> True, "FilterLevel" -> 3, "IBPForMapSector" -> False, "MaxIncrement" -> 2, "CloseSymmetry" -> False, "ExternalSymmetry" -> True, "SubgraphSymmetry" -> False, "CutNoDot" -> False, "BlackBoxRank" -> 2, "BlackBoxDot" -> 0, "MaxPrime" -> 200, "MaxDegree" -> 1000, "Reconstructor" -> "FiniteFlow"[probe] Box family defined
+
+DivideLevel -> 0
+Begin BLReduce...
+      Begin BLMaximalCutMasters...
+            BLMaximalCutMasters use time : 4.41s,   LeafCount = 1$Abortederror. file not found: /mnt/h/Work/Projects/BootstrapForReduction/B4R-PhaseSpace/cache/BLFBox_sectormappings/results/zerosectors

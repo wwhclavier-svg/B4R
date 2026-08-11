@@ -1,0 +1,135 @@
+{
+  "schema_version": "1.0",
+  "created_at_utc": "2026-08-11T01:00:14.911053+00:00",
+  "task": {
+    "file": "B4R-MultiFamily-Step3-Tests.md",
+    "sha256": "c0319b0cce86e84703e5221bbaca13004aef85e79393329c506a3ef3b9d4065a",
+    "object": "D-module bootstrap of IBP reduction coefficients for one-loop Feynman-integral families (bub00, bub1, bub10, bub11, Tri): per-family Pfaffian matrix A(s) generated with the Blade backend, candidate singularities, residue eigenvalues (local exponents), spurious/physical classification, tail bounds K_a, dim V_a, infinity growth bound d_inf, and the resulting constrained partial-fraction ansatz with free-parameter counts at d=4 and d=6 (symbolic-d singularity sets included).",
+    "deliverables": [
+      "B4R-MultiFamily-Step3-Tests.md",
+      "computation-record.json"
+    ]
+  },
+  "mathematical_context": {
+    "assumptions": [
+      "Dimensional regularization, d = 4 - 2*eps symbolic; FIDev $d = d, conversion eps -> (4-$d)/2 applied to Blade output",
+      "Physical d/ds (Blade BLDifferentialEquation), not the naive formal derivative of FIDev DifferentiateIntegral (see report section 0.4)",
+      "Numeric kinematic points: bub1/bub10 m^2=1, bub11 m^2=1, Tri msq=0 with s2=8, s3=0, variable s1",
+      "Bootstrap pipeline steps assume Fuchsian singularities (simple poles of A); non-Fuchsian points yield ANALYSIS-FAILED and no constraints",
+      "Physical poles (negative or half-integer residue eigenvalues) carry no D-module bound, so total free-parameter counts are formally infinite there",
+      "No IBP/BLReduce cross-validation of the ansatz: done once during development, explicitly not repeated (user directive 2026-08-11); the single BLReduce of the Tri triangle integral served only to confirm the master count"
+    ],
+    "domain": "Univariate rational matrix functions A(s) over Q(d) (symbolic dimension), specialized at d=4 and d=6; exact rational arithmetic throughout",
+    "precision": {
+      "mode": "exact",
+      "working_digits": null,
+      "target_tolerance": "not-applicable (exact symbolic/rational computation)"
+    }
+  },
+  "implementation_discovery": {
+    "mathematica": {
+      "candidate_implementations": [
+        "Blade 2024/05/23 (BLFamilyDefine + BLDifferentialEquation) for differential-equation generation",
+        "B4R-PhaseSpace BootstrapPhaseSpace.wl (CandidateSingularities, LocalExponents, AdmissibleTailSpace, InfinityDegreeBound, BootstrapAnsatz)",
+        "FIDev (DifferentiateIntegral + hand-assembled DE; superseded hand-rolled backend, kept for comparison only)"
+      ],
+      "existence_evidence": "All three are local packages; Blade at /tmp/blade/Blade.wl (WSL), FIDev at /mnt/h/Work/Projects/FIDev/FIDev.wl, BootstrapPhaseSpace.wl in the project directory",
+      "local_availability": "available",
+      "availability_evidence": "Wolfram Language 13.1.0 for Linux x86 (WSL Ubuntu); successful Get of all three packages recorded at the top of every TestBladeFamilies-*.log"
+    },
+    "sagemath": {
+      "candidate_implementations": [],
+      "existence_evidence": "Not needed; the pipeline (Laporta IBP reduction + D-module analysis) is implemented in Mathematica packages",
+      "local_availability": "not-applicable",
+      "availability_evidence": "not-applicable"
+    },
+    "python": {
+      "candidate_implementations": [],
+      "existence_evidence": "Not needed; no Python component in the computation",
+      "local_availability": "not-applicable",
+      "availability_evidence": "not-applicable"
+    }
+  },
+  "decision": {
+    "selected_backend": "mathematica",
+    "backend_version": "Blade version 2024/05/23 on Wolfram Language 13.1.0 (Linux x86, WSL)",
+    "selection_reason": "Mathematica backend: Blade (BLFamilyDefine + BLDifferentialEquation) generating the DE, feeding B4R-PhaseSpace BootstrapPhaseSpace.wl. FIDev GenerateDE/DifferentiateIntegral implements a naive formal derivative that is not the physical d/ds (report section 0.4: analytic bub00 counterexample, numerical dbg-trueder.wl check, Blade confirmation); hand-rolled FindMasters additionally produced 14-16 spurious masters for Tri from finite-field rank underestimation. Blade maximal-cut master selection and symbolic-eps DE generation avoid both failure modes.",
+    "fallback_reason": "FIDev hand-rolled backend retained as comparison baseline (report section 6) but its results are superseded"
+  },
+  "execution": {
+    "status": "complete",
+    "interface": "wsl.exe -d Ubuntu -- wolframscript -file <script> (WSL Ubuntu, Wolfram 13.1); ASCII wrapper scripts Get UTF-8 implementation files to avoid the wolframscript -file Latin-1 misparse",
+    "command_or_input": "wolframscript -file TestBladeFamilies.wl -- bub00 bub1 bub10 ; wolframscript -file TestBladeFamilies.wl -- bub11 ; wolframscript -file TestBladeFamilies.wl -- Tri (rerun as Tri-r2 after wiping cache/BLFTri_* following a transient 'datainfo not found' error under resource contention); probes: ProbeBladeBub00.wl, TestTriTriangleReduce.wl. Blade calls wrapped in TimeConstrained[...,300]; driver flag $SkipCrossCheck=True disables the dev-stage BLReduce cross-validation",
+    "code_artifact": "TestBladeFamiliesImpl.wl"
+  },
+  "artifacts": [
+    {
+      "path": "TestBladeFamilies.wl",
+      "sha256": "cc3ff78e5fc1f89e83bbe8baa203cd6cfd0cc7a603cb09796a3abee9d016d2a3",
+      "role": "code"
+    },
+    {
+      "path": "TestBladeFamiliesImpl.wl",
+      "sha256": "a63e6f7101f231c2f9f55a5f6c05e6a3f0dcc203291f20c4bff5f89392c14adf",
+      "role": "code"
+    },
+    {
+      "path": "TestTriTriangleReduceImpl.wl",
+      "sha256": "2954ce484be94a54b16a996d3fc7dd474d393c436c1364c6b4a801d86202e517",
+      "role": "code"
+    },
+    {
+      "path": "TestBladeFamilies-bub00-bub1-bub10.log",
+      "sha256": "0a53d209ce93dd6c9945dc71e54af43e56bf8aaa378983e5092c05f97b9d50c8",
+      "role": "result"
+    },
+    {
+      "path": "TestBladeFamilies-bub11-Tri.log",
+      "sha256": "a310805d40067ba5454044860d5fbaa5e5a12de82e0bcfe3814087abf313a184",
+      "role": "result"
+    },
+    {
+      "path": "TestBladeFamilies-Tri-r2.log",
+      "sha256": "60b4cfba67c6de2c12520a2e1e88e93a3d2c7bddec4c6af7a6e9c9dbc26a317a",
+      "role": "result"
+    },
+    {
+      "path": "ProbeBladeBub00.log",
+      "sha256": "2b8dd8c76a86200e35bc875a7a5ac8484104a59d40411d528788c56ee51e6164",
+      "role": "result"
+    },
+    {
+      "path": "TestTriTriangleReduce.log",
+      "sha256": "d42b7abb603df8f4fae76ae110f0a4550ebb866fe5653f3d76c41c9ec490415a",
+      "role": "result"
+    },
+    {
+      "path": "B4R-MultiFamily-Step3-Tests.md",
+      "sha256": "c0319b0cce86e84703e5221bbaca13004aef85e79393329c506a3ef3b9d4065a",
+      "role": "result"
+    }
+  ],
+  "result": {
+    "status": "complete",
+    "summary": "Blade-derived A(s) and bootstrap constraints for 5 families. bub00: A=(d-4)/(2s); d=4 A=0 (1 free param), d=6 spurious pole s=0 K_a=1, d_inf=1 (3 free). bub1=bub10: A=[[0,0],[(2-d)/(2(s-1)s),(-2-4s+d+sd)/(2(s-1)s)]]; d=4: s=0 physical (lambda={-1,0}), s=1 spurious K_a=1 with c_{2,1,1}=0 forced, d_inf=0; d=6: s=0 physical, s=1 spurious K_a=3 with c_{2,1,k}=0 (k=1..3), d_inf=1. bub11: A=[[0,0],[(2-d)/((s-4)s),(4-4s+sd)/(2(s-4)s)]]; both poles physical at d=4 (lambda={-1/2,0},{1/2,0}) and d=6 (lambda={-1/2,0},{3/2,0}); d_inf=0/1; no spurious constraints. Tri (msq=0,s2=8,s3=0): 2 masters (top triangle reducible: j[1,1,1]=(1-2eps)/(eps(s1-8))*(j[1,1,0]-j[1,0,1]), confirmed with zero residual); A=diag((d-4)/(2s1),0); d=4 A=0 (2 free), d=6 spurious pole s1=0 K_a=1 with c_{2,0,1}=0 forced, d_inf=1 (5 free). Symbolic-d candidate sets: bub00 {0}, bub1/bub10 {0,1}, bub11 {0,4}, Tri {0}.",
+    "result_artifact": "B4R-MultiFamily-Step3-Tests.md"
+  },
+  "verification": {
+    "methods": [
+      "exact-check: bub00 Blade DE A=-(eps/s) matches the analytic scaling j[1,1]~s^(d/2-2) => j'=(d-4)/(2s) j (ProbeBladeBub00.log, report section 0.4)",
+      "exact-check: Tri top-sector reduction j[1,1,1]=(1-2eps)/(eps(s1-8))*(j[1,1,0]-j[1,0,1]) with residual exactly 0, confirming the 2-master count at the degenerate kinematic point (TestTriTriangleReduce.log)",
+      "exact-check: bub1 and bub10 (two independent registrations of the same topology) yield byte-identical Blade A(s) and identical bootstrap tables (TestBladeFamilies-bub00-bub1-bub10.log)",
+      "exact-check: earlier numerical finite-difference validation (dbg-trueder.wl, d=4-2eps, s=2) confirmed the physical d/ds formula underlying Blade against parametric integration to 5e-12, and falsified the naive formal derivative (development-stage, not repeated)",
+      "development-stage one-off: BLReduce cross-validation of ansatz pole structure for bub00/bub1/bub10 (TestBladeFamilies-bub00-bub1-bub10.log); per user directive not repeated for bub11/Tri"
+    ],
+    "evidence_level": "exact-check",
+    "residual_or_error": "not-applicable (exact rational/symbolic arithmetic); the only numerical evidence (dbg-trueder finite difference, ratio 1-5e-12) is development-stage corroboration",
+    "limitations": [
+      "Bootstrap analysis assumes Fuchsian singularities; non-Fuchsian points (as occurred in the hand-rolled backend at s=1 for bub1/bub10) yield no D-module bound",
+      "Physical poles admit no D-module tail bound, so total free-parameter counts are formally infinite whenever a physical pole is present (all families except Tri/d=6 and bub00)",
+      "K_a=Infinity entries mean the admissible-tail dimension did not stabilize up to Kmax=8, not a proven divergence",
+      "Tri results are specific to the degenerate kinematic point msq=0, s2=8, s3=0 (tadpole and one bubble scaleless; triangle reducible); the FIDev README benchmark of 5 masters refers to generic kinematics",
+      "No IBP/BLReduce cross-validation of the final ansatz for bub11 and Tri (user directive; dev-stage one-off only)"
+    ]
+  }
+}

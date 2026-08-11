@@ -1,0 +1,7 @@
+# Wolfram temporary
+*.mx
+*.lock
+
+# Archive
+B4R-Dimension/_archive/
+
