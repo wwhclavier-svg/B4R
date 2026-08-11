@@ -5,7 +5,7 @@
 > §3/§4 给出 Tri 与 Box 拓扑上的完整例子（DE → 奇点分析 → 拟设 → 特殊点约束 → 真系数交叉验证）。
 >
 > 实现：`BootstrapPhaseSpace.wl`（Step 1–6 流水线）；**约化与 DE 生成一律走 Blade**
-> （`BLDifferentialEquation` + `BLReduce`，`/home/ykm/blade-clean/Blade.wl`）。
+> （`BLDifferentialEquation` + `BLReduce`，`/home/ykm/work-knowledge/Projects/blade/Blade.wl`）。
 > Tri 的 DE 取自 Blade 缓存（`cache/BLFTri_diffeq`）；Box 为本文件首次计算的 Blade DE（§4）。
 > 日期：2026-08-11。
 

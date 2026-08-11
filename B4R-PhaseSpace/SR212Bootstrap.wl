@@ -3,7 +3,7 @@
    2) BootstrapPhaseSpace pipeline at d=4 and d=6 (ansatz + constraints)
    3) BLReduce cross-check of concrete targets vs bounds
 *)
-Get["/home/ykm/blade-clean/Blade.wl"];
+Get["/home/ykm/work-knowledge/Projects/blade/Blade.wl"];
 Get["/home/ykm/work-knowledge/Projects/B4R/B4R-PhaseSpace/BootstrapPhaseSpace.wl"];
 Print["[setup] Blade + BootstrapPhaseSpace loaded"];
 

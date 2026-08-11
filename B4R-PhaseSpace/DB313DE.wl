@@ -1,7 +1,7 @@
 (* ASCII: DB313 Blade DE generation (t=3 fixed) to cross-check Landau points
    Candidate poles of A(s) = IBP-determinant zeros = Landau set
 *)
-Get["/home/ykm/blade-clean/Blade.wl"];
+Get["/home/ykm/work-knowledge/Projects/blade/Blade.wl"];
 Get["/home/ykm/work-knowledge/Projects/B4R/B4R-PhaseSpace/BootstrapPhaseSpace.wl"];
 Print["[setup] Blade loaded"];
 
