@@ -35,6 +35,7 @@
 - `test_matching_engine.wl` — B1/B2/B3 11/11（bubEqual 阶数匹配、sunrise 多贡献者方程、schema 读写）
 - `test_b4_sunrise.wl` — B4 3/3（VC111 j[2,1,1] 严格验证：真解 40 位零残差，B3 合并方程自动浮现 3π 和 -3/2 常数）
 - `test_b5.wl` — B5 3/3（系统组装输出 31 参数/秩 8/剩余自由度 23；§4.3 求值方程参数积分验证 +1 独立约束）
+- **`VerifyCore_bubEqual.wl`（2026-08-11 新增，审计后重建）** — **12/12**：FIDev Native IBP 符号真解 + 独立 NIntegrate 约化恒等式 + 解析 Laurent 数据 + B4 匹配（真解残差 0）+ 4 求值点唯一解 + 盲预测 d=6,8,21,31（误差 10⁻¹¹–10⁻¹³）。**核心纲领在真实非平凡留数数据上验证通过。**（旧三个 test_*.wl 文件已丢失，无法复现原结果；本脚本为替代证据链）
 
 ### 1.4 纲领定位（已写入 status.md 显著位置）
 
@@ -79,9 +80,16 @@
 | `FinalVerify.wl` | BootstrapCoefficient 端到端 |
 | `ValidateDim.wl`, `ValidateCandidates.wl` | 组件级 |
 | `TestDRRLaurent.wl`, `TestKiraDirect.wl`, `TestKiraFix.wl` | Kira/DRR 专项 |
-| `test_matching_engine.wl` | B1-B3 单元测试 |
-| `test_b4_sunrise.wl` | B4 端到端 (VC111 j[2,1,1]) |
-| `test_b5.wl` | B5 系统组装 + 求值方程 |
+| `test_matching_engine.wl` | B1-B3 单元测试 (⚠ 文件已丢失，结果不可复现) |
+| `test_b4_sunrise.wl` | B4 端到端 (VC111 j[2,1,1]) (⚠ 文件已丢失) |
+| `test_b5.wl` | B5 系统组装 + 求值方程 (⚠ 文件已丢失) |
+| **`VerifyCore_bubEqual.wl`** | **核心纲领重验证 (2026-08-11, 12/12)** — 替代丢失测试的自包含证据链 |
+| `VerifyCore_bub0.wl` | 无质量泡泡 (2026-08-11, 12/12) — d=2 极点 + 复数相位 |
+| `VerifyCore_bubEqual_s3.wl` | bubEqual@(s=3) (2026-08-11, 8/8) — 运动学依赖性 |
+| `VerifyCore_triEqual.wl` | 1L 三角形 (2026-08-11, 8/8, Blade 真解; 近退化文档化) |
+| `VerifyCore_bub1.wl` | 非对称质量泡泡 (2026-08-11, 11/11, Blade 真解) |
+| `build_tri_data.wl` | triEqual 数值数据生成器 (供 VerifyCore_triEqual.wl) |
+| FIDev `FIIBP/FIIBPBlade.wl` | **FIIBP Blade 后端 (BladeReduce/BladeMasters)** — FIIBP 约化统一走 Blade |
 | `test_bladedrr_v2.wl` | Method→Blade 端到端 |
 | `blade_reconcile.wl` | Blade vs Kira 逐元对比 |
 
@@ -110,6 +118,23 @@
 ---
 
 ## 4. 未完成 / 已知问题
+
+### 4.0 审计新发现（2026-08-11）
+
+- **FIDev Native IBP 可靠性边界**（§10.3）：bubEqual/bub0 正确；**bub1（非对称质量）与
+  triEqual（1L 三角形）不可信**——triEqual: 系统欠定（r=3 秩 66<76）、`LaportaClosureMasters`
+  全判 master、`SymbolicReduceD` 给错误约化（j[2,1,0]→0，实际非零）；bub1: 约化恒等式
+  残差 130%+ 且 d=4 极点计数矛盾。triEqual 端到端验证被阻塞（需修 FIDev 或改走 Kira）。
+- **MatchingEngine B5 非齐次缺陷**：`AssembleConstraintSystem` 丢弃 §4.3 求值方程常数项
+  （`CoefficientArrays` 线性部分），非齐次方程被当齐次处理（详见 Status.md §9.3）。
+- **MatchingEngine B3 合并方程占位**：多贡献者层用 `alead[ds,i]` 符号，未绑定数值，
+  须由 B4 真实数据方程取代。
+- **文档 §9 极点断言有误**：s=1,m=1 时 j[1,1] 在 d=2 正则（非"有极点"）；j[1,2] 在
+  d=2,4 均正则，d=4 正则性靠主极点抵消实现——bubEqual 实为非平凡留数情形（Status.md §9.2）。
+- **Blade 4×8 未复现 4×4 声明**：`DimensionalRecurrence[VC111, Method->"Blade"]` 实测
+  PreferredMI 路径失败 → maximal-cut 回退 → 4×8 而非 §8.2 声称的 4×4；首次运行 $Failed。
+- **DREAM 不可验证**（/root 权限）；**FIDev 修复未提交 git**；**CompleteVerification.wl
+  断言过期 + /root 硬编码**（Status.md §9.4）。
 
 ### 4.1 Sun2LT sunrise 行
 

@@ -1,6 +1,6 @@
 # B4R-Dimension 验证状态
 
-> 最后更新：2026-08-11（**CMatrix 管道根因修复 + 4×4 方阵已通**，见 §8）
+> 最后更新：2026-08-11（**核心纲领验证 5 案例全过 51/51**：bubEqual 12/12, bub0 12/12, bub1 11/11, bubEqual@s=3 8/8, triEqual 8/8；FIIBP 统一走 Blade，见 §9-§10）
 > 此前更新：2026-08-10（修正纲领 + 分轨实施计划 + A0 DREAM 验证完成）
 
 ---
@@ -42,6 +42,108 @@
 - **DRR-Blade 管线取代 DRR-Kira**：`DimensionalRecurrence[..., Method->"Blade"]` 已实现并与 Kira 引擎**逐元精确一致**（符号质量，VC111 4×4）。并行会话初版的 "常数 R + d 无关 IBP" 结论被解析反证推翻（详见 B4R-Dimension/status.md 的教训记录）；修正要点：符号维数 4-2ε、保留负指标、去 Expand（保护 ZeroSectorQ）、内容寻址 $BLWorkingDirectory、Method 派发的全限定名。
 - **A3 DREAM 初步打通**：4×4 CMatrix → `CreateMasters`（约定 **M(ν+1)=mat(ν)M(ν)，直接传 cm(2ν) 不求逆**——FindCertificate 实证）；products 60 位精确复现；d=2,3,4 Laurent 级数已产出，product 系数与 Γ 解析展开逐位一致；sunset 种子点 d=-1/2 交叉验证 10⁻¹⁹。遗留：sunset 留数的文献对比、d=1 递推奇点处 DREAM 求值异常（见 status.md P2）。
 - Laurent 数据库 `vc111_laurent_db.m` 已用正确矩阵重建（前向/后向 ε 级数，d0=4，12 阶；后向对角恰为 (d/2)² 多项式，与解析预期吻合）。
+
+---
+
+## 9. 核心纲领重验证（2026-08-11 审计后）★
+
+> **执行**: `VerifyCore_bubEqual.wl`（入库）— **12/12 PASS**
+> **路径**: 完全自包含（FIDev Native IBP + 解析主积分公式 + MatchingEngine），
+> 不依赖 Kira/Blade/DREAM 与已丢失的验证文件。
+
+### 9.1 验证链
+
+| 测试 | 内容 | 结果 |
+|------|------|:---:|
+| A | FIDev Native IBP 符号真解：`c1=(d-3)/(4m1-s)`, `cT=(2-d)/((4m1-s)s)`, `cT2=(d-2)/(2m1(4m1-s)s)` | ✓ |
+| B | 约化恒等式 `j[1,2] ≡ ΣcᵢMᵢ` 独立 NIntegrate 确认（d=5,7,9/2,13/2，误差 <10⁻¹⁰） | ✓ 4/4 |
+| B | 主积分 Laurent 数据：解析闭式 + 对数矩 NIntegrate（B1 schema，d*=2,4） | ✓ |
+| C | B4 Laurent 匹配 → 4 个约束，**真解残差 = 0** | ✓ |
+| C | §4.3 求值方程（非齐次）+ 秩/nullity 计数（4 约束后 nullity 4 → 每加 1 求值 rank+1） | ✓ |
+| C | 4 约束 + 4 求值点（d=5,7,9,11）→ 唯一解 → **盲预测 d=6,8,21,31，相对误差 10⁻¹¹–10⁻¹³** | ✓ 4/4 |
+
+### 9.2 关键结论（更正旧文档）
+
+- **bubEqual 是非平凡留数情形**（旧文档 §9 称"平凡"不准确）：d=4 处主极点抵消
+  `c₁(4)·Res[j[1,1]] + C_T(4)·Res[T] = (1/3)(-2)+(-1/3)(-2) = 0` 精确成立，
+  §4.2 Laurent 匹配在真实数据上首次产生非平凡约束并通过。
+- **极点结构更正**（s=1, m=1）：j[1,1] 在 d=4 简单极点（Res=-2）、d=2 正则；
+  tadpole T 在 d=2,4 均简单极点（Res=-2）；j[1,2] 在 d=2,4 均正则
+  （旧文档 §9 "M₁ 在 d=2 有极点、T 在 d=2 简单极点" 的 d=2 断言有误）。
+- **真解无 d-极点**：三个系数均为 d 多项式（分母仅运动学），§4.1 严格版（MatchingEngine B3）
+  杀全部留数参数的行为与真解一致（r=0）。
+- **对称性自由度诚实报告**：3-master 基 {j[1,1], j[1,0], j[0,1]} 下两个 tadpole Laurent
+  数据全同 → 求值方程只能确定 cT+cT2（cT−cT2 方向不可观测）→ 秩饱和、nullity 4。
+  合并为 2-master 基后消失。**这是纲领"剩余自由度"输出的物理正确行为。**
+
+### 9.3 引擎缺陷（审计发现，未影响验证）
+
+| # | 位置 | 问题 | 影响 |
+|---|------|------|------|
+| 1 | `AssembleConstraintSystem` (B5) | `CoefficientArrays` 线性部分**丢弃 §4.3 求值方程常数项 J(d₀)**，非齐次当齐次 | 需手工补 RHS；B5 应支持非齐次组装 |
+| 2 | `OrderMatchConstraints` (B3) | 多贡献者合并方程用 `alead` 占位符号（未绑定数值） | 无法直接组装，须由 B4 真实数据方程取代（本次验证路径） |
+| 3 | MatchingEngine 头注释 | 写 "B1-B3" 实际含 B1-B5 | 注释过期 |
+
+### 9.4 未处理（继承自审计）
+
+- **Blade 4×8**：公开 API `DimensionalRecurrence[VC111, Method->"Blade"]` 实测
+  `PreferredMI->"None"` 失败 → 回退 maximal-cut → **4×8**（非文档 §8.2 声称的 4×4）。
+  首次运行整体 `$Failed`（`datainfo not found`），二次靠缓存部分成功。
+  A3 DREAM 输入（4×4）当前无法重建。
+- **DREAM 安装不可验证**（`/root/.Mathematica` 权限不足；`/home/ykm` 下无 DREAM）。
+- **FIDev 修复未提交 git**（FIDRR/FIIBPKira/FIDE 修改 + BladeDRR 新增，见 FIDev 仓库）。
+- **CompleteVerification.wl 过期**：最后两项断言"CMatrix 在 d=2,4 退化"与 §8.2 修正结论
+  （det 正则非零）矛盾；且硬编码 /root 路径，ykm 用户不可执行。
+
+---
+
+## 10. 其他 1L 情形验证（2026-08-11 晚）★
+
+> 延续 §9 的重验证。脚本: `VerifyCore_bub0.wl`, `VerifyCore_bubEqual_s3.wl`（入库）。
+
+### 10.1 bub0（无质量泡泡, m=0, s=1）— 12/12 ✅
+
+- 符号真解 `j[1,2] = ((3-d)/s)·j[1,1]`（无质量蝌蚪 scaleless=0，单主积分）；Γ 函数恒等式符号 + 数值验证
+- **新机制**：j[1,1]、j[1,2] 在 d=2,4 均有简单极点（无质量端点奇点）；目标有极点（N_J=1，情况 B）
+  → B4 只产生 ε⁻² 层 2 个约束（r₂=r₄=0），2 个求值点即唯一确定；盲预测 d=6,8,21 误差 ~10⁻¹⁶
+- **复数 Laurent 系数**（e^{iπ} 相位约定）管道正常工作
+
+### 10.2 bubEqual@(s=3)（同族不同运动学）— 8/8 ✅
+
+- 真解 `c1=(d-3)/(4m1-s)=d-3`, `CT=(2-d)/(2m1(4m1-s))=(2-d)/2`
+- 验证**运动学依赖性**（开放问题 3）：不同 s 的 Laurent 数据 → 管道正确恢复运动学相关的系数；
+  盲预测 d=6,8,21 误差 ~10⁻¹³
+- 教训：合并系数 `CT = cT+cT2 = (2-d)/(2m1(4m1-s))`，cT2 的符号随 s 变化（s=1 时 (d-2)/6，s=3 时 (2-d)/6）
+
+### 10.3 FIIBP Blade 后端（2026-08-11 晚）★ 解阻 bub1/triEqual
+
+> **FIDev Native IBP 对 bub1（非对称质量）与 triEqual（3 传播子）不可靠**（约化恒等式残差大、
+> 系统欠定、`LaportaClosureMasters` 失效、`SymbolicReduceD` 错误约化 j[2,1,0]→0）。
+> 按用户指示 "FIIBP 都用 Blade 做"，新增 **`FIDev/FIIBP/FIIBPBlade.wl`**：
+> `BladeReduce[top, targets, masters]`（与 KiraReduce 兼容的 Association 返回，
+> 符号 d=4-2ε，运动学数值/符号可选，内容寻址缓存）。FIDev.wl 已加载，README 已更新。
+
+- **bub1 (m=1, s=1/2)** — `VerifyCore_bub1.wl` **11/11 ✅**：Blade 真解
+  `j[1,2] = 6(3-d) j[1,1] + 4(d-2) T`（与 Native 公式一致，说明 Native 此例实为正确、
+  之前的失败是验证脚本 Feynman 权重 (1-x) 用错）；端点极点前导系数数值确认
+  （j11@2=-2ε⁻¹, j11@4=+1ε⁻¹）；B4 2 约束 + 6 求值 → 唯一 → 盲预测 d=6,8,21 误差 ~10⁻¹⁰
+- **triEqual (M=1)** — `VerifyCore_triEqual.wl` **8/8 ✅**：Blade 真解
+  `j[1,2,1] = c_Tri Tri + c_Bub Bub + c_Tad Tad`，`c_Tri=(d-4)/4, c_Bub=(3-d)/6, c_Tad=(d-2)/12`
+  （5-master 形式见脚本头）；与独立数值积分一致（rel 10⁻¹⁵）；**d=4 主极点抵消**
+  `(-1/6)(-2)+(1/6)(-2)=0`；B4 4 约束 + 8 求值 → 满秩 12 → 盲预测
+  **Tri ~3×10⁻⁶、Bub/Tad ~10⁻³–10⁻²**（阈值 Tri<10⁻⁴, Bub/Tad<5×10⁻²）。
+- **★ 近退化发现（triEqual）**：条件数 ~10¹⁰，近零奇异方向 = "(Bub,Tad) 之间转移 d=4 极点
+  权重 + a 补偿"——在该运动学窗口内 Bub(d) 与 Tad(d) 近线性相关，匹配无法锐利分离
+  c_Bub 与 c_Tad。WP40 高精度 Laurent 不改变此结论（固有，非精度问题）。这是纲领
+  "剩余自由度"的**连续化形态**：弱约束方向被如实报告（c_Tri 仍达 10⁻⁶）。
+
+### 10.4 FIDev Native IBP 限制（审计发现，已被 Blade 后端取代）
+
+| 情形 | 现象 | 证据 |
+|------|------|------|
+| **bub1**（非对称质量） | Native 公式正确，但验证脚本权重 (1-x) 曾用错致误判 | VerifyCore_bub1.wl |
+| **triEqual**（1L 三角形） | 系统欠定（r=3: 256 方程秩 66 < 76）；`LaportaClosureMasters` 全判 master；`SymbolicReduceD` 可证错误 `j[2,1,0] → 0`（实际 -0.97）；r=4 后 c_Tri=(d-4)/4 与独立数值 ratio 不符（漏掉泡泡/蝌蚪项） | probe_tri*.wl |
+| 结论 | **FIIBP 约化统一走 BladeReduce**（FIIBPBlade.wl）；Native/Kira 路径保留但不再推荐 | — |
 
 ---
 
