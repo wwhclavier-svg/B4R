@@ -1,36 +1,38 @@
-# B4R-Dimension 工作区分类索引(2026-08-15, 子目录化)
+# B4R-Dimension 工作区分类索引(2026-08-15, 子目录化 + 清理)
 
-> 本索引分类本目录全部 **417 个文件**(2026-08-15 起按家族/主题**物理分入子目录**,
-> 与 §2 分类表一致)。命名约定: `家族_功能.扩展名`。
-> **布局**: 根目录 = 文档(13 .md) + 12 个家族子目录 + `cache/`(内容寻址缓存,勿动)。
+> 本索引分类本目录全部 **378 个文件**(2026-08-15 起按家族/主题**物理分入子目录**,
+> 与 §2 分类表一致;同日归档 45 个死脚本/孤儿数据至 `_archive/`, 见 §3.4)。
+> 命名约定: `家族_功能.扩展名`。
+> **布局**: 根目录 = 文档(13 .md) + 12 个家族子目录 + `Common/` + `_archive/` + `cache/`。
 > **运行约定**: 脚本在其所在子目录内运行; 同族数据文件用裸名 `Get`, 跨族数据用
 > `../家族/文件名`(DRR/Tools 的跨族引用已在 2026-08-15 统一改写)。
 
-## 1. 总览(417 = 404 子目录 + 13 根文档)
+## 1. 总览(378 = 364 子目录 + 13 根文档 + 1 通用模块)
 
 | 子目录 | 文件数 | 内容 |
 |---|---|---|
-| `SR212m3/` | 126 | 2L sunrise 有质量(最大家族) |
-| `TB123/` | 65 | 2L3P 无质量 Tri-Box(08-15 主战场) |
-| `Box/` | 41 | 1L4P 盒 + 1L 泡泡(08-15 图谱) |
-| `Tools/` | 40 | 调试/检查/工具 |
-| `DRR/` | 34 | DRR 理论分析(与家族解耦的结构研究) |
-| `NP222/` | 25 | 2L2P 非平面盒 |
+| `SR212m3/` | 117 | 2L sunrise 有质量(最大家族) |
+| `TB123/` | 61 | 2L3P 无质量 Tri-Box(08-15 主战场) |
+| `Box/` | 42 | 1L4P 盒 + 1L 泡泡(08-15 图谱) |
+| `Tools/` | 23 | 调试/检查/工具(已清理 08-15) |
+| `DRR/` | 35 | DRR 理论分析(与家族解耦的结构研究) |
+| `NP222/` | 18 | 2L2P 非平面盒(调试链已归档) |
 | `AMFlow/` | 23 | AMFlow 交叉验证(d 极点探测) |
 | `Framework/` | 19 | 早期框架/验证(大写前缀) |
-| `TRI/` | 13 | 1L 三角 |
+| `TRI/` | 8 | 1L 三角(旧探针已归档) |
 | `BaikovLetter/` | 8 | BaikovLetter 包对照 |
 | `massless_sunrise/` | 6 | 无质量 sunrise 闭合 |
 | `VC111/` | 4 | 2L 真空 sunrise |
 | `Common/` | 1 | **通用前导模块**(见 §6) |
+| `_archive/` | 45 | **归档**(40 死脚本 + 2 失败日志 + 3 孤儿数据;gitignored,可从 git 历史恢复) |
 | `cache/` | 1.7G | Blade/FIDev 约化缓存(内容寻址,勿动) |
 | 根文档 | 13 | 见 §4 |
 
-类型统计(不含 cache): 195 脚本 + 119 日志(不入库,见 §5) + 87 数据 + 13 文档 + 3 其他 = 417。
+类型统计(不含 cache/_archive): 163 脚本(155 族脚本 + 7 族 Common + 1 B4RCommon) + 117 日志(不入库,见 §7) + 84 数据 + 13 文档 = 378。
 
 ## 2. 家族要点
 
-### TB123(65)—— 2L3P 无质量 Tri-Box,08-15 主线
+### TB123(61)—— 2L3P 无质量 Tri-Box,08-15 主线
 
 | 类别 | 文件 | 说明 |
 |---|---|---|
@@ -39,11 +41,11 @@
 | | `tb123_fracspan_rules.mx` / `tb123_frac_rules.mx` / `tb123_rank34_rules.mx` / `tb123_fracspan_new.mx` | rank5-8、dot+rank 扩展目标规则 |
 | | `tb123_lowering.mx` | 22×22 lowering CM(det L 分析) |
 | **脚本** | `tb123_verify.wl` | 独立复核(极点表/S/候选集/吸收) |
-| | `tb123_theory{1..3}.wl`、`tb123_rk{1,2}.wl`、`tb123_orbits.wl`、`tb123_residues.wl`、`tb123_eig{1,2}.wl` | 理论分析(吸收判据/残量空间/轨道/R_k/本征值) |
+| | `tb123_theory{1..3}.wl`、`tb123_rk{1,2}.wl`、`tb123_orbits.wl`、`tb123_residues.wl`、`tb123_eig.wl` | 理论分析(吸收判据/残量空间/轨道/R_k/本征值) |
 | | `tb123_atlas.wl`、`tb123_fractional.wl`、`tb123_frac_analyze.wl`、`tb123_fracspan{2}.wl`、`tb123_frac_final2.wl`、`tb123_growth.wl`、`tb123_predict.wl` | 家族图谱/分数零点/增长 |
 | | `tb123_poles.wl`、`tb123_analyze.wl`、`tb123_drr{3,4}.wl`、`tb123_absorb.wl`、`tb123_laurent{2}.wl`、`tb123_smoke.wl`、`tb123_lowering.wl` | 原始管线(约化/极点/DRR/吸收/Laurent) |
 
-### SR212m3(126)—— 2L sunrise 有质量,历史主战场
+### SR212m3(117)—— 2L sunrise 有质量,历史主战场
 
 | 类别 | 文件 | 说明 |
 |---|---|---|
@@ -53,7 +55,7 @@
 | | `sr212_3m_highrank_poles.txt`、`sr212_3m_isp_poles_v{3,4}.txt`、`sr212_3m_isp_reduction_table.txt`、`sr212_3m_drr{8,}.txt`、`sr212_isp_reduction_table.txt` | 极点/约化表 |
 | **脚本** | `sr212m3_rebuild_v2.wl`、`sr212m3_absorb_v2.wl` | 重建 + 吸收验证(TODO3) |
 | | `sr212_atlas{2}.wl`、`sr212_orbits.wl` | 家族图谱、轨道共线性 |
-| | `sr212_3m_isp_poles_v{1..4}.wl`、`sr212_3m_highrank{,_extract}.wl`、`sr212_scan_highdotrank.wl`、`sr212_highdotrank_analyze.wl` | ISP 极点/高 rank 扫描 |
+| | `sr212_3m_isp_poles_v{1..4}.wl`、`sr212_3m_highrank.wl`、`sr212_scan_highdotrank.wl`、`sr212_highdotrank_analyze.wl` | ISP 极点/高 rank 扫描 |
 | | `sr212_3m_drr{8,}_*.wl`、`sr212_raising_subgraph{2}.wl`、`sr212_lowering_*.wl`、`sr212_block_inverse.wl`、`sr212_inverse_check.wl`、`sr212_subdet.wl`、`sr212_polezero_corr.wl`、`sr212_fill_disconnected{2}.wl` | DRR 结构/闭合/零向量 |
 | | `sr212_3m_allcorners.wl`、`sr212_distinct_coeff.wl`、`sr212_numeric_inverse.wl`、`sr212_isp_probe.wl`、`sr212_sunrise_isp_probe.wl`、`sr212_order_test.wl`、`sr212_final_regress.wl` | 辅助验证/回归 |
 
@@ -61,11 +63,11 @@
 
 | 家族 | 要点 |
 |---|---|
-| **NP222**(25) | `np222_drr_raising_v{1..5}.mx`(DRR 重建;**v5 = 修复后重建,2026-08-15 05:14,判定未归档/未复核**)、`np222_sector_analysis.wl`、`np222_verify_fix{2}.wl`、`np222_ordercheck.wl`、`np222_badrows{2,3}.wl`、`np222_locaterow.wl`、`np222_row46{,_b}.wl` |
+| **NP222**(18) | `np222_drr_raising_v{1..5}.mx`(DRR 重建;**v5 = 修复后重建,2026-08-15 05:14,判定未归档/未复核**)、`np222_sector_analysis.wl`、`np222_verify_fix{2}.wl`、`np222_ordercheck.wl`、`np222_locaterow.wl`(调试链 badrows/dbg_run/order_test/recon2/row46 已归档) |
 | **VC111**(4) | `vc111_drr_v2.mx`、`vc111_detL_analysis.wl`、`vc111_reduction_table.txt` |
-| **TRI**(13) | `tri0_drr_v2.mx`、`tri0_drr7.mx`、`tri_drr_close.mx`、`tri0_verify{2}.wl`、`tri_detL_analysis.wl`、`tri_drr_close.wl` |
-| **Box**(41) | `oneloop_Box_drr.mx`(15×15 CM)、`box_rules.mx`/`box_rules_drr.mx`/`box_kin2_drr.mx`(约化规则)、`box_atlas.wl`(图谱)、`box_verify.wl`、`box_kernels3.wl`、`box_infinity.wl`、`box_inf2.wl`(无日志,交互运行)、`box_kappa.wl`、`oneloop_{bub*,triEqual}_drr.mx`(1L DRR 验证)、`oneloop_detL_scan.wl`、`oneloop_polezero.wl` |
-| **AMFlow**(23) | `amflow_d0_{0,1,2,3,4,5,6,1over2,3over2,-1,-2}.m`(d 点数值)、`amflow_tri0_d0_{2,3,4,6}.m`、`amflow_generic.wl`、`AMFlowPoleProbe{,_tri0}.wl` |
+| **TRI**(8) | `tri0_drr_v2.mx`、`tri0_drr7.mx`、`tri_drr_close.mx`、`tri0_verify2.wl`、`tri_detL_analysis.wl`、`tri_drr_close.wl`(旧探针 tri0drr/tri1num/tri2/tri0_verify 已归档) |
+| **Box**(42) | `oneloop_Box_drr.mx`(15×15 CM)、`box_rules.mx`/`box_rules_drr.mx`/`box_kin2_drr.mx`(约化规则)、`box_atlas.wl`(图谱)、`box_verify.wl`、`box_kernels3.wl`、`box_infinity.wl`、`box_inf2.wl`(无日志,交互运行)、`box_kappa.wl`、`oneloop_{bub*,triEqual}_drr.mx`(1L DRR 验证,oneloop_detL_scan.wl 动态产出)、`oneloop_detL_scan.wl`、`oneloop_polezero.wl` |
+| **AMFlow**(23) | `amflow_d0_{0,1,2,3,4,5,6,1over2,3over2,-1,-2}.m`(d 点数值,amflow_generic.wl 动态引用)、`amflow_tri0_d0_{2,3,4,6}.m`、`amflow_generic.wl`、`AMFlowPoleProbe{,_tri0}.wl` |
 | **BaikovLetter**(8) | `baikovletter_{test,compare,compare2,numcmp}.wl` — ⚠ 依赖 `LandauTools/Baikovletter/` 下的 `BaikovLetter.wl`/`BaikovAll.wl`(需 $Path 或绝对路径,本目录内不存在) |
 | **massless_sunrise**(6) | `massless_sunrise_close_v2.{wl,mx,log}`(L=2 闭合重估) |
 
@@ -85,24 +87,28 @@
 `KiraReliability.wl`、`BladeApartTable.wl`、`BladeDotPoles.wl`、`DiagDRRPoles.wl`、
 `BoxPoleSuperset.wl`、`BoxReductionTable.wl`、`VerifyCore_{bub0,bub1,bubEqual,bubEqual_s3,triEqual}.wl`
 
-### Tools(40)
+### Tools(23)
 
-`check_{U,absorb,absorb2,families,seed,seed2,seed3}.wl`、`test_{R3,T_amflow,T_function,corrected_U,graphU,rank2_identity,trueU}.wl`、
-`debug_{detR,detR2,dpoles}.wl`、`cmp_seed.wl`、`crosscheck_{targets,v4}.wl`、`fidev_{U_check,drr_check}.wl`、
-`inspect_sr212_coeff.wl`、`j111check.wl`、`j211{b,c,d}.wl`、`peek{2,3}.wl`、`build_tri_data.wl`、
-`variants{2,3}.wl`、`verify_star_identity.wl`、`diagdrr_output.txt`
+`check_{U,absorb,absorb2,families,seed,seed2,seed3}.wl`、`test_{trueU}.wl`、`cmp_seed.wl`、
+`crosscheck_{targets,v4}.wl`、`fidev_{U_check,drr_check}.wl`、`inspect_sr212_coeff.wl`、`j111check.wl`、
+`build_tri_data.wl`、`verify_star_identity.wl`(调试一次性脚本 debug/j211/peek/test_*/variants 已归档)
 
 ## 3. 已知问题(2026-08-15 审计)
 
-1. **语法不完整脚本(11,均为历史遗留,`-script` 容忍解析下曾运行,输出已在对应 .log)**:
-   `NP222/{np222_badrows,np222_sector_check2,np222_test,np222_verify_fix}.wl`、
-   `SR212m3/sr212_orbits.wl`、`TB123/{tb123_drr4,tb123_eig,tb123_fracspan_analyze,tb123_fracspan_final,tb123_laurent,tb123_rk2}.wl`
-   (含 `Print("` 笔误复发与尾部括号失衡; 复跑前需先修语法)。
+1. **语法不完整脚本(8,均为历史遗留,`-script` 容忍解析下曾运行,输出已在对应 .log)**:
+   `NP222/{np222_sector_check2,np222_test,np222_verify_fix}.wl`、`SR212m3/sr212_orbits.wl`、
+   `TB123/{tb123_drr4,tb123_eig,tb123_laurent,tb123_rk2}.wl`
+   (含尾部括号失衡; 复跑前需先修语法。另有 3 个语法残缺且无产出的脚本已归档: tb123_eig2 /
+   tb123_fracspan_final / np222_badrows)。
 2. **BaikovLetter 族依赖外部包**(见 §2 该行)。
-3. **`sr212_3m_highdotrank_v2.mx`(0 字节)**、`tb123_fracspan_new.mx` 等临时产物可删除。
+3. **临时产物**: `tb123_fracspan_new.mx` 等可考虑删除(0 字节 `sr212_3m_highdotrank_v2.mx` 已于 08-15 删除)。
 4. **NP222 v5 判定未归档**: `np222_ordercheck.wl` 用修复后 BladeDRR 重建 v5(2026-08-15 05:14),
    输出未存盘,结论未知 —— 复跑该脚本的判定段即可得(约数分钟)。
 5. **cache/ 1.7G**: 内容寻址,勿清理; 删除会触发 Blade 重算(数小时级)。
+6. **归档记录(2026-08-15)**: 40 个死脚本(无日志、无文档证据引用、被后续版本取代/纯调试一次性,
+   详见各家族行的"已归档"注)+ 2 个失败运行日志 + 3 个孤儿数据
+   (`sr212m3_drr8_v3.mx`、`diagdrr_output.txt`、`tri0_reduction_table.txt`) 移入 `_archive/`;
+   `sr212_3m_highdotrank_v2.mx`(0 字节)删除。均可在 git 历史恢复。
 
 ## 4. 文档导航(13,根目录)
 
@@ -146,9 +152,11 @@
 
 1. **`.log` 不入库**(`.gitignore` 已加 `*.log`):全部可由同名 .wl 重新生成; 随族存放于各子目录。
 2. **`.mx` 不入库**(`.gitignore` 已有 `*.mx`):内容寻址数据,可再生成。
-3. **临时/中间文件**: `peek{2,3}.wl`、`debug_*.wl`、`j211*.wl`、`sr212_3m_drr8_clean.mx`、
-   `tb123_fracspan_new.mx`、`sr212_3m_highdotrank_v2.mx`(0 字节)等可考虑删除。
+3. **临时/中间文件**: `sr212_3m_drr8_clean.mx`、`tb123_fracspan_new.mx` 等可考虑删除
+   (08-15 已归档 40 死脚本 + 删 0 字节 mx, 见 §3.6)。
 4. **`.m` 文件**(17):AMFlow 数值点输出与 `sr212_*_isp_rules.m`(旧 Kira 规则),多为一次性产物。
 5. **cache/**:内容寻址缓存,勿清理(删除会触发 Blade 重算,数小时级)。
-6. **运行约定**: 脚本在子目录内运行(相对引用自洽); 跨族数据引用一律 `../家族/文件名`。
+6. **运行约定**: 脚本在子目录内运行(相对引用自洽); 跨族数据引用一律 `../家族/文件名`;
+   新脚本一律 `Get["Common.wl"]`(见 §6)。
 7. **命名规范**:新增文件用 `家族_功能.扩展名`,并按 §1 放入对应子目录。
+8. **归档约定**: 死脚本/孤儿数据移入 `_archive/`(gitignored;git 历史仍可恢复),不要直接删除。
