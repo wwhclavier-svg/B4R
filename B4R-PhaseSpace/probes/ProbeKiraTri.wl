@@ -1,5 +1,5 @@
 (* ProbeKiraTri.wl — Kira 确认 Tri 族 masters 数 (2026-08-11) *)
-Get["/mnt/h/Work/Projects/FIDev/FIDev.wl"];
+Get["/home/ykm/work-knowledge/Projects/FIDev/FIDev.wl"];
 RegisterAllFamilies[];
 top = Topology["Tri", {msq -> 0, s2 -> 8, s3 -> 0}];
 fam = FindTopologyName[top];

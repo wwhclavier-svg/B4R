@@ -2,7 +2,7 @@
    (B4R`TargetSingularity`), no numerical integration of the target.
    Driver: wolframscript -file TestTargetSingularity.wl
 *)
-Get["/home/ykm/work-knowledge/Projects/B4R/B4R-PhaseSpace/TargetSingularity.wl"];
+Get["/home/ykm/work-knowledge/Projects/B4R/B4R-PhaseSpace/src/TargetSingularity.wl"];
 
 Print["================================================================"];
 Print["TargetSingularity calibration (alpha_T: T ~ (s-s0)^alpha_T)"];

@@ -1,6 +1,6 @@
 (* ProbeKiraSR212.wl — Kira 独立确认 SR212 (2-loop 无质量 sunrise) masters
    2026-08-11, P2。Blade 给出 2 masters 且 top corner 可约化, 需独立确认。 *)
-Get["/mnt/h/Work/Projects/FIDev/FIDev.wl"];
+Get["/home/ykm/work-knowledge/Projects/FIDev/FIDev.wl"];
 RegisterAllFamilies[];
 top = Topology["SR212", {}];
 fam = FindTopologyName[top];

@@ -3,8 +3,8 @@
 
 Module[{$FIDevRoot, $BootstrapRoot, testDir},
   testDir = DirectoryName[$InputFileName];
-  $FIDevRoot = AbsoluteFileName[FileNameJoin[{testDir, "..", "FIDev"}]];
-  $BootstrapRoot = testDir;
+  $FIDevRoot = AbsoluteFileName[FileNameJoin[{testDir, "..", "..", "..", "FIDev"}]];
+  $BootstrapRoot = FileNameJoin[{testDir, "..", "src"}];
   Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
   Get[FileNameJoin[{$BootstrapRoot, "BootstrapPhaseSpace.wl"}]];
 ];

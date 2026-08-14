@@ -241,8 +241,8 @@ Landau 奇点，如 bub10 d=6 的 s=1）齐次界不适用，流水线用 `landa
 | 文件 | 说明 |
 |------|------|
 | [B4R-PhaseSpace/](B4R-PhaseSpace/) | PhaseSpace 全部资产 |
-| [B4R-PhaseSpace/BootstrapPhaseSpace.wl](B4R-PhaseSpace/BootstrapPhaseSpace.wl) | PhaseSpace 核心（**含 AdmissibleTailSpace 新实现**） |
-| [B4R-PhaseSpace/BootstrapValidation.wl](B4R-PhaseSpace/BootstrapValidation.wl) | SymbolicDE + 符号验证 |
+| [B4R-PhaseSpace/src/BootstrapPhaseSpace.wl](B4R-PhaseSpace/src/BootstrapPhaseSpace.wl) | PhaseSpace 核心（**含 AdmissibleTailSpace 新实现**） |
+| [B4R-PhaseSpace/tests/BootstrapValidation.wl](B4R-PhaseSpace/tests/BootstrapValidation.wl) | SymbolicDE + 符号验证 |
 | [B4R-PhaseSpace/ReductionBootstrap-PhaseSpace.md](B4R-PhaseSpace/ReductionBootstrap-PhaseSpace.md) | 纲领 |
 | [B4R-PhaseSpace/B4R-MultiFamily-Step3-Tests.md](B4R-PhaseSpace/B4R-MultiFamily-Step3-Tests.md) | **Blade 后端多族 Step-3 测试报告（2026-08-11）** |
 | [B4R-Dimension/](B4R-Dimension/) | 维数轨道 |

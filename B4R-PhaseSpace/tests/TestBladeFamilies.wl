@@ -6,14 +6,15 @@
          wolframscript -file TestBladeFamilies.wl -- bub00 Tri
 *)
 
-$FIDevFile = "/mnt/h/Work/Projects/FIDev/FIDev.wl";
-$B4RDir    = "/mnt/h/Work/Projects/BootstrapForReduction/B4R-PhaseSpace";
+$TestsDir  = DirectoryName[$InputFileName];
+$FIDevFile = FileNameJoin[{$TestsDir, "..", "..", "..", "FIDev", "FIDev.wl"}];
+$B4RDir    = FileNameJoin[{$TestsDir, ".."}];
 
 Print["[driver] Wolfram ", $Version];
 Get[$FIDevFile];
-Get[FileNameJoin[{$B4RDir, "BootstrapPhaseSpace.wl"}]];
+Get[FileNameJoin[{$B4RDir, "src", "BootstrapPhaseSpace.wl"}]];
 RegisterAllFamilies[];
-Get["/tmp/blade/Blade.wl"];
+Get[FileNameJoin[{$TestsDir, "..", "..", "..", "blade", "Blade.wl"}]];
 Print["[driver] FIDev + BootstrapPhaseSpace + Blade loaded."];
 
 (* purge Global` shadow symbols (j, s, ...) created during FIDev load *)
@@ -31,4 +32,4 @@ $FamSel = DeleteCases[Rest[$ScriptCommandLine], "--"];
 If[$FamSel === {}, $FamSel = {"bub00", "bub1", "bub10", "bub11", "Tri"}];
 Print["[driver] families to run: ", $FamSel];
 
-Get[FileNameJoin[{$B4RDir, "TestBladeFamiliesImpl.wl"}]];
+Get[FileNameJoin[{$TestsDir, "TestBladeFamiliesImpl.wl"}]];

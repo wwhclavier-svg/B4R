@@ -1,5 +1,5 @@
 (* ProbeBladeBub00.wl — learn Blade output structure on the massless bubble *)
-Get["/tmp/blade/Blade.wl"];
+Get["/home/ykm/work-knowledge/Projects/blade/Blade.wl"];
 Print["Blade loaded. Context check: ", Context[BLFamilyDefine]];
 
 family = bub00;

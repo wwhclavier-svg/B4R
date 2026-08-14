@@ -4,7 +4,7 @@
    3) BLReduce cross-check of concrete targets vs bounds
 *)
 Get["/home/ykm/work-knowledge/Projects/blade/Blade.wl"];
-Get["/home/ykm/work-knowledge/Projects/B4R/B4R-PhaseSpace/BootstrapPhaseSpace.wl"];
+Get["/home/ykm/work-knowledge/Projects/B4R/B4R-PhaseSpace/src/BootstrapPhaseSpace.wl"];
 Print["[setup] Blade + BootstrapPhaseSpace loaded"];
 
 pd = {l1^2, (l1 + p1)^2, l2^2, (l2 + p1)^2, (l1 + l2 + p1)^2};

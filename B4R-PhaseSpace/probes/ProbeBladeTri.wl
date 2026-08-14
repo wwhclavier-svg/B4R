@@ -3,7 +3,7 @@
    三角形 j[1,1,1] 不在其中。直接 BLReduce j[1,1,1] 看 Blade 是否声称它
    可约化到 bubbles (数学上可疑: 质量三角带 1/eps^2 IR 极点)。
 *)
-Get["/tmp/blade/Blade.wl"];
+Get["/home/ykm/work-knowledge/Projects/blade/Blade.wl"];
 
 pd = {k1^2, (k1 - p1)^2, (k1 + p2)^2};
 lm = {k1};

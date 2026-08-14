@@ -2,7 +2,7 @@
    Candidate poles of A(s) = IBP-determinant zeros = Landau set
 *)
 Get["/home/ykm/work-knowledge/Projects/blade/Blade.wl"];
-Get["/home/ykm/work-knowledge/Projects/B4R/B4R-PhaseSpace/BootstrapPhaseSpace.wl"];
+Get["/home/ykm/work-knowledge/Projects/B4R/B4R-PhaseSpace/src/BootstrapPhaseSpace.wl"];
 Print["[setup] Blade loaded"];
 
 pd = {l1^2, (l1 + p1)^2, (l1 + p1 + p2)^2, (l2 - p1 - p2)^2,

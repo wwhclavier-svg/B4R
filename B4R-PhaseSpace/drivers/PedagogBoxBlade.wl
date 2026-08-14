@@ -5,7 +5,7 @@
    4) BLReduce cross-check of concrete targets (pole structure vs bounds)
 *)
 Get["/home/ykm/work-knowledge/Projects/blade/Blade.wl"];
-Get["/home/ykm/work-knowledge/Projects/B4R/B4R-PhaseSpace/BootstrapPhaseSpace.wl"];
+Get["/home/ykm/work-knowledge/Projects/B4R/B4R-PhaseSpace/src/BootstrapPhaseSpace.wl"];
 Print["[setup] Blade + BootstrapPhaseSpace loaded"];
 
 pd = {k1^2, (k1 - p1)^2, (k1 - p1 - p2)^2, (k1 + p4)^2};

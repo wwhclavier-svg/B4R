@@ -5,7 +5,7 @@
       candidate set {0} -- s1=8 is a Landau-only point (Joint case)
 *)
 Get["/home/ykm/work-knowledge/Projects/FIDev/FIDev.wl"];
-Get["/home/ykm/work-knowledge/Projects/B4R/B4R-PhaseSpace/BootstrapPhaseSpace.wl"];
+Get["/home/ykm/work-knowledge/Projects/B4R/B4R-PhaseSpace/src/BootstrapPhaseSpace.wl"];
 Remove["Global`*"];
 
 (* --- cached Blade DE for Tri: {masters, invs, diffeq} --- *)

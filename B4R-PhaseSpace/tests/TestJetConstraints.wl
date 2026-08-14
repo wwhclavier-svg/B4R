@@ -15,11 +15,12 @@
    用法: wsl bash -c "wolframscript -file TestJetConstraints.wl"
 *)
 
-$FIDevFile = "/mnt/h/Work/Projects/FIDev/FIDev.wl";
-$B4RDir    = "/mnt/h/Work/Projects/BootstrapForReduction/B4R-PhaseSpace";
+$TestsDir  = DirectoryName[$InputFileName];
+$FIDevFile = FileNameJoin[{$TestsDir, "..", "..", "..", "FIDev", "FIDev.wl"}];
+$B4RDir    = FileNameJoin[{$TestsDir, ".."}];
 
 Get[$FIDevFile];
-Get[FileNameJoin[{$B4RDir, "BootstrapPhaseSpace.wl"}]];
+Get[FileNameJoin[{$B4RDir, "src", "BootstrapPhaseSpace.wl"}]];
 
 (* 清除 Global` 遮蔽符号 (同 TestMoreFamilies.wl) *)
 Scan[

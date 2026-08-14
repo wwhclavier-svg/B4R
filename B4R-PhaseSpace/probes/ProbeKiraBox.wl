@@ -2,7 +2,7 @@
    FIDev 手装后端上界 11; 扇区间对称后预期 ~6。
    运动学数值点: FIDev Box "Numeric" {s->3, t->2, u->-5}。
 *)
-Get["/mnt/h/Work/Projects/FIDev/FIDev.wl"];
+Get["/home/ykm/work-knowledge/Projects/FIDev/FIDev.wl"];
 RegisterAllFamilies[];
 top = Topology["Box", {msq -> 0}];
 fam = FindTopologyName[top];

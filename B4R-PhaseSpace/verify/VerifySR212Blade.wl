@@ -3,7 +3,7 @@
                        + (1-2eps)/(eps s) j[1,1,1,1,0]
    FP 数值积分, s=-1 (欧氏), eps=2/5 (d=3.2, 收敛域内)。
 *)
-Get["/mnt/h/Work/Projects/FIDev/FIDev.wl"];
+Get["/home/ykm/work-knowledge/Projects/FIDev/FIDev.wl"];
 RegisterAllFamilies[];
 top = Topology["SR212", {}];
 {U0, F0} = FPRepresentation[top];
