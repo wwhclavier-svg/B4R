@@ -13,9 +13,14 @@
 
 ### 11.1 核心恒等式（差分方程）
 
-$$R(d)^T\, c_\nu(d-2) = \sum_{\alpha\in S_R} k_\alpha(d)\, c_{\nu+\alpha}(d) \tag{$\star$}$$
+$$R(d)^T\, c_\nu(d-2) = \sum_{\alpha\in S_R} U_\alpha\Bigl[\prod_a(\nu_a+\alpha_a-1)_{\alpha_a}\Bigr]\, c_{\nu+\alpha}(d) \tag{$\star$}$$
 
-- $R(d)$：主积分维数递推矩阵；$k_\alpha$：1st Symanzik 多项式 $F$ 的单项式系数；$\alpha$ 跑过 $F$ 的支撑（raising，指标↑）。
+- $R(d)$：主积分维数递推矩阵；$U_\alpha$：**第一 Symanzik 多项式 $U(x)=\sum_\alpha U_\alpha x^\alpha$**
+  的生成树单项式系数（raising DRR，Tarasov [hep-th/9606018]、Lee [arXiv:1007.2256]；
+  系数含 Pochhammer $\prod_a(\nu_a{+}\alpha_a{-}1)_{\alpha_a}$，对 $d$ 无奇点）；
+  $\alpha$ 跑过 $U$ 的支撑（raising，指标↑）。**⚠ 2026-08-15 修正：原"1st Symanzik 多项式
+  $F$ / $k_\alpha$"为笔误——$F$ 是第二 Symanzik（含运动学），raising DRR 用的是 $U$，
+  系数记作 $U_\alpha$。**
 - **极点链**：指标↑、$d$ 每步 +2 向上生长（$F$-方向塔），塔顶可被 $\det R$ 零点吸收——$\vec r_m \in \ker R(d_*+2)^T$ 则残量被矩阵湮灭；$U$-方向对偶塔向下延伸（$d$ 每步 -2）。
 - **候选集**：$P(\nu) \subseteq \{s_0 - 2k \mid s_0 \in S,\ 0\le k\le \mathrm{depth}(\nu)\}$，$S$ = $\det R$ 零点 ∪ $R$ 元素极点；$S/2\mathbb{Z}$ 为规范不变量。
 - 吸收机制精确确认：残量恒平行于对应 $\det R$ 零点的**左零向量**（`check_absorb2.wl`：$2/3$ 塔在 $8/3$ 被吸收、$0$ 塔在 $2$ 被吸收、rank-5 的 $-2/3$ 在 $4/3$ 被吸收，逐一验证）。
@@ -85,6 +90,37 @@ $$R(d)^T\, c_\nu(d-2) = \sum_{\alpha\in S_R} k_\alpha(d)\, c_{\nu+\alpha}(d) \ta
 3. MatchingEngine B5 非齐次组装缺陷修复（§9.3）
 4. 如需复活 C 轨：重建 Sun2LT Laurent DB（需 DREAM 访问或换数据源）
 5. 根 README.md "sunrise row 待修" 等过期表述同步修正（待办）
+
+---
+
+## 13. TB123 差分模测试（2026-08-15）★
+
+> 完整记录: `B4R-Dimension/TB123-Test-Record.md`
+> 脚本: `tb123_{smoke,poles,analyze,drr,drr3,drr4,absorb,laurent,laurent2}.wl`
+> **理论总纲（2026-08-15 晚）**: `B4R-Dimension/B4R-DRR-Summary.md` —— 吸收判据修正
+> （张成检验）、δ-级数机制、残量空间/轨道/R_k 结构、SR212m3 对照,全部结论与文档地图。
+> 详细图谱: `TB123-Family-Atlas.md`、`SR212-Family-Atlas.md`;框架记号（U_α/B_β）见
+> `Idea_CoefMod.md` §2。**工作区分类索引**: `B4R-Dimension/INDEX.md`（395 文件按
+> 家族/主题分类导航）。
+
+### 13.1 核心结果
+
+| 项 | 结果 |
+|---|---|
+| 实际极点(15 目标, Blade) | dot↑ 出 {6},{8}; rank↑ 出 {3},{2}; 全部含 {4} |
+| DRR 构建 | **22×22 方阵**(15 用户 masters 不完备 → Blade 回退 maximal-cut → effMasters 重建) |
+| S(奇点集) | det R 零点 {8/3,3,10/3,4,5} ∪ R 元素 d-极点 {4,6} |
+| 候选集(单向 $s_0{-}2k$) | **14/15**——漏 {8} |
+| 候选集(双向 $s_0{\pm}2k$) | **15/15 ✅** |
+| Laurent 吸收检验 | 全部 25 极点实例 **NOT-absorbed → 传播型** |
+
+### 13.2 对主文档的修正(Idea_CoefMod.md §3)
+
+1. **候选集双向化**: $P(\nu) \subseteq \{s_0 \pm 2k\}$(向上 F-塔 + 向下 U-塔)
+2. **L 零点 = R 元素极点**: 闭合 $C(d{+}2)L(d)=I$ ⟹ $\det L = 1/\det R(d{+}2)$;
+   **向上传播的极点从 L 零点出发**(TB123: 4→6→8 链锚 6,8 均为 L 零点)
+3. **传播型 vs 吸收型**: 残量 ∈ ker(leading-order R(d0+2)) ⟺ 吸收; 否则传播。
+   SR212m3 是吸收型实例, TB123 是传播型实例——两型互补, 非普适规律。
 
 ---
 

@@ -20,16 +20,24 @@ $M_{cf}=\langle k_\nu c_\nu : k_\nu\in\mathbb{C}[d]\rangle$ 上作用两个算�
 
 §2 的联络关系即二者的交换约束
 
-$$R(d+2)^T\,c_\nu(d)=\sum_\alpha k_\alpha(d+2)\,c_{\nu+\alpha}(d+2)\tag{$\star$}$$
+$$R(d+2)^T\,c_\nu(d)=\sum_\alpha U_\alpha\Bigl[\prod_a (\nu_a+\alpha_a-1)_{\alpha_a}\Bigr]\,c_{\nu+\alpha}(d+2)\tag{$\star$}$$
 
 六个目标量都是这个差分模的代数不变量，按以下六步计算。
 
 ### 步骤 1 — 全局奇点集 $S$（极点集边界）
 
-$$S=\{\det R/L\text{ 零点}\}\cup\{R/L\text{ 元素极点}\}\cup\{\tilde k_\beta\text{ 极点}\}$$
+$$S=\{\det R/L\text{ 零点}\}\cup\{R/L\text{ 元素极点}\}\cup\{B_\beta\text{ 极点}\}$$
 
-- $k_\alpha$ 来自 1st Symanzik 多项式 $F$，是 $\nu+\alpha$ 分量的线性函数（乘常数），作为 $d$ 的函数**无奇点**，不贡献到 $S$。
-- $\tilde k_\beta$ 来自 Baikov 多项式，分母是**对所有 $\beta$ 统一的** Gram 行列式 $\times$ $d$ 的线性因子；贡献到 $S$ 的只有这两类奇点。
+- $U_\alpha$ 是**第一 Symanzik 多项式 $U(x)=\sum_\alpha U_\alpha x^\alpha$** 的单项式系数
+  （raising DRR，Tarasov [hep-th/9606018]、Lee [arXiv:1007.2256]；FIDev
+  `SymanzikMonomials` 即 $U$ 的单项式，每项 $x_{i_1}\cdots x_{i_L}$ 对应一棵生成树的
+  弦集）。raising 系数是 $U_\alpha\bigl[\prod_a(\nu_a{+}\alpha_a{-}1)_{\alpha_a}\bigr]$
+  （$(\cdot)_m$ 为 Pochhammer；$U$ 的单项式平方自由 ⟹ 退化为 $\prod_{a:\alpha_a=1}\nu_a$），
+  对 $d$ 无奇点，不贡献到 $S$。
+  **⚠ 修正（2026-08-15）：原"2nd Symanzik 多项式 $F$ / $k_\alpha$"表述错误——raising
+  DRR 用 $U$（第一 Symanzik），$F$（第二 Symanzik，含运动学）不进入 DRR 单项式。**
+- $B_\beta$ 来自 Baikov 多项式（lowering DRR 的单项式系数），分母是**对所有 $\beta$ 统一的**
+  Gram 行列式 $\times$ $d$ 的线性因子；贡献到 $S$ 的只有这两类奇点。
 - 规范不变量是移位等价类 $S/2\mathbb{Z}$（换基 $B(d)$ 下单个奇点可沿 $2\mathbb{Z}$ 移动），非固定位置。
 
 ### 步骤 2 — $(\nu,d)$ 空间里的极点链
@@ -80,7 +88,7 @@ $\vec r_m=(r^{(1)}_{d_0,m},\dots,r^{(M)}_{d_0,m})$（主积分编号为指标）
 
 ### 剩余代码化任务（原理已闭合，余下为显式计算）
 
-1. 显式提取 $\tilde k_\beta$ 的分母（Gram det $\times$ $d$ 线性因子），并入 $S$；
+1. 显式提取 $B_\beta$ 的分母（Gram det $\times$ $d$ 线性因子），并入 $S$；
 2. $(\nu,d)$ 链枚举（深度递增，固定 $\nu$ 截面）；
 3. 零空间消除的逐阶判定 → $m_{d_*}$；
 4. 留数递推 + $\ker R^T$ 约束代码化；
@@ -121,21 +129,26 @@ $$ M_{cf} := \Bigl\langle k_\nu\, c_\nu(d) \;\Big|\; k_\nu \in \mathbb{C}[d],\ \
 
 ## 2. DRR 给出的是函数方程，不只是模成员性
 
-维数递推关系（通过 2nd Symanzik 多项式 $F(x)$ 或 Baikov 多项式易得）：
+维数递推关系（通过**第一 Symanzik 多项式 $U(x)$** 的生成树单项式（raising，
+Tarasov [hep-th/9606018]、Lee [arXiv:1007.2256]）或 Baikov 多项式（lowering）易得）：
 
-$$ J_\nu(d-2) = \sum_{\alpha \in S_R} k_\alpha(d)\, J_{\nu+\alpha}(d), $$
+$$ J_\nu(d-2) = \sum_{\alpha \in S_R} U_\alpha\Bigl[\prod_a (\nu_a+\alpha_a-1)_{\alpha_a}\Bigr]\, J_{\nu+\alpha}(d), $$
 
-其中 $k_\alpha$ 是 $d$（及 $\nu$、运动学）的**多项式**，$F(x) = \sum_\alpha k_\alpha x^\alpha$。
+其中 $U_\alpha$ 是**第一 Symanzik 多项式 $U(x)=\sum_\alpha U_\alpha x^\alpha$** 的单项式系数
+（每项 $x_{i_1}\cdots x_{i_L}$ 对应一棵生成树；$(\cdot)_m$ 为 Pochhammer；$U$ 的单项式
+平方自由 ⟹ $\prod_a(\nu_a{+}\alpha_a{-}1)_{\alpha_a}=\prod_{a:\alpha_a=1}\nu_a$，
+对 $d$ 无依赖）。**⚠ 修正（2026-08-15）：原"2nd Symanzik 多项式 $F(x)$ / $k_\alpha$"
+错误——raising DRR 的单项式来自 $U$，不是 $F$。**
 
 两条路计算 $J_\nu(d-2)$：
 
-1. 用 DRR 再用 $d$ 处的约化：$J_\nu(d-2) = \sum_\alpha k_\alpha(d)\sum_i c_{\nu+\alpha,i}(d) J_i(d)$；
+1. 用 DRR 再用 $d$ 处的约化：$J_\nu(d-2) = \sum_\alpha U_\alpha\bigl[\prod_a(\nu_a{+}\alpha_a{-}1)_{\alpha_a}\bigr]\sum_i c_{\nu+\alpha,i}(d) J_i(d)$；
 2. 先在 $d-2$ 处约化，再用主积分的差分方程 $J_i(d-2) = \sum_j R_{ij}(d) J_j(d)$ 升回：
    $J_\nu(d-2) = \sum_j \bigl(\sum_i c_{\nu,i}(d-2) R_{ij}(d)\bigr) J_j(d)$。
 
 两者比较得到**恒等式**（而非原版仅有信息量为零的"$\tilde c_\nu \in M_{cf}$"）：
 
-$$ \boxed{\; R(d)^T\, c_\nu(d-2) \;=\; \sum_{\alpha \in S_R} k_\alpha(d)\, c_{\nu+\alpha}(d) \;} $$
+$$ \boxed{\; R(d)^T\, c_\nu(d-2) \;=\; \sum_{\alpha \in S_R} U_\alpha\Bigl[\prod_a(\nu_a{+}\alpha_a{-}1)_{\alpha_a}\Bigr]\, c_{\nu+\alpha}(d) \;} $$
 
 这是系数向量满足的**差分方程**：LHS 把 $c_\nu$ 移位到 $d-2$ 并用主积分的
 递推矩阵升回，RHS 是更高指标目标的系数向量的多项式组合。注意方向与 Laporta
@@ -145,7 +158,7 @@ $$ \boxed{\; R(d)^T\, c_\nu(d-2) \;=\; \sum_{\alpha \in S_R} k_\alpha(d)\, c_{\n
 
 把函数方程（relabel $d \to d_0+2$）写成
 
-$$ R(d_0+2)^T\, c_\nu(d_0) = \sum_\alpha k_\alpha(d_0+2)\, c_{\nu+\alpha}(d_0+2), \tag{$\star$} $$
+$$ R(d_0+2)^T\, c_\nu(d_0) = \sum_\alpha U_\alpha\Bigl[\prod_a(\nu_a{+}\alpha_a{-}1)_{\alpha_a}\Bigr]\, c_{\nu+\alpha}(d_0+2), \tag{$\star$} $$
 
 由此（传播方向经讨论修正，2026-08-13）：
 
@@ -155,26 +168,45 @@ $$ R(d_0+2)^T\, c_\nu(d_0) = \sum_\alpha k_\alpha(d_0+2)\, c_{\nu+\alpha}(d_0+2)
   dot/rank 上涨向高 $d$ 传播（tri0 的 $\{6\}\to\{6,8\}\to\{6,8,10\}$ 即此结构：
   更深的目标坐在塔的更高处）。
 - **吸收（链顶）**：塔在 $\det R(d_0+2) = 0$ 处可被吸收（奇异矩阵湮灭极方向，
-  塔顶无需伙伴极点）；$k_\alpha$ 的零点也可吸收。注意无限塔不被代数排除——
+  塔顶无需伙伴极点）；$U_\alpha$ 的 Pochhammer 因子零点也可吸收。注意无限塔不被代数排除——
   塔高的先验界需额外输入（渐近或 $U$-映射），经验上塔很短（SR212m3 高度 1）。
+- **⚠ 2026-08-15 L 零点修正（TB123 实证）**：$R$ 的元素极点即 $L$ 的零点
+  （闭合 $C(d{+}2)L(d)=I$ ⟹ $\det L(d) = 1/\det R(d{+}2)$：$R$ 元素在 $d$ 的
+  极点 = $L$ 在 $d{-}2$ 的零点）。**向上传播的极点从 $L$ 的零点出发**——
+  TB123 的 $\{4,6,8\}$ 链每级锚 $6,8$ 都是 $L$ 的零点（`TB123-Test-Record.md`
+  §5）。det R 零点（吸收点/向下塔）与 L 零点（向上塔源）是两种并列的锚。
+- **⚠ 2026-08-15 传播型 vs 吸收型（TB123 实证）**：Laurent 级数逐阶检验表明
+  残量可能**不在** $\ker R(d_0{+}2)^T$ 中——此时极点不被吸收，强制沿
+  $(\nu{+}\alpha,\ d{+}2)$ 向上传播（TB123 全部 25 个极点实例均为此型，
+  `tb123_laurent2.wl`）。SR212m3 的"残量 ∥ ker"是吸收型的实例，非普遍规律。
+  两型的判据：残量 $\vec r_m \in \ker[\text{leading-order } R(d_0{+}2)]^T$ ⟺ 吸收；
+  否则传播。这给出候选集锐化的精确机制：实际极点 = 候选集 ∩
+  {L-零点塔可达 ∧ 每级残量不被湮灭}。
 - **候选集（固定 $\nu$，逆向读法）**：$c_\nu$ 的极点必须坐在高度有限、顶部
   撞上 $S = \{\det R \text{ 零点}\} \cup \{R \text{ 元素极点}\}$ 的塔上：
+  向上塔（$F$-方向，指标↑, $d$ 每步 $+2$）与向下塔（$U$-方向）都要计入：
 
-$$ P(\nu) \subseteq \{s_0 - 2k \mid s_0 \in S,\ 0 \le k \le \mathrm{depth}(\nu)\}. $$
+$$ P(\nu) \subseteq \{s_0 \pm 2k \mid s_0 \in S,\ 0 \le k \le \mathrm{depth}(\nu)\}. \tag{2026-08-15 修正: 双向}$$
 
-  候选极点集、阶数界、增长窗口全部由 $R,\ k_\alpha,\ \tilde k_\beta$ 的奇点导出。
+  **⚠ 2026-08-15 双向修正（TB123 实证）**：原版只写 $s_0 - 2k$（向下），漏掉
+  F-方向向上塔。TB123 的 `j[1,1,1,1,2,2,0]`（dot=2 双传播子提升）实测极点
+  $\{4,6,8\}$，其中 $8 = 6+2$ 是向上移位——6 为 R 元素极点（= L 在 4 的零点）。
+  单向公式 14/15 覆盖，双向公式 15/15（`TB123-Test-Record.md` §4）。
+  候选极点集、阶数界、增长窗口全部由 $R,\ U_\alpha,\ B_\beta$ 的奇点导出。
   这正是 Abramov 型分母界定的结构：有理解的极点落在系数奇点的移位等价类中。
 - **$U$-方向的对偶塔（指标↑, $d$↓）**：另一方向
-  $c_\nu(d) = R(d)^T \sum_\beta \tilde k_\beta(d-2)\, c_{\nu+\beta}(d-2)$：
-  极点 $d_0$ 必须有"下方解释"——伙伴在 $d_0-2$ 有极点，或 $\tilde k_\beta(d_0-2)$
+  $c_\nu(d) = R(d)^T \sum_\beta B_\beta(d-2)\, c_{\nu+\beta}(d-2)$：
+  极点 $d_0$ 必须有"下方解释"——伙伴在 $d_0-2$ 有极点，或 $B_\beta(d_0-2)$
   有极点。**实测（rank 至 6，`sr212_3m_highrank_poles.txt`）**：SR212m3 的
   $\{0, 2/3\}$ 下方伙伴极点 $-2/3$（rank≥5）、$-2$（rank≥5）、$-4/3$（rank≥6）
   **确已出现**，随 rank 升高依次向下延伸，直接坐实 $U$-方向对偶塔；无需
-  $\tilde k_\beta$ 的极点来吸收。$\tilde k_\beta(d)$ 的极点预言可作独立检验，
+  $B_\beta$ 的极点来吸收。$B_\beta(d)$ 的极点预言可作独立检验，
   但不再是必需输入。
-- 注意：两个方向的 Tarasov 移位（$U$ 实现 $d \to d+2$，$F$ 实现 $d \to d-2$）
-  都是乘 Symanzik 多项式、**都升高指标**——不存在指标递降，"锚"不在主积分
-  而在 $S$。
+- 注意：两个方向的 Tarasov 移位——**Raising**（乘第一 Symanzik $U$ 的生成树单项式，
+  $d\to d-2$，指标 $\uparrow$；FIDev `RaisingDRR`）与 **Lowering**（乘 Baikov 多项式
+  单项式，$d\to d+2$，指标 $\downarrow$；FIDev `LoweringDRR`）。"锚"不在主积分
+  而在 $S$。**⚠ 修正（2026-08-15）：原写"$U$ 实现 $d\to d+2$、$F$ 实现 $d\to d-2$、
+  都升高指标"与 FIDev 实现及 Tarasov/Lee 文献不符——方向/多项式归属以代码为准。**
 
 这把 ansatz 的极点部分从"子图幂次计数 + 经验表"提升为**可推导**的对象。
 
@@ -282,7 +314,7 @@ $$ P(\nu) \subseteq \{s_0 - 2k \mid s_0 \in S,\ 0 \le k \le \mathrm{depth}(\nu)\
        e1 方向）、$2/3$ → $8/3$（残量 $\parallel(-\frac32,-\frac16,1)$）、$-2/3$ → $4/3$
        （残量 $\parallel(\frac{151}{46},\frac9{46},1)$）；rank-5 的 $-2$、rank-6 的 $-4/3$
        对应 $d_0{+}2 = 0,\,2/3$ **非 det 零点（R8 可逆）→ 不被 ker 吸收**——残量
-       落在 e1（tadpole²）方向，须由 $U$-方向对偶塔/$\tilde k_\beta$ 机制解释
+       落在 e1（tadpole²）方向，须由 $U$-方向对偶塔/$B_\beta$ 机制解释
        （原开放问题，至此给出否定性结论：不是 $\ker R^T$ 吸收）；
      - d=3 处 nullity 7（$(d-3)^8$ 大退化）；d=2 nullity 3。
 - 运动学因子化（§5）：$d$-极点与运动学极点因子化分离。差分方程中运动学只以
@@ -358,7 +390,7 @@ analyticity；Bitoun–Bogner 等的 IBP D-模；Abramov–Bronstein 关于线�
    $\{-2/3, -4/3, -2\}$（rank 5/6）。8×8 复核：$-2/3$ 被 $\ker R_8(4/3)^T$ 吸收 ✓；
    **$-2$、$-4/3$ 的 $d_0{+}2 = 0,\,2/3$ 处 $\det R_8 \neq 0$（可逆）→ 不被
    $\ker R^T$ 吸收**，其残量落在 e1（tadpole²）方向——"向下极点"的最终吸收机制
-   （$\tilde k_\beta(d)$ 极点或 $k_\alpha$ 零点、或 tadpole² 因子化结构）待定，
+   （$B_\beta(d)$ 极点或 $U_\alpha$ 的 Pochhammer 因子零点、或 tadpole² 因子化结构）待定，
    塔高界同样待定。
 7. **det L 零点假设检验（2026-08-14，`detL_analysis.wl` + `tri_detL_analysis.wl` +
    `vc111_detL_analysis.wl`）**：由闭合恒等式 $C(d{+}2)L(d)=I$ 直接得
@@ -439,6 +471,17 @@ analyticity；Bitoun–Bogner 等的 IBP D-模；Abramov–Bronstein 关于线�
      度可超过其 dot**（如 {4,-1,0,-4,1}：dot=2 而 deg=3，在 d¹ 阶有贡献）——RHS
      并非严格更缓；首阶平衡需包含全部 deg-p 伙伴（含子扇区）。齐次条件不产生自由
      多项式系数（$r$ 仍被 raising 侧 $R_0$ 唯一钉死）。
+   - **1 维子空间命题检验（2026-08-14，`poly_subspace_dim.wl`）**：检验
+     "$c_{\nu,i} = \sum A/(d-d_a)^k + \sum_n P_n d^n$ 中 $\{P_n\}$ 所在线性子空间
+     为 1 维"。96 个高 dot 目标实测：**完整多项式系数向量（8 分量 × 各幂次拼接）
+     张成空间秩 = 12（dot=3）/ 13（dot=4）——远非 1 维**；leading（最高次）系数
+     向量精确秩 = 3（支撑 {1,5,6} 的三个 topsector master 方向）。**但 leading
+     方向存在真实的近似 1 维结构**：~89% 的跨目标配对共线（10⁻⁶ 相对容差），典型
+     方向 $r_1{:}r_5{:}r_6 = 1.687 : -3.791$（dot=3）与 $1.690 : -3.802$（dot=4），
+     跨 dot 几乎相同；偏离源为 split-ISP 目标（如 {4,-1,1,-2,1} 的 leading 向量
+     只有 {1,6} 支撑）。**结论：κ=0 结构（$(L_0-\mathrm{pref}_0b_0I)$ nullity 2）
+     支持的是"leading 方向近似 1 维"，不支持整个多项式部分的 1 维性**——低次系数
+     自由度大（raising 递归 $R_0^{-T}$ 逐阶钉死、方向随目标结构变化）。
 8. **运动学依赖 det 零点的命运**：它们预言运动学依赖候选极点但未被观测——
    判定是规范 artifact（做显式基变换检验）还是系统性消去。（2026-08-14 更新：
    修复后 det R8 无运动学依赖 d-因子——旧观测为错位矩阵 artifact，见 §3 ⚠ item 6。）

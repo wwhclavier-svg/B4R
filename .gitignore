@@ -8,3 +8,6 @@ B4R-Dimension/_archive/
 # Run caches (Blade/FIIBP/DRR/AMFlow 内容寻址缓存, 可再生)
 cache/
 
+
+# Run logs (可再生, 不入库)
+*.log
