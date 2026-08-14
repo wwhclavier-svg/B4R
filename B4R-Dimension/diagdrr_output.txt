@@ -1,0 +1,173 @@
+FIDev loaded successfully.
+  FIFam  — Topology, ListTopologies, RegisterFamily, ...
+  FIRep  — FPRepresentation, LeePomeranski, BaikovPolynomial, ZeroSectorQ, ...
+  FIIBP — GenerateIBP, GenerateIBPSeeds, IBPSeeds, ...
+  FIIBPKira — KiraReduce, KiraMasters, KiraExport, KiraImport (外部 Kira 约化)
+  FIIBPBlade — BladeReduce, BladeMasters (Blade 约化后端, 默认推荐)
+  FIDRR — LoweringDRR, RaisingDRR, TarasovShift, DimensionalRecurrence, ...
+  FIDE  — GenerateDE, differential equations for master integrals
+
+========== bubEqual ==========
+  masters: {j[bubEqual, 1, 1], j[bubEqual, 1, 0]}
+Blade: a pacakge for block-triangular form improved Feynman integral decomposition.
+Version 2024/05/23.
+Author: Xin Guan, Xiao Liu, Yan-Qing Ma and Wen-Hao Wu.
+Number of defined symbols=68. Please see ?Blade`* for help.
+
+--------------------------------------------------
+BLSetReducerOptions->"IBPParameter" -> Automatic, "IntegralOrdering" -> 1, "CheckMastersQ" -> True, "FilterLevel" -> 3, "IBPForMapSector" -> False, "MaxIncrement" -> 2, "CloseSymmetry" -> False, "ExternalSymmetry" -> True, "CutNoDot" -> False, "BlackBoxRank" -> 2, "BlackBoxDot" -> 0, "MaxPrime" -> 200, "MaxDegree" -> 1000, "Reconstructor" -> "FiniteFlow"
+BLSetSchemeOptions->"OperatorExtendGQ" -> True, "MinimalSchemeRank" -> 1, "PartitionDot" -> True, "PartitionRankThreshold" -> 100, "UniqueSubsectorQ" -> True--------------------------------------------------
+    [BladeDRR] Tarasov: 9 shifted, 6 good targets.
+
+Modify default BLReducerOptions for one-loop reduction.
+CheckMastersQ is set to True when ExternalSymmetry is enabled.
+BLSetReducerOptions->"IBPParameter" -> Automatic, "IntegralOrdering" -> 1, "CheckMastersQ" -> True, "FilterLevel" -> 3, "IBPForMapSector" -> False, "MaxIncrement" -> 2, "CloseSymmetry" -> False, "ExternalSymmetry" -> True, "CutNoDot" -> False, "BlackBoxRank" -> 2, "BlackBoxDot" -> 0, "MaxPrime" -> 200, "MaxDegree" -> 1000, "Reconstructor" -> "FiniteFlow"    [BladeDRR] BLReduce: 6 targets, 2 preferred masters (symbolic kinematics)...
+
+DivideLevel -> 0
+Begin BLReduce...
+      Begin BLMaximalCutMasters...
+            BLMaximalCutMasters use time : 8.015s,   LeafCount = 16
+      Solve system id -> 1, Sector -> BL[DRRbubEqualBa9mmqoc6zth0ryhuzti17bbq8, {1, 1}]
+      Begin BLReduce...
+            Begin GenerateIBP...
+                  Begin BLIBPSystem...
+                        Rank: 2, Dots: 0, FilterLevel: 4
+                        BLIBPSystem use time : 9.763s,   LeafCount = 1
+                  Begin BLDatabaseInfo...
+                        BLDatabaseInfo use time : 4.922s,   LeafCount = 1
+                  GenerateIBP use time : 14.687000000000001s,   LeafCount = 3
+            Begin BLSolveNoBL...
+                  BLSolveNoBL use time : 1.6400000000000001s,   LeafCount = 89
+            BLReduce use time : 16.333000000000002s,   LeafCount = 89
+      Begin MergeReductionTable...
+            # masters ->2
+            merge system id -> 1
+            MergeReductionTable use time : 0.001s,   LeafCount = 89
+      BLReduce use time : 24.356s,   LeafCount = 30  CMatrix dims: {2, 2}
+  CMatrix (normalized d) = 
+    {3/(2*(-1 + d)), (-1 + d)^(-1)}
+    {0, 2/d}
+  CMatrix denominator zeros (P_rec): {0, 1}
+  CMatrix numerator zeros (coeff zeros): {}
+  CandidateDimPoles (physical P, d>=2): {2, 4, 6, 8, 10, 12}
+  PASS: bubEqual: physical-region recurrence poles P_rec cap [2,6] subset P
+  det C(d) = 3/((-1 + d)*d)
+  det C zeros (non-invertible Z_rec): {}
+  det C poles (divergent elements): {0, 1}
+  det C at physical poles: {2 -> 3/2, 4 -> 1/4, 6 -> 1/10}
+  PASS: bubEqual: det C != 0 at physical poles (recurrence regular there)
+  Z_rec cap P = {}   (empty = physical poles and non-invertibility points fully separated)
+
+========== VC111 ==========
+  masters: {j[VC111, 1, 1, 1], j[VC111, 1, 1, 0], j[VC111, 1, 0, 1], j[VC111, 0, 1, 1]}
+    [BladeDRR] Tarasov: 20 shifted, 10 good targets.
+    [BladeDRR] BLReduce: 10 targets, 4 preferred masters (symbolic kinematics)...
+
+DivideLevel -> 0
+Begin BLReduce...
+      Begin BLMaximalCutMasters...
+            BLMaximalCutMasters use time : 4.902s,   LeafCount = 25
+      Solve system id -> 1, Sector -> BL[DRRVC111B70j9hcbpit99xm19vd9ywsmrw, {1, 1, 1}]
+      Begin BLReduce...
+            Begin GenerateIBP...
+                  Begin BLIBPSystem...
+                        Rank: 2, Dots: 0, FilterLevel: 4
+                        BLIBPSystem use time : 11.426s,   LeafCount = 1
+                  Begin BLDatabaseInfo...
+                        BLDatabaseInfo use time : 4.25s,   LeafCount = 1
+                  GenerateIBP use time : 15.679s,   LeafCount = 3
+            Begin BLSolveNoBL...
+                  BLSolveNoBL use time : 2.207s,   LeafCount = 201
+            BLReduce use time : 17.895s,   LeafCount = 201
+      Begin MergeReductionTable...
+            # masters ->4
+            merge system id -> 1
+            MergeReductionTable use time : 0.001s,   LeafCount = 201
+      BLReduce use time : 22.807000000000002s,   LeafCount = 65  CMatrix dims: {4, 4}
+  CMatrix (normalized d) = 
+    {8/((-1 + d)*d), 0, 2/((-1 + d)*d), 4/((-1 + d)*d)}
+    {0, 8/d^2, 0, 0}
+    {0, 0, 12/d^2, 0}
+    {0, 0, 0, 24/d^2}
+  CMatrix denominator zeros (P_rec): {0, 1}
+  CMatrix numerator zeros (coeff zeros): {}
+  CandidateDimPoles (physical P, d>=2): {2, 3, 4, 5, 6, 7, 8, 9, 10}
+  PASS: VC111: physical-region recurrence poles P_rec cap [2,6] subset P
+  det C(d) = 18432/((-1 + d)*d^7)
+  det C zeros (non-invertible Z_rec): {}
+  det C poles (divergent elements): {0, 0, 0, 0, 0, 0, 0, 1}
+  det C at physical poles: {2 -> 144, 3 -> 1024/243, 4 -> 3/8, 5 -> 4608/78125, 6 -> 16/1215}
+  PASS: VC111: det C != 0 at physical poles (recurrence regular there)
+  Z_rec cap P = {}   (empty = physical poles and non-invertibility points fully separated)
+
+========== tri0deg ==========
+  masters: {j[tri0, 1, 1, 1], j[tri0, 1, 1, 0], j[tri0, 1, 0, 1]}
+
+                                 1
+Power::infy: Infinite expression - encountered.
+                                 0
+
+Thread::tdlen: Objects of unequal length in {1, 1, 1} + {-2, 0} cannot be combined.
+
+Thread::tdlen: Objects of unequal length in {1, 1, 1} + {-1, -1} cannot be combined.
+
+Thread::tdlen: Objects of unequal length in {1, 1, 1} + {0, -2} cannot be combined.
+
+General::stop: Further output of Thread::tdlen will be suppressed during this calculation.
+
+Total::tllen: Lists of unequal length in {{0, 0}, {1, 0, 1}} cannot be added.
+
+Total::tllen: Lists of unequal length in {{0, 0}, {1, 1, 0}} cannot be added.
+
+Total::tllen: Lists of unequal length in {{0, 0}, {1, 1, 1}} cannot be added.
+
+General::stop: Further output of Total::tllen will be suppressed during this calculation.
+    [BladeDRR] Tarasov: 9 shifted, 9 good targets.
+
+Modify default BLReducerOptions for one-loop reduction.
+CheckMastersQ is set to True when ExternalSymmetry is enabled.
+BLSetReducerOptions->"IBPParameter" -> Automatic, "IntegralOrdering" -> 1, "CheckMastersQ" -> True, "FilterLevel" -> 3, "IBPForMapSector" -> False, "MaxIncrement" -> 2, "CloseSymmetry" -> False, "ExternalSymmetry" -> True, "CutNoDot" -> False, "BlackBoxRank" -> 2, "BlackBoxDot" -> 0, "MaxPrime" -> 200, "MaxDegree" -> 1000, "Reconstructor" -> "FiniteFlow"    [BladeDRR] BLReduce: 9 targets, 3 preferred masters (symbolic kinematics)...
+error: wrong format of input integrals
+    [BladeDRR] PreferredMI->"None" failed/incomplete — falling back to Blade maximal-cut masters
+
+Modify default BLReducerOptions for one-loop reduction.
+CheckMastersQ is set to True when ExternalSymmetry is enabled.
+BLSetReducerOptions->"IBPParameter" -> Automatic, "IntegralOrdering" -> 1, "CheckMastersQ" -> True, "FilterLevel" -> 3, "IBPForMapSector" -> False, "MaxIncrement" -> 2, "CloseSymmetry" -> False, "ExternalSymmetry" -> True, "CutNoDot" -> False, "BlackBoxRank" -> 2, "BlackBoxDot" -> 0, "MaxPrime" -> 200, "MaxDegree" -> 1000, "Reconstructor" -> "FiniteFlow"error: wrong format of input integrals
+    [BladeDRR] BLReduce FAILED.
+    [DimensionalRecurrence] Blade path failed — falling back to Native
+
+                                 1
+Power::infy: Infinite expression - encountered.
+                                 0
+    [DimensionalRecurrence] kinSubs: {}
+    [DimensionalRecurrence] Calling ReduceIntegrals with 132 eqs, 9 targets...
+    [ReduceIntegrals] nonMasters=84 masters=3 nEqs=132
+    [ReduceIntegrals] RowReduce on {132, 87} symbolic matrix...
+    [ReduceIntegrals] RREF done, 59 non-zero rows.
+
+Infinity::indet: Indeterminate expression 0 ComplexInfinity encountered.
+
+Infinity::indet: Indeterminate expression 0 ComplexInfinity encountered.
+
+Infinity::indet: Indeterminate expression 0 ComplexInfinity encountered.
+
+General::stop: Further output of Infinity::indet will be suppressed during this calculation.
+  CMatrix dims: {3, 3}
+  CMatrix (normalized d) = 
+    {Indeterminate, Indeterminate, Indeterminate}
+    {Indeterminate, Indeterminate, Indeterminate}
+    {Indeterminate, Indeterminate, Indeterminate}
+  CMatrix denominator zeros (P_rec): {}
+  CMatrix numerator zeros (coeff zeros): {}
+  CandidateDimPoles (physical P, d>=2): {2, 4, 6, 8, 10, 12, 14}
+  PASS: tri0deg: physical-region recurrence poles P_rec cap [2,6] subset P
+
+Det::mindet: Input matrix contains an indeterminate entry.
+  det C(d) = Det[{{Indeterminate, Indeterminate, Indeterminate}, {Indeterminate, Indeterminate, Indeterminate}, {Indeterminate, Indeterminate, Indeterminate}}]
+  det C zeros (non-invertible Z_rec): {}
+  det C poles (divergent elements): {}
+  det C at physical poles: {2 -> non-numeric, 4 -> non-numeric, 6 -> non-numeric}
+  FAIL: tri0deg: det C != 0 at physical poles (recurrence regular there)
+  Z_rec cap P = {}   (empty = physical poles and non-invertibility points fully separated)
+
+===== summary: 5 PASS, 1 FAIL =====

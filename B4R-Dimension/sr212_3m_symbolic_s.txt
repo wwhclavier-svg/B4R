@@ -1,0 +1,138 @@
+# SR212m3 symbolic-kinematics reduction coefficients (d, msq, s symbolic)
+
+## j["SR212m3", 1, -3, 1, 0, 1]
+
+master j["SR212m3", 1, 0, 1, 0, 0]:
+  den = $d*(-2 + 3*$d)
+  num = -8*msq^2 - 16*msq*s - 26*msq^2*$d - 12*msq*s*$d - 6*s^2*$d + 69*msq^2*$d^2 + 52*msq*s*$d^2 + 11*s^2*$d^2
+  => \:5206\:6bcd\:4e0d\:542b s/msq (\:6781\:70b9\:4e0e\:8fd0\:52a8\:5b66\:65e0\:5173)
+
+master j["SR212m3", 1, 0, 1, 0, 1]:
+  den = 3*(-2 + 3*$d)
+  num = -42*msq^3 - 78*msq^2*s - 6*msq*s^2 - 2*s^3 + 81*msq^3*$d + 81*msq^2*s*$d + 27*msq*s^2*$d + 3*s^3*$d
+  => \:5206\:6bcd\:4e0d\:542b s/msq (\:6781\:70b9\:4e0e\:8fd0\:52a8\:5b66\:65e0\:5173)
+
+master j["SR212m3", 1, -1, 1, -1, 1]:
+  den = -2 + 3*$d
+  num = -4*(3*msq + s)*(-1 + 2*$d)
+  => \:5206\:6bcd\:4e0d\:542b s/msq (\:6781\:70b9\:4e0e\:8fd0\:52a8\:5b66\:65e0\:5173)
+
+## j["SR212m3", 1, 0, 1, -3, 1]
+
+master j["SR212m3", 1, 0, 1, 0, 0]:
+  den = $d*(-2 + 3*$d)
+  num = -8*msq^2 - 16*msq*s - 26*msq^2*$d - 12*msq*s*$d - 6*s^2*$d + 69*msq^2*$d^2 + 52*msq*s*$d^2 + 11*s^2*$d^2
+  => \:5206\:6bcd\:4e0d\:542b s/msq (\:6781\:70b9\:4e0e\:8fd0\:52a8\:5b66\:65e0\:5173)
+
+master j["SR212m3", 1, 0, 1, 0, 1]:
+  den = 3*(-2 + 3*$d)
+  num = -42*msq^3 - 78*msq^2*s - 6*msq*s^2 - 2*s^3 + 81*msq^3*$d + 81*msq^2*s*$d + 27*msq*s^2*$d + 3*s^3*$d
+  => \:5206\:6bcd\:4e0d\:542b s/msq (\:6781\:70b9\:4e0e\:8fd0\:52a8\:5b66\:65e0\:5173)
+
+master j["SR212m3", 1, -1, 1, -1, 1]:
+  den = -2 + 3*$d
+  num = -4*(3*msq + s)*(-1 + 2*$d)
+  => \:5206\:6bcd\:4e0d\:542b s/msq (\:6781\:70b9\:4e0e\:8fd0\:52a8\:5b66\:65e0\:5173)
+
+## j["SR212m3", 1, -2, 1, -1, 1]
+
+master j["SR212m3", 1, 0, 1, 0, 0]:
+  den = -2 + 3*$d
+  num = 2*(-4*msq^2 - msq*s - s^2 + 3*msq^2*$d + 2*msq*s*$d + s^2*$d)
+  => \:5206\:6bcd\:4e0d\:542b s/msq (\:6781\:70b9\:4e0e\:8fd0\:52a8\:5b66\:65e0\:5173)
+
+master j["SR212m3", 1, 0, 1, 0, 1]:
+  den = -2 + 3*$d
+  num = -2*msq*(msq - s)^2
+  => \:5206\:6bcd\:4e0d\:542b s/msq (\:6781\:70b9\:4e0e\:8fd0\:52a8\:5b66\:65e0\:5173)
+
+master j["SR212m3", 1, -1, 1, -1, 1]:
+  den = -2 + 3*$d
+  num = (3*msq + s)*$d
+  => \:5206\:6bcd\:4e0d\:542b s/msq (\:6781\:70b9\:4e0e\:8fd0\:52a8\:5b66\:65e0\:5173)
+
+## j["SR212m3", 1, -1, 1, -2, 1]
+
+master j["SR212m3", 1, 0, 1, 0, 0]:
+  den = -2 + 3*$d
+  num = 2*(-4*msq^2 - msq*s - s^2 + 3*msq^2*$d + 2*msq*s*$d + s^2*$d)
+  => \:5206\:6bcd\:4e0d\:542b s/msq (\:6781\:70b9\:4e0e\:8fd0\:52a8\:5b66\:65e0\:5173)
+
+master j["SR212m3", 1, 0, 1, 0, 1]:
+  den = -2 + 3*$d
+  num = -2*msq*(msq - s)^2
+  => \:5206\:6bcd\:4e0d\:542b s/msq (\:6781\:70b9\:4e0e\:8fd0\:52a8\:5b66\:65e0\:5173)
+
+master j["SR212m3", 1, -1, 1, -1, 1]:
+  den = -2 + 3*$d
+  num = (3*msq + s)*$d
+  => \:5206\:6bcd\:4e0d\:542b s/msq (\:6781\:70b9\:4e0e\:8fd0\:52a8\:5b66\:65e0\:5173)
+
+## j["SR212m3", 2, -1, 1, 0, 1]
+
+master j["SR212m3", 1, 0, 1, 0, 0]:
+  den = msq*(msq - s)*(9*msq - s)
+  num = -((5*msq - s)*(-4*msq - 3*s + 3*msq*$d + 2*s*$d))
+  => \:5206\:6bcd\:542b\:8fd0\:52a8\:5b66\:56e0\:5b50: {msq, msq - s, 9*msq - s}
+
+master j["SR212m3", 1, 0, 1, 0, 1]:
+  den = 6*msq*(msq - s)*(9*msq - s)
+  num = 60*msq^3 + 54*msq^2*s + 16*msq*s^2 - 2*s^3 - 27*msq^3*$d - 33*msq^2*s*$d - 5*msq*s^2*$d + s^3*$d
+  => \:5206\:6bcd\:542b\:8fd0\:52a8\:5b66\:56e0\:5b50: {msq, msq - s, 9*msq - s}
+
+master j["SR212m3", 1, -1, 1, -1, 1]:
+  den = 2*msq*(msq - s)*(9*msq - s)
+  num = (5*msq - s)*(-4 + 3*$d)
+  => \:5206\:6bcd\:542b\:8fd0\:52a8\:5b66\:56e0\:5b50: {msq, msq - s, 9*msq - s}
+
+## j["SR212m3", 2, -2, 1, 0, 1]
+
+master j["SR212m3", 1, 0, 1, 0, 0]:
+  den = msq*(msq - s)*(9*msq - s)
+  num = 53*msq^3 + 47*msq^2*s + 15*msq*s^2 - 3*s^3 - 33*msq^3*$d - 40*msq^2*s*$d - 9*msq*s^2*$d + 2*s^3*$d
+  => \:5206\:6bcd\:542b\:8fd0\:52a8\:5b66\:56e0\:5b50: {msq, msq - s, 9*msq - s}
+
+master j["SR212m3", 1, 0, 1, 0, 1]:
+  den = 6*msq*(msq - s)*(9*msq - s)
+  num = 186*msq^4 + 276*msq^3*s + 40*msq^2*s^2 + 12*msq*s^3 - 2*s^4 - 81*msq^4*$d - 126*msq^3*s*$d - 48*msq^2*s^2*$d - 2*msq*s^3*$d + s^4*$d
+  => \:5206\:6bcd\:542b\:8fd0\:52a8\:5b66\:56e0\:5b50: {msq, msq - s, 9*msq - s}
+
+master j["SR212m3", 1, -1, 1, -1, 1]:
+  den = 2*msq*(msq - s)*(9*msq - s)
+  num = (11*msq^2 + 6*msq*s - s^2)*(-4 + 3*$d)
+  => \:5206\:6bcd\:542b\:8fd0\:52a8\:5b66\:56e0\:5b50: {msq, msq - s, 9*msq - s}
+
+## j["SR212m3", 3, -1, 1, 0, 1]
+
+master j["SR212m3", 1, 0, 1, 0, 0]:
+  den = 4*msq^2*(msq - s)^2*(9*msq - s)^2
+  num = 252*msq^4 + 904*msq^3*s + 360*msq^2*s^2 - 184*msq*s^3 + 12*s^4 - 276*msq^4*$d - 961*msq^3*s*$d - 333*msq^2*s^2*$d + 173*msq*s^3*$d - 11*s^4*$d + 72*msq^4*$d^2 + 210*msq^3*s*$d^2 + 70*msq^2*s^2*$d^2 - 34*msq*s^3*$d^2 + 2*s^4*$d^2
+  => \:5206\:6bcd\:542b\:8fd0\:52a8\:5b66\:56e0\:5b50: {msq, msq - s, 9*msq - s}
+
+master j["SR212m3", 1, 0, 1, 0, 1]:
+  den = 24*msq^2*(msq - s)^2*(9*msq - s)^2
+  num = 1080*msq^5 + 4296*msq^4*s + 336*msq^3*s^2 + 560*msq^2*s^3 - 136*msq*s^4 + 8*s^5 - 1044*msq^5*$d - 3066*msq^4*s*$d - 900*msq^3*s^2*$d - 192*msq^2*s^3*$d + 88*msq*s^4*$d - 6*s^5*$d + 243*msq^5*$d^2 + 513*msq^4*s*$d^2 + 282*msq^3*s^2*$d^2 - 2*msq^2*s^3*$d^2 - 13*msq*s^4*$d^2 + s^5*$d^2
+  => \:5206\:6bcd\:542b\:8fd0\:52a8\:5b66\:56e0\:5b50: {msq, msq - s, 9*msq - s}
+
+master j["SR212m3", 1, -1, 1, -1, 1]:
+  den = 8*msq^2*(msq - s)^2*(9*msq - s)^2
+  num = -((-4 + 3*$d)*(-36*msq^3 - 220*msq^2*s + 68*msq*s^2 - 4*s^3 + 15*msq^3*$d + 67*msq^2*s*$d - 19*msq*s^2*$d + s^3*$d))
+  => \:5206\:6bcd\:542b\:8fd0\:52a8\:5b66\:56e0\:5b50: {msq, msq - s, 9*msq - s}
+
+## j["SR212m3", 1, -1, 3, 0, 1]
+
+master j["SR212m3", 1, 0, 1, 0, 0]:
+  den = 8*msq^2*(msq - s)^2*(9*msq - s)^2
+  num = 3168*msq^4 - 648*msq^3*s + 312*msq^2*s^2 - 152*msq*s^3 + 8*s^4 - 3198*msq^4*$d + 352*msq^3*s*$d - 76*msq^2*s^2*$d + 112*msq*s^3*$d - 6*s^4*$d + 711*msq^4*$d^2 - 30*msq^3*s*$d^2 - 24*msq^2*s^2*$d^2 - 18*msq*s^3*$d^2 + s^4*$d^2
+  => \:5206\:6bcd\:542b\:8fd0\:52a8\:5b66\:56e0\:5b50: {msq, msq - s, 9*msq - s}
+
+master j["SR212m3", 1, 0, 1, 0, 1]:
+  den = 6*(msq - s)^2*(9*msq - s)^2
+  num = (3*msq + s)*(-3 + $d)*(-168*msq^2 + 48*msq*s - 8*s^2 + 81*msq^2*$d - 18*msq*s*$d + s^2*$d)
+  => \:5206\:6bcd\:542b\:8fd0\:52a8\:5b66\:56e0\:5b50: {msq - s, 9*msq - s}
+
+master j["SR212m3", 1, -1, 1, -1, 1]:
+  den = (msq - s)^2*(9*msq - s)^2
+  num = -4*(3*msq - s)*(-3 + $d)*(-4 + 3*$d)
+  => \:5206\:6bcd\:542b\:8fd0\:52a8\:5b66\:56e0\:5b50: {msq - s, 9*msq - s}
+

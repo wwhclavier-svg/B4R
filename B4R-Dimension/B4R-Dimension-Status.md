@@ -1,11 +1,77 @@
 # B4R-Dimension 验证状态
 
-> 最后更新：2026-08-11（**核心纲领验证 5 案例全过 51/51**：bubEqual 12/12, bub0 12/12, bub1 11/11, bubEqual@s=3 8/8, triEqual 8/8；FIIBP 统一走 Blade，见 §9-§10）
-> 此前更新：2026-08-10（修正纲领 + 分轨实施计划 + A0 DREAM 验证完成）
+> 最后更新：2026-08-14（**差分模路线根因修复 + 项目审计**，见 §11-§12）
+> 此前更新：2026-08-11（核心纲领验证 5 案例全过 51/51：bubEqual 12/12, bub0 12/12, bub1 11/11, bubEqual@s=3 8/8, triEqual 8/8；FIIBP 统一走 Blade，见 §9-§10）
+> 更早：2026-08-10（修正纲领 + 分轨实施计划 + A0 DREAM 验证完成）
 
 ---
 
-## 8. CMatrix 根因修复（2026-08-11，tadpole 对账）★ 最新
+## 11. 差分模路线 + 根因修复（2026-08-13/14）★ 最新
+
+> 新路线：把约化系数向量 $c_\nu(d)$ 组织为 $\mathbb{C}[d]$-格 $M_{cf}$，DRR 给出系数向量之间的**函数方程** $(\star)$，其极点链分析**先验地**给出 ansatz 的候选极点集与阶数界。
+> 完整文档：`Idea_CoefMod.md`（原理闭合 + 六步计算链）、`ReductionCoeffPoles.md`（d 极点/零点汇总表）、`DRR-Closure-Archive.md`（DRR 闭合归档 + FIDev 问题记录）。
+
+### 11.1 核心恒等式（差分方程）
+
+$$R(d)^T\, c_\nu(d-2) = \sum_{\alpha\in S_R} k_\alpha(d)\, c_{\nu+\alpha}(d) \tag{$\star$}$$
+
+- $R(d)$：主积分维数递推矩阵；$k_\alpha$：1st Symanzik 多项式 $F$ 的单项式系数；$\alpha$ 跑过 $F$ 的支撑（raising，指标↑）。
+- **极点链**：指标↑、$d$ 每步 +2 向上生长（$F$-方向塔），塔顶可被 $\det R$ 零点吸收——$\vec r_m \in \ker R(d_*+2)^T$ 则残量被矩阵湮灭；$U$-方向对偶塔向下延伸（$d$ 每步 -2）。
+- **候选集**：$P(\nu) \subseteq \{s_0 - 2k \mid s_0 \in S,\ 0\le k\le \mathrm{depth}(\nu)\}$，$S$ = $\det R$ 零点 ∪ $R$ 元素极点；$S/2\mathbb{Z}$ 为规范不变量。
+- 吸收机制精确确认：残量恒平行于对应 $\det R$ 零点的**左零向量**（`check_absorb2.wl`：$2/3$ 塔在 $8/3$ 被吸收、$0$ 塔在 $2$ 被吸收、rank-5 的 $-2/3$ 在 $4/3$ 被吸收，逐一验证）。
+
+### 11.2 根因修正（2026-08-14）
+
+- 初判「全图 $U$ 算错」**有误**：`FPRepresentation` 的 $U$ 一直正确（与 $\det M$、AMFlow `EvaluateUF` 逐单项式一致）。
+- **真凶**：`SymanzikMonomials`/`BaikovMonomials` 信任 `Variables[poly]` 的顺序调 `CoefficientRules`，该顺序不保证是 `x[1],x[2],…`（SR212m3 实测 $x_2 \leftrightarrow x_3$ 错位）→ 指数向量写在错位基上 → raising 单项式 {1,3},{2,4} 被错记为 {1,2},{3,4}，不连通 master（tadpole²）raising 行退化为 0。
+- **修复**：`FIDev/FIDRR/FIDRR.wl` 两处 `SortBy[…, First]`；另修复 raising/lowering 前置因子 `μ=1 → μ=-1`（即 `(-1)^L`，`L=1` 符号错）。
+- **验证**：正确 $U$ 重建的 3×3 $R_3$：$\det R_3 = -\frac{2}{25}(d-3)^2(d-2)^2(3d-8)(3d-4)$（08-14 复核定稿 $-2/25$）；$(\star)$ 对 SR212m3 全部 ISP 目标**精确成立**（`fidev_drr_check.wl` 7/7）；FIDRR 回归 21/21。
+- **遗留**：`sr212_3m_drr8.mx`（8×8 CM）由错位单项式建成，其 det/零向量分析**作废**——需用修复后 $U$ 重建 8×8 CM 并重做全族 det 分析；**L=2 DRR 闭合（2/3 对角残差）需在正确 CM 上重新评估**。
+
+### 11.3 极点数据要点（SR212m3, msq=1, s=3/2）
+
+- 纯 ISP（dot=0）：rank≤2 无 d 极点；rank=3 出现 {0, 2/3}；rank=6 达 {-2,-4/3,-2/3,0,2/3}——全部落在 $S=\{2,3,4,4/3,8/3,5\}$ 的 $2\mathbb{Z}$ 移位闭包内（$U$-方向对偶塔实证）。
+- d 极点与运动学极点**因子化分离**；退化运动学（s=msq）触发额外 d 极点（UV/IR 奇点运动学↔维数切换）。
+- 全部单根；零点多为有理数（双 ISP master 公共零点 d=4/3 高度稳定）。
+
+---
+
+## 12. 审计记录（2026-08-14）★
+
+> 审计方式：静态审查（文档 + git 状态 + 文件清单）+ 实机验证（Mathematica 13.1.0 重跑关键脚本；注意 harness 沙箱默认禁 `/dev/shm`，Mathematica 启动需 full-access 权限）。
+
+### 12.1 实机验证结果
+
+| 验证 | 结果 |
+|------|:---:|
+| `fidev_U_check.wl` — FIDev U ≡ det M、单项式按下标正确排序 | ✅ |
+| `fidev_drr_check.wl` — $\det R_3$ 及 $(\star)$ 对全部 7 个 ISP 目标精确成立 | ✅ 7/7 |
+| `FIDRR_Test.wl` — FIDev 回归套件 | ✅ 21/21 |
+| （未重跑：`FIRep_Test` 权限升级被拒；`tri0_verify2` 依赖文档声明） | — |
+
+### 12.2 主要发现与处置
+
+| # | 发现 | 处置 |
+|---|------|------|
+| 1 | **FIDev 08-14 修复未提交 git**（SortBy、`(-1)^L`、blade 路径改名）——修复仅存在于工作树 | 已提交（FIDev 仓库） |
+| 2 | **B4R-Dimension 08-13/14 工作全部未跟踪**（98 .wl / 15 .m / 14 .txt / 3 新 md；`cache/` 422M） | 已提交；`cache/` 加入 .gitignore |
+| 3 | **HANDOVER 声明的旧交付物丢失**（磁盘与 git 均不存在）：`vc111_master_laurent.m`、`vc111_laurent_db.m`、`sun2lt_master_laurent.m`、`build_laurent_db.wl`、`A3_DREAM_4x4.wl`、`c1_sun2lt_*.wl`、`c3_s211_blade.wl`、`test_bladedrr_v2.wl`、`blade_reconcile.wl`、`A2_DREAM_VC111.wl`、`test_matching_engine.wl`、`test_b4_sunrise.wl`、`test_b5.wl`（后 3 个 HANDOVER 已标注丢失） | **C 轨（Sun2LT Laurent → sunrise matching）当前不可复现**；08-13/14 新路线不依赖 |
+| 4 | 主状态文档滞后（此前停留在 08-11）；README "sunrise row 待修" 表述随 08-14 根因修正过时 | 本文件已更新；README 待同步 |
+| 5 | DREAM 未安装于 `/home/ykm`（仅不可访问的 `/root`）→ DREAM 相关主张不可独立验证 | 记录在案 |
+| 6 | `DimensionalRecurrence` 用户主积分基在 SR212m3 回退 maximal-cut（请求 3 → 得 4，`check_seed3.log`） | 新路线用缓存 Blade 规则绕开；坑仍在（UsageNotes B4 坑 3/5） |
+| 7 | 环境：`/home` 85% 满（9.1G 空闲）；systemd-oomd 击杀风险（fam53 实证）；2 个换行符文件名垃圾文件（已改名 `amflow_d0_1over2.m` / `amflow_d0_3over2.m`） | 记录；`.log`/`.mx` 不入库（可再生成） |
+
+### 12.3 遗留 TODO
+
+1. 用修复后 $U$ **重建 8×8 CM** → 重做全族 det/零向量/吸收分析；重估 **L=2 DRR 闭合（2/3 残差）**（§11.2）
+2. rank-6 $-4/3$、rank-5 $-2$ 的吸收结构核对；运动学依赖 det 零点命运（规范 artifact vs 系统性消去）判定
+3. MatchingEngine B5 非齐次组装缺陷修复（§9.3）
+4. 如需复活 C 轨：重建 Sun2LT Laurent DB（需 DREAM 访问或换数据源）
+5. 根 README.md "sunrise row 待修" 等过期表述同步修正
+
+---
+
+## 8. CMatrix 根因修复（2026-08-11，tadpole 对账）
 
 **起因**：`verify_cmatrix.wl` 发现 CMatrix 连 tadpole 行都对不上解析比率（差两个数量级）。排查确认 CMatrix 管道有**五处叠加的 bug**，已全部修复并验证。
 

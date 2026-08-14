@@ -1,0 +1,44 @@
+# SR212m3 sunrise master dimensional recurrence (raising d -> d-2)
+
+M_i(d-2) = Sum_j CMatrix[[i,j]] M_j(d)
+Topology: SR212m3, propagators {1,3,5}=sunrise, {2,4}=ISP; symbolic msq, s.
+
+Masters:
+  M[1] = j["SR212m3", 1, 0, 1, 0, 0]
+  M[2] = j["SR212m3", 1, 1, 1, 0, 0]
+  M[3] = j["SR212m3", 1, 0, 1, 0, 1]
+  M[4] = j["SR212m3", 1, -1, 1, -1, 1]
+  M[5] = j["SR212m3", 1, 1, 1, 1, 0]
+  M[6] = j["SR212m3", 1, 1, 1, 1, 1]
+
+M[1](d-2) =
+
+M[2](d-2) =
+    + [((-2 + FIDev`FIDRR`Private`d)*(-11*msq + 3*FIDev`FIDRR`Private`d*msq + s - FIDev`FIDRR`Private`d*s))/(2*msq*(msq - s)^3)] M[1](d)
+    + [-1/2*((-3 + FIDev`FIDRR`Private`d)*(-10*msq^2 + 3*FIDev`FIDRR`Private`d*msq^2 - 12*msq*s + 2*FIDev`FIDRR`Private`d*msq*s + 2*s^2 - FIDev`FIDRR`Private`d*s^2))/(msq*(msq - s)^3)] M[2](d)
+
+M[3](d-2) =
+    + [-1/2*(396*msq^3 - 420*FIDev`FIDRR`Private`d*msq^3 + 99*FIDev`FIDRR`Private`d^2*msq^3 + 156*msq^2*s - 164*FIDev`FIDRR`Private`d*msq^2*s + 33*FIDev`FIDRR`Private`d^2*msq^2*s + 124*msq*s^2 - 124*FIDev`FIDRR`Private`d*msq*s^2 + 29*FIDev`FIDRR`Private`d^2*msq*s^2 - 4*s^3 + 4*FIDev`FIDRR`Private`d*s^3 - FIDev`FIDRR`Private`d^2*s^3)/(msq^2*(msq - s)^2*(9*msq - s)^2)] M[1](d)
+    + [(-2*(-3 + FIDev`FIDRR`Private`d)*(18*msq^3 - 198*msq^2*s + 81*FIDev`FIDRR`Private`d*msq^2*s + 54*msq*s^2 - 18*FIDev`FIDRR`Private`d*msq*s^2 - 2*s^3 + FIDev`FIDRR`Private`d*s^3))/(3*msq*(msq - s)^2*(9*msq - s)^2)] M[3](d)
+    + [(2*(-3 + FIDev`FIDRR`Private`d)*(-4 + 3*FIDev`FIDRR`Private`d)*(3*msq + s))/(msq*(msq - s)^2*(9*msq - s)^2)] M[4](d)
+
+M[4](d-2) =
+    + [-((-414*msq^3 + 249*FIDev`FIDRR`Private`d*msq^3 + 9*FIDev`FIDRR`Private`d^2*msq^3 + 134*msq^2*s - 87*FIDev`FIDRR`Private`d*msq^2*s + 27*FIDev`FIDRR`Private`d^2*msq^2*s - 174*msq*s^2 + 163*FIDev`FIDRR`Private`d*msq*s^2 - 37*FIDev`FIDRR`Private`d^2*msq*s^2 + 6*s^3 - 5*FIDev`FIDRR`Private`d*s^3 + FIDev`FIDRR`Private`d^2*s^3)/(msq*(msq - s)*(9*msq - s)^2))] M[1](d)
+    + [(-2*(-513*msq^3 + 342*FIDev`FIDRR`Private`d*msq^3 - 93*msq^2*s - 78*FIDev`FIDRR`Private`d*msq^2*s + 93*msq*s^2 - 6*FIDev`FIDRR`Private`d*msq*s^2 + s^3 - 2*FIDev`FIDRR`Private`d*s^3))/(3*(msq - s)*(9*msq - s)^2)] M[3](d)
+    + [(2*(-4 + 3*FIDev`FIDRR`Private`d)*(9*msq + 3*FIDev`FIDRR`Private`d*msq + 7*s - 3*FIDev`FIDRR`Private`d*s))/((msq - s)*(9*msq - s)^2)] M[4](d)
+
+M[5](d-2) =
+    + [-((-2 + FIDev`FIDRR`Private`d)^2/(msq*(msq - s)^3))] M[1](d)
+    + [((-2 + FIDev`FIDRR`Private`d)*(-18*msq + 5*FIDev`FIDRR`Private`d*msq - 4*s + FIDev`FIDRR`Private`d*s))/(msq*(msq - s)^3)] M[2](d)
+    + [(-2*(-3 + FIDev`FIDRR`Private`d)*(-7*msq + 2*FIDev`FIDRR`Private`d*msq - 9*s + 2*FIDev`FIDRR`Private`d*s))/(msq - s)^3] M[5](d)
+
+M[6](d-2) =
+    + [(-329832*msq^5 + 533808*FIDev`FIDRR`Private`d*msq^5 - 312630*FIDev`FIDRR`Private`d^2*msq^5 + 85314*FIDev`FIDRR`Private`d^3*msq^5 - 11133*FIDev`FIDRR`Private`d^4*msq^5 + 567*FIDev`FIDRR`Private`d^5*msq^5 - 849768*msq^4*s + 1445084*FIDev`FIDRR`Private`d*msq^4*s - 895034*FIDev`FIDRR`Private`d^2*msq^4*s + 258629*FIDev`FIDRR`Private`d^3*msq^4*s - 35223*FIDev`FIDRR`Private`d^4*msq^4*s + 1818*FIDev`FIDRR`Private`d^5*msq^4*s - 182696*msq^3*s^2 + 286032*FIDev`FIDRR`Private`d*msq^3*s^2 - 164474*FIDev`FIDRR`Private`d^2*msq^3*s^2 + 44738*FIDev`FIDRR`Private`d^3*msq^3*s^2 - 5876*FIDev`FIDRR`Private`d^4*msq^3*s^2 + 304*FIDev`FIDRR`Private`d^5*msq^3*s^2 + 75256*msq^2*s^3 - 123048*FIDev`FIDRR`Private`d*msq^2*s^3 + 73550*FIDev`FIDRR`Private`d^2*msq^2*s^3 - 20560*FIDev`FIDRR`Private`d^3*msq^2*s^3 + 2720*FIDev`FIDRR`Private`d^4*msq^2*s^3 - 138*FIDev`FIDRR`Private`d^5*msq^2*s^3 - 3152*msq*s^4 + 5376*FIDev`FIDRR`Private`d*msq*s^4 - 3384*FIDev`FIDRR`Private`d^2*msq*s^4 + 1020*FIDev`FIDRR`Private`d^3*msq*s^4 - 151*FIDev`FIDRR`Private`d^4*msq*s^4 + 9*FIDev`FIDRR`Private`d^5*msq*s^4 - 48*s^5 + 76*FIDev`FIDRR`Private`d*s^5 - 44*FIDev`FIDRR`Private`d^2*s^5 + 11*FIDev`FIDRR`Private`d^3*s^5 - FIDev`FIDRR`Private`d^4*s^5)/(4*(-5 + FIDev`FIDRR`Private`d)*(-3 + FIDev`FIDRR`Private`d)*msq^3*(msq - s)^5*(9*msq - s)^2)] M[1](d)
+    + [-1/4*((-2 + FIDev`FIDRR`Private`d)*(-88*msq^2 + 58*FIDev`FIDRR`Private`d*msq^2 - 13*FIDev`FIDRR`Private`d^2*msq^2 + FIDev`FIDRR`Private`d^3*msq^2 - 1004*msq*s + 480*FIDev`FIDRR`Private`d*msq*s - 66*FIDev`FIDRR`Private`d^2*msq*s + 2*FIDev`FIDRR`Private`d^3*msq*s + 372*s^2 - 234*FIDev`FIDRR`Private`d*s^2 + 47*FIDev`FIDRR`Private`d^2*s^2 - 3*FIDev`FIDRR`Private`d^3*s^2))/((-5 + FIDev`FIDRR`Private`d)*msq^2*(msq - s)^4)] M[2](d)
+    + [(-13608*msq^5 + 19296*FIDev`FIDRR`Private`d*msq^5 - 6804*FIDev`FIDRR`Private`d^2*msq^5 + 729*FIDev`FIDRR`Private`d^3*msq^5 - 171096*msq^4*s + 140244*FIDev`FIDRR`Private`d*msq^4*s - 34290*FIDev`FIDRR`Private`d^2*msq^4*s + 2511*FIDev`FIDRR`Private`d^3*msq^4*s - 13200*msq^3*s^2 + 22992*FIDev`FIDRR`Private`d*msq^3*s^2 - 8976*FIDev`FIDRR`Private`d^2*msq^3*s^2 + 954*FIDev`FIDRR`Private`d^3*msq^3*s^2 + 80*msq^2*s^3 - 1064*FIDev`FIDRR`Private`d*msq^2*s^3 + 548*FIDev`FIDRR`Private`d^2*msq^2*s^3 - 66*FIDev`FIDRR`Private`d^3*msq^2*s^3 + 1336*msq*s^4 - 1360*FIDev`FIDRR`Private`d*msq*s^4 + 404*FIDev`FIDRR`Private`d^2*msq*s^4 - 35*FIDev`FIDRR`Private`d^3*msq*s^4 - 120*s^5 + 116*FIDev`FIDRR`Private`d*s^5 - 34*FIDev`FIDRR`Private`d^2*s^5 + 3*FIDev`FIDRR`Private`d^3*s^5)/(12*msq^2*(msq - s)^5*(9*msq - s)^2)] M[3](d)
+    + [-1/4*((-4 + 3*FIDev`FIDRR`Private`d)*(2052*msq^3 - 780*FIDev`FIDRR`Private`d*msq^3 + 81*FIDev`FIDRR`Private`d^2*msq^3 + 5300*msq^2*s - 2308*FIDev`FIDRR`Private`d*msq^2*s + 225*FIDev`FIDRR`Private`d^2*msq^2*s - 1268*msq*s^2 + 556*FIDev`FIDRR`Private`d*msq*s^2 - 53*FIDev`FIDRR`Private`d^2*msq*s^2 + 60*s^3 - 28*FIDev`FIDRR`Private`d*s^3 + 3*FIDev`FIDRR`Private`d^2*s^3))/(msq^2*(msq - s)^5*(9*msq - s)^2)] M[4](d)
+    + [(-2*(-3 + FIDev`FIDRR`Private`d)*s*(-13*msq + 3*FIDev`FIDRR`Private`d*msq - 5*s + FIDev`FIDRR`Private`d*s))/(msq*(msq - s)^4)] M[5](d)
+    + [-(((-5 + FIDev`FIDRR`Private`d)*(-4 + FIDev`FIDRR`Private`d)*(msq + s))/(msq*(msq - s)^2))] M[6](d)
+    + [(-3*(-2 + FIDev`FIDRR`Private`d)*(-1880*msq^2 + 1488*FIDev`FIDRR`Private`d*msq^2 - 391*FIDev`FIDRR`Private`d^2*msq^2 + 34*FIDev`FIDRR`Private`d^3*msq^2 - 2296*msq*s + 1672*FIDev`FIDRR`Private`d*msq*s - 402*FIDev`FIDRR`Private`d^2*msq*s + 32*FIDev`FIDRR`Private`d^3*msq*s + 144*s^2 - 104*FIDev`FIDRR`Private`d*s^2 + 25*FIDev`FIDRR`Private`d^2*s^2 - 2*FIDev`FIDRR`Private`d^3*s^2))/(2*(-5 + FIDev`FIDRR`Private`d)*(-4 + FIDev`FIDRR`Private`d)*msq^2*(msq - s)^5)] M[7](d)
+    + [-1/2*(12160*msq^3 - 15324*FIDev`FIDRR`Private`d*msq^3 + 7056*FIDev`FIDRR`Private`d^2*msq^3 - 1413*FIDev`FIDRR`Private`d^3*msq^3 + 104*FIDev`FIDRR`Private`d^4*msq^3 + 28464*msq^2*s - 32280*FIDev`FIDRR`Private`d*msq^2*s + 13410*FIDev`FIDRR`Private`d^2*msq^2*s - 2427*FIDev`FIDRR`Private`d^3*msq^2*s + 162*FIDev`FIDRR`Private`d^4*msq^2*s - 592*msq*s^2 + 1268*FIDev`FIDRR`Private`d*msq*s^2 - 716*FIDev`FIDRR`Private`d^2*msq*s^2 + 157*FIDev`FIDRR`Private`d^3*msq*s^2 - 12*FIDev`FIDRR`Private`d^4*msq*s^2 + 288*s^3 - 352*FIDev`FIDRR`Private`d*s^3 + 154*FIDev`FIDRR`Private`d^2*s^3 - 29*FIDev`FIDRR`Private`d^3*s^3 + 2*FIDev`FIDRR`Private`d^4*s^3)/((-5 + FIDev`FIDRR`Private`d)*(-4 + FIDev`FIDRR`Private`d)*msq^2*(msq - s)^5)] M[8](d)
+

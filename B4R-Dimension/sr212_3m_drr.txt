@@ -1,0 +1,31 @@
+# SR212m3 sunrise master dimensional recurrence (raising d -> d-2)
+
+M_i(d-2) = Sum_j CMatrix[[i,j]] M_j(d)
+Topology: SR212m3, propagators {1,3,5}=sunrise, {2,4}=ISP; symbolic msq, s.
+
+Masters:
+  M[1] = j["SR212m3", 1, 0, 1, 0, 0]
+  M[2] = j["SR212m3", 1, 0, 1, 0, 1]
+  M[3] = j["SR212m3", 1, -1, 1, -1, 1]
+
+M[1](d-2) =
+
+M[2](d-2) =
+    + [(-396*msq^3 + 420*FIDev`FIDRR`Private`d*msq^3 - 99*FIDev`FIDRR`Private`d^2*msq^3 - 156*msq^2*s + 164*FIDev`FIDRR`Private`d*msq^2*s - 33*FIDev`FIDRR`Private`d^2*msq^2*s - 124*msq*s^2 + 124*FIDev`FIDRR`Private`d*msq*s^2 - 29*FIDev`FIDRR`Private`d^2*msq*s^2 + 4*s^3 - 4*FIDev`FIDRR`Private`d*s^3 + FIDev`FIDRR`Private`d^2*s^3)/(2*msq^2*(9*msq^2 - 10*msq*s + s^2)^2)] M[1](d)
+    + [(-2*(-54*msq^3 + 18*FIDev`FIDRR`Private`d*msq^3 + 594*msq^2*s - 441*FIDev`FIDRR`Private`d*msq^2*s + 81*FIDev`FIDRR`Private`d^2*msq^2*s - 162*msq*s^2 + 108*FIDev`FIDRR`Private`d*msq*s^2 - 18*FIDev`FIDRR`Private`d^2*msq*s^2 + 6*s^3 - 5*FIDev`FIDRR`Private`d*s^3 + FIDev`FIDRR`Private`d^2*s^3))/(3*msq*(9*msq^2 - 10*msq*s + s^2)^2)] M[2](d)
+    + [(2*(36*msq - 39*FIDev`FIDRR`Private`d*msq + 9*FIDev`FIDRR`Private`d^2*msq + 12*s - 13*FIDev`FIDRR`Private`d*s + 3*FIDev`FIDRR`Private`d^2*s))/(msq*(9*msq^2 - 10*msq*s + s^2)^2)] M[3](d)
+
+M[3](d-2) =
+    + [(414*msq^3 - 249*FIDev`FIDRR`Private`d*msq^3 - 9*FIDev`FIDRR`Private`d^2*msq^3 - 134*msq^2*s + 87*FIDev`FIDRR`Private`d*msq^2*s - 27*FIDev`FIDRR`Private`d^2*msq^2*s + 174*msq*s^2 - 163*FIDev`FIDRR`Private`d*msq*s^2 + 37*FIDev`FIDRR`Private`d^2*msq*s^2 - 6*s^3 + 5*FIDev`FIDRR`Private`d*s^3 - FIDev`FIDRR`Private`d^2*s^3)/(msq*(msq - s)*(9*msq - s)^2)] M[1](d)
+    + [(-2*(-513*msq^3 + 342*FIDev`FIDRR`Private`d*msq^3 - 93*msq^2*s - 78*FIDev`FIDRR`Private`d*msq^2*s + 93*msq*s^2 - 6*FIDev`FIDRR`Private`d*msq*s^2 + s^3 - 2*FIDev`FIDRR`Private`d*s^3))/(3*(msq - s)*(9*msq - s)^2)] M[2](d)
+    + [(2*(-36*msq + 15*FIDev`FIDRR`Private`d*msq + 9*FIDev`FIDRR`Private`d^2*msq - 28*s + 33*FIDev`FIDRR`Private`d*s - 9*FIDev`FIDRR`Private`d^2*s))/((msq - s)*(9*msq - s)^2)] M[3](d)
+
+
+## CMatrix (\:56e0\:5b50\:5316, \:516c\:5171\:7ea6\:53bb\:540e)
+
+CM[2,1] = -1/2*(396*msq^3 - 420*FIDev`FIDRR`Private`d*msq^3 + 99*FIDev`FIDRR`Private`d^2*msq^3 + 156*msq^2*s - 164*FIDev`FIDRR`Private`d*msq^2*s + 33*FIDev`FIDRR`Private`d^2*msq^2*s + 124*msq*s^2 - 124*FIDev`FIDRR`Private`d*msq*s^2 + 29*FIDev`FIDRR`Private`d^2*msq*s^2 - 4*s^3 + 4*FIDev`FIDRR`Private`d*s^3 - FIDev`FIDRR`Private`d^2*s^3)/(msq^2*(msq - s)^2*(9*msq - s)^2)
+CM[2,2] = (-2*(-3 + FIDev`FIDRR`Private`d)*(18*msq^3 - 198*msq^2*s + 81*FIDev`FIDRR`Private`d*msq^2*s + 54*msq*s^2 - 18*FIDev`FIDRR`Private`d*msq*s^2 - 2*s^3 + FIDev`FIDRR`Private`d*s^3))/(3*msq*(msq - s)^2*(9*msq - s)^2)
+CM[2,3] = (2*(-3 + FIDev`FIDRR`Private`d)*(-4 + 3*FIDev`FIDRR`Private`d)*(3*msq + s))/(msq*(msq - s)^2*(9*msq - s)^2)
+CM[3,1] = -((-414*msq^3 + 249*FIDev`FIDRR`Private`d*msq^3 + 9*FIDev`FIDRR`Private`d^2*msq^3 + 134*msq^2*s - 87*FIDev`FIDRR`Private`d*msq^2*s + 27*FIDev`FIDRR`Private`d^2*msq^2*s - 174*msq*s^2 + 163*FIDev`FIDRR`Private`d*msq*s^2 - 37*FIDev`FIDRR`Private`d^2*msq*s^2 + 6*s^3 - 5*FIDev`FIDRR`Private`d*s^3 + FIDev`FIDRR`Private`d^2*s^3)/(msq*(msq - s)*(9*msq - s)^2))
+CM[3,2] = (-2*(-513*msq^3 + 342*FIDev`FIDRR`Private`d*msq^3 - 93*msq^2*s - 78*FIDev`FIDRR`Private`d*msq^2*s + 93*msq*s^2 - 6*FIDev`FIDRR`Private`d*msq*s^2 + s^3 - 2*FIDev`FIDRR`Private`d*s^3))/(3*(msq - s)*(9*msq - s)^2)
+CM[3,3] = (2*(-4 + 3*FIDev`FIDRR`Private`d)*(9*msq + 3*FIDev`FIDRR`Private`d*msq + 7*s - 3*FIDev`FIDRR`Private`d*s))/((msq - s)*(9*msq - s)^2)
