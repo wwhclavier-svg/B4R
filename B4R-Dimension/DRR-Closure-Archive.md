@@ -14,7 +14,7 @@
 3. 确认与 **DRR 的极点** 及 **Det 零点** 的关系；
 4. 验证 raising/lowering DRR 的互逆（闭合）。
 
-**当前状态**：约化系数极点已获得系统数据；FIDev 的 DRR 关系准备（`RaisingDRR`/`LoweringDRR`）中发现并修复 2 个问题，但 `L≥2`（sunrise）的 DRR 闭合仍不成立，根因收敛到一个归一化常数因子（无质量下孤立为 `2/3`）。
+**当前状态（2026-08-14 更新）**：约化系数极点已获得系统数据；FIDev 的 DRR 关系准备中发现并修复的问题（含 2026-08-14 的单项式变量序根因修正，见 §2.2 与 UsageNotes B4 坑 1）已全部解决；**`L=2`（sunrise）DRR 闭合在修复后精确成立**——massive 8×8 与 massless 2×2 均验证 `C(d+2)L(d)=L(d-2)C(d)=I`（符号零矩阵）。旧"无质量下 2/3 归一化因子"是错位单项式 bug 的产物，**不是真实归一化问题**（详见 §3.1 更新与 `Idea_CoefMod.md` §3 ⚠ item 6）。
 
 ---
 
@@ -74,12 +74,14 @@
 | tadpole（解析） | 1 | 1 | ✅ `C(d+2)L(d)=1` |
 | TRI（1L3P） | 1 | 7 | ✅ 精确（符号零矩阵） |
 | BOX（1L4P） | 1 | 15 | ✅ 精确（符号零矩阵） |
-| sunrise（3 质量） | 2 | 8 | ❌ 块互逆失败 |
-| sunrise（无质量） | 2 | 2 | ❌ 对角残差 |
+| sunrise（3 质量） | 2 | 8 | ✅ **精确（符号零矩阵，2026-08-14 修复后重建，`sr212m3_rebuild_v2.wl`）** |
+| sunrise（无质量） | 2 | 2 | ✅ **精确（符号零矩阵 + 数值 4 点，2026-08-14，`massless_sunrise_close_v2.wl`）** |
 
-**结论**：`L=1` 全部精确闭合（`(-1)^L` 修复正确）；`L=2` 不闭合。
+**结论（2026-08-14）**：`L=1` 与 `L=2` 全部精确闭合。旧 `L=2` 失败源于 `RaisingDRR` 单项式变量序错位（`SortBy` 修复，FIDev commit 0cfd87f），非结构性问题。
 
-### 3.1 无质量 sunrise 的最干净诊断（2 master，DRR 对角）
+### 3.1 无质量 sunrise 的最干净诊断（2 master，DRR 对角）—— 2026-08-14 已闭合
+
+**旧（错位单项式）结果**：
 
 ```
 M1 = j[1,0,1,0,1]（无质量 banana corner）
@@ -90,20 +92,30 @@ L(d-2)C(d) = diag( 2/3,  (-9+2d)/(2(d-3)) )   ≠ I
 ```
 
 - 残差为对角矩阵；`M1` 块残差是**与 d 无关的常数 `-1/3`**（即 `C_{11}(d+2)L_{11}(d)=2/3` 而非 1）。
-- 指向 sunrise corner 的**归一化常数因子**（`3/2` 或 `2/3`），而非结构/符号错误。
+- 当时指向 sunrise corner 的**归一化常数因子**（`3/2` 或 `2/3`）——**此判断错误**。
+
+**修复后（2026-08-14，`massless_sunrise_close_v2.wl`）**：
+
+```
+C(d+2)L(d) - I = 0  (符号零矩阵),   L(d-2)C(d) - I = 0  (符号零矩阵)
+数值: d=5,6,7,11/2 全部 ||·||=0
+banana 块: C[1,1](d) = 4(-240+242d-81d^2+9d^3)/(3(d-4)),
+           L[1,1](d) = 3(d-2)/(4(d-1)(3d-4)(3d-2)),
+           C[1,1](d+2)·L[1,1](d) = 1  (符号成立)
+```
+
+- **`2/3` 残差消失**：根因是 `RaisingDRR` 用错位单项式（圈对 {1,2},{3,4} 代替 {1,3},{2,4}）生成错误的 raising 目标集 → C 行全错；`SortBy` 修复后闭合精确成立。"归一化常数因子"假说被否证。
 
 ### 3.2 排除的根因
 
 - **Baikov 多项式正确**：FIDev `BaikovPolynomial` 与 LandauTools/**BaikovLetter** 的标准 Baikov 表示（Gram 行列式 `V(l1,l2,p)`）一致。
 - **子图 Baikov 不存在**：banana 子图 `{1,3,5}` 有 `N=3 < csp=5`（标量积数），标准 Baikov 表示不闭合；lowering 必须用全图 Baikov（正确）。
 
-### 3.3 剩余真因（待定位）
+### 3.3 剩余真因（2026-08-14 已定位）
 
-`L=2` sunrise 闭合失败最可能是 sunrise corner（banana）的归一化常数因子。下一步：解析核对无质量 banana
+`L=2` sunrise 闭合失败的根因 = **`RaisingDRR` 单项式变量序错位**（`SymanzikMonomials`/`BaikovMonomials` 信任 `Variables` 顺序，SR212m3 上 $x_2 \leftrightarrow x_3$ 错位 → raising 单项式 {1,3},{2,4} 被错记为 {1,2},{3,4}；`FPRepresentation` 的 $U$ 本身正确）。修复：`FIDRR.wl` 两处 `SortBy[…,First]`（FIDev commit 0cfd87f）。修复后 `L=2` 闭合精确成立，无需引入任何 banana 归一化因子（§3.1 假说否证）。
 
-$$J(d)=\Gamma(3-\tfrac{3d}{2})\Gamma(\tfrac d2-1)^3/\Gamma(\tfrac{3d}{2}-3)\cdot(-s)^{3d/2-3}$$
-
-直接算 `J(d-2)/J(d)` 与 `J(d+2)/J(d)`，与 FIDev `C[1,1]`、`L[1,1]` 对比，定出 `2/3` 来自哪个前置因子（π 幂 / Γ 前置 / `(-s)^{3d/2-3}` 系数）。
+注：无质量 banana 的解析核对该假说当时看似合理的残留证据，现可作废（`J(d-2)/J(d)` 对比已无意义）。
 
 ---
 
@@ -139,7 +151,8 @@ $$J(d)=\Gamma(3-\tfrac{3d}{2})\Gamma(\tfrac d2-1)^3/\Gamma(\tfrac{3d}{2}-3)\cdot
 
 ## 5. 待办（下一步）
 
-1. **定位无质量 banana 的 `2/3` 归一化因子**（解析 `J(d±2)/J(d)` 对比）。
-2. 若确认为前置因子，修正 FIDev raising/lowering 的 banana 归一化。
-3. 将**子图 U 修复**正式合入 `FIDev/FIDRR/RaisingDRR`（当前为独立脚本）。
-4. 修正后重跑 sunrise `L=2` 闭合，逐块验 `C(d+2)L(d)=L(d-2)C(d)=I`。
+1. ~~**定位无质量 banana 的 `2/3` 归一化因子**~~ — **已关闭（2026-08-14）**：`2/3` 是错位单项式 bug 的产物，`SortBy` 修复后闭合精确成立（§3.1 更新）。
+2. ~~修正 FIDev raising/lowering 的 banana 归一化~~ — **不需要**（假说否证）。
+3. ~~**将子图 U 修复正式合入 `FIDev/FIDRR/RaisingDRR`**（当前为独立脚本 `sr212_raising_subgraph2.wl`）~~ — **已确认不需要（2026-08-14）**：重建的 R8 row 1（tadpole²）自动正确 $((d-2)^2/4msq^2, 0, \ldots)$，且 `fidev_drr_check.wl` 用修复后 `RaisingDRR`（全图 U + 正确单项式）直接成立——旧"漏子图生成树项"症状实为单项式错位的另一表现（错位单项式 {1,2},{3,4} 使 seed {1,0,1,0,0} 的 $k_\alpha = \nu_1\nu_2 = 0$ → 行退化为 0）；正确 {1,3} 单项式给出 $k_\alpha = \nu_1\nu_3 = 1 \to J_{2,0,2,0,0}$ 自动正确。独立脚本 `sr212_raising_subgraph2.wl` 可归档删除。
+4. ~~修正后重跑 sunrise `L=2` 闭合~~ — **已完成（2026-08-14）**：massive 8×8（`sr212m3_rebuild_v2.wl`）+ massless 2×2（`massless_sunrise_close_v2.wl`）均符号精确闭合。
+5. 新数据（2026-08-14 产出）：8×8 CM `sr212m3_drr8_v2.mx`/`sr212m3_lowering_v2.mx`；det R8 零点 $\{2^{(4)},3^{(8)},4/3,8/3^{(2)},10/3\}$；吸收检查（rank-3/5/6 极点残量 ∥ ker R8^T；$-2$、$-4/3$ 非 ker 吸收）详见 `Idea_CoefMod.md` §3 ⚠ item 6。
