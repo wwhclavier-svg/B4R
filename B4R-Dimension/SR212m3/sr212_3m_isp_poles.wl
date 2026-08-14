@@ -2,9 +2,7 @@
 (* sr212_3m_isp_poles.wl — 3-massive sunrise (SR212-3m) ISP 目标的 Blade 约化系数极点/零点表 *)
 (* 约定: 传播子 {1,3,5} 为 sunrise topsector; {2,4} 为相对 ISP (负指标). *)
 (* 运行: wolframscript -script sr212_3m_isp_poles.wl *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 
 dvar = $d;
 
@@ -24,7 +22,7 @@ SetTopology["SR212m3", Association[
   "Replacements" -> {p^2 -> s},
   "Top" -> {1, 0, 1, 0, 1}
 ]];
-numericRules = {msq -> 1, s -> 3/2};
+
 
 (* 从 poly(var) 中提取数值根 *)
 numRoots[poly_, var_] := Module[{fl, roots, fac, sol, root},

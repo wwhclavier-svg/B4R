@@ -1,14 +1,8 @@
 (* 修复 raising: 用子图 U (sector) 生成移位规则, 重算 C, 验 C·L=I *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
-SetTopology["SR212m3", Association[
-  "Label" -> "2L2P", "Loop" -> {l1, l2}, "Leg" -> {p},
-  "Propagators" -> {l1^2 - msq, (l1 + p)^2, l2^2 - msq, (l2 + p)^2, (l1 + l2 + p)^2 - msq},
-  "MomCons" -> {}, "Replacements" -> {p^2 -> s}, "Top" -> {1, 0, 1, 0, 1}
-]];
-fam = "SR212m3";
-cleanName[m_j] := j[fam, Sequence @@ Drop[List @@ m, 1]];
+Get["Common.wl"];
+
+
+
 masters = {j[fam,1,0,1,0,0], j[fam,1,1,1,0,0], j[fam,0,1,0,1,1], j[fam,0,1,-1,1,1],
   j[fam,1,0,1,0,1], j[fam,1,-1,1,-1,1], j[fam,1,1,1,1,0], j[fam,1,1,1,1,1]};
 seeds = Rest /@ (List @@ # & /@ masters);

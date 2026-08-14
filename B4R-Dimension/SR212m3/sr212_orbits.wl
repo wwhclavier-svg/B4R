@@ -1,10 +1,8 @@
 (* sr212_orbits.wl — ±2 轨道内跨极点残量方向共线性检验 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
-fam = "SR212m3";
-kinH = {msq -> 1, s -> 3/2};
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
+Get["Common.wl"];
+
+
+
 Get["sr212m3_drr8_v2.mx"];
 Get["sr212_3m_highrank.mx"];
 rulesA2 = rulesA;

@@ -1,16 +1,14 @@
 (* tb123_drr.wl — TB123 raising DRR + det R 零点 + 候选集对照 *)
 (* 依赖: tb123_poles.mx (由 tb123_poles.wl 生成) *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 
-fam = "TB123";
+
 top = Topology["TB123"];
 If[!FileExistsQ["tb123_poles.mx"], Print["NO tb123_poles.mx"]; Quit[]];
 Get["tb123_poles.mx"];
 Print["loaded: #targets=", Length[targets], " #masters=", Length[masters]];
 
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
+
 seeds = Rest /@ (List @@ # & /@ masters);
 
 (* [1] Raising DRR *)
@@ -43,7 +41,7 @@ DumpSave["tb123_drr.mx", {CM, masters, effR, drR}];
 
 (* [2] det R 零点 S — 运动学数值化 (generic 点 s=3,s1=2,s2=4) 后提取 d 因子 *)
 Print["### [2] det R zeros ###"];
-kinNum = {s -> 3, s1 -> 2, s2 -> 4};
+
 detR = Det[CM];
 detRnum = Together[detR /. kinNum];
 Print["  detR (numeric kin): d-degree=", Exponent[detRnum, d],

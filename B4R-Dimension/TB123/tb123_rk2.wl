@@ -1,7 +1,5 @@
 (* tb123_rk2.wl — 补算: [B] sp=4 修正 + rank3@1 极点阶/吸收 + R_0(4) 验证 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 Get["tb123_poles2.mx"];
 allR = rules;
 Get["tb123_fracspan_rules.mx"];
@@ -9,13 +7,12 @@ allR = DeleteDuplicates[Join[allR, allRules]];
 Get["tb123_rank34_rules.mx"];
 allR = DeleteDuplicates[Join[allR, newRules]];
 Get["tb123_drr.mx"];
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
-kinNum = {s -> 3, s1 -> 2, s2 -> 4};
+
+
 CMd = CM /. normD;
 rulesF[nu_] := First[Select[allR, Rest[List @@ #[[1]]] === nu &]][[2]];
-coeffVec[nu_] := Table[Coefficient[rulesF[nu], effR[[i]]], {i, Length[effR]}];
-lc[nu_, d0_, ord_] := Table[If[coeffVec[nu][[i]] === 0, 0,
-  SeriesCoefficient[Series[coeffVec[nu][[i]] /. normD, {d, d0, 3}], ord]], {i, 22}] /. kinNum;
+
+
 inKer[v_, M_] := Norm[N[M . v]] < 10^-6;
 
 Print["[B-fix] sp=4 (元素极点 ∩ det 8 阶零点): R_0 用 Limit 法验证 + rank2@2"];

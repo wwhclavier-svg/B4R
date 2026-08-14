@@ -1,15 +1,9 @@
 (* sr212_3m_drr.wl — SR212m3 sunrise 主积分的维数递推矩阵 (raising: d -> d-2) *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 
-SetTopology["SR212m3", Association[
-  "Label" -> "2L2P", "Loop" -> {l1, l2}, "Leg" -> {p},
-  "Propagators" -> {l1^2 - msq, (l1 + p)^2, l2^2 - msq, (l2 + p)^2, (l1 + l2 + p)^2 - msq},
-  "MomCons" -> {}, "Replacements" -> {p^2 -> s}, "Top" -> {1, 0, 1, 0, 1}
-]];
 
-fam = "SR212m3";
+
+
 masters = {
   j[fam, 1, 0, 1, 0, 0],
   j[fam, 1, 0, 1, 0, 1],
@@ -17,7 +11,7 @@ masters = {
 };
 seeds = Rest /@ (List @@ # & /@ masters);
 
-cleanName[m_j] := j[fam, Sequence @@ Drop[List @@ m, 1]];
+
 
 Print["Masters: ", cleanName /@ masters];
 Print["Seeds: ", seeds];

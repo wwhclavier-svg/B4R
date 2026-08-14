@@ -1,14 +1,12 @@
 (* tb123_smoke.wl — TB123 (2L3P Tri-Box) 冒烟测试 *)
 (* 目标: 验证 BladeReduce 对 TB123 族可用, 提取约化系数的实际 d 极点 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 
 Print["=== TB123 topology ==="];
 Print[Topology["TB123"]];
 Print["Top: ", TopSector[Topology["TB123"]]];
 
-fam = "TB123";
+
 Print["=== Smoke: BladeReduce on corner + dotted targets ==="];
 targets = {
   j[fam, 1, 1, 1, 1, 1, 1, 0],   (* corner *)

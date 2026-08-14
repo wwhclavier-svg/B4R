@@ -1,23 +1,14 @@
 (* tb123_laurent2.wl — Laurent 吸收检验 (平坦结构, 避开 wolframscript If 解析坑) *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 Get["tb123_drr.mx"];
 If[FileExistsQ["tb123_poles2.mx"], Get["tb123_poles2.mx"]; poleTable = poleTable2,
   Get["tb123_poles.mx"]];
 
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
-CMd = CM /. normD;
-kinNum = {s -> 3, s1 -> 2, s2 -> 4};
 
-numRoots[poly_, var_] := Module[{fl, roots, fac, sol},
-  If[FreeQ[poly, var] || !PolynomialQ[poly, var], Return[{}]];
-  fl = FactorList[poly]; roots = {};
-  Do[fac = fl[[i, 1]]; If[FreeQ[fac, var], Continue[]];
-    sol = Quiet[Solve[fac == 0, var]];
-    Do[If[NumericQ[d /. sol[[j]]], AppendTo[roots, d /. sol[[j]]]], {j, Length[sol]}],
-    {i, Length[fl]}];
-  Sort[DeleteDuplicates[roots]]];
+CMd = CM /. normD;
+
+
+
 
 detRnum = Together[Det[CMd] /. kinNum];
 Sdet = numRoots[Numerator[detRnum], d];

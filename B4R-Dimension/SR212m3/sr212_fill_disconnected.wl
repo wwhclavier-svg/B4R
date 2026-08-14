@@ -1,7 +1,5 @@
 (* 用解析/1-loop 约化补齐 3 个不连通 master 的 raising 行, 验 C·L=I *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 
 (* 1-loop 等质量 bubble: B[2,1], B[1,2] 约化到 {B[1,1], T(msq)} *)
 SetTopology["BUB1m", Association[

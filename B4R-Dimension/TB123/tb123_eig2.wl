@@ -1,11 +1,9 @@
 (* tb123_eig2.wl — 本征值零点阶数 (比值法, 稳健) *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 Get["tb123_drr.mx"];
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
+
 CMd = CM /. normD;
-kinNum = {s -> 3, s1 -> 2, s2 -> 4};
+
 
 (* 比值法: 两个偏移 eps1 > eps2, 本征值按模排序配对, k = log ratio / log(eps1/eps2) *)
 eigOrders2[d0_, eps1_, eps2_] := Module[{M1, M2, ev1, ev2, k},
@@ -52,7 +50,7 @@ Print["4    (8)  |  19(Res)| 有限: 4个2阶+3个1阶     | d0=2: rank2@2 阶 1
 Print["5    (3)  |  3      | 3个1阶                  | d0=3: rank1@3 阶 1 (被吸收)"];
 Print["--- 观测极点阶数 vs 本征值零点阶数 ---"];
 Get["tb123_poles2.mx"];
-rulesF[nu_] := First[Select[rules, Rest[List @@ #[[1]]] === nu &]][[2]];
+
 poleOrdT[nu_, d0_] := Module[{sd}, sd = Quiet[Series[rulesF[nu] /. normD, {d, d0, 3}]];
   If[Head[sd] === SeriesData, -sd[[4]], 0]];
 Print["rank1@3 (d0=3, sp=5): 极点阶 = ", poleOrdT[{1,1,1,1,1,1,-1}, 3],

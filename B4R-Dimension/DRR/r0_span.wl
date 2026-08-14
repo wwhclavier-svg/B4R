@@ -1,10 +1,8 @@
 (* r0_span.wl — d0=4 处 r0 (常数项残量) 的张成维 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 Get["../TB123/tb123_poles2.mx"];
 Get["../TB123/tb123_drr.mx"];
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
+
 rulesF[nu_] := First[Select[rules, Rest[List @@ #[[1]]] === nu &]][[2]];
 coeffVec[nu_] := Table[Coefficient[rulesF[nu], effR[[i]]], {i, Length[effR]}];
 lcoef[nu_, d0_, ord_] := Table[If[coeffVec[nu][[i]] === 0, 0,

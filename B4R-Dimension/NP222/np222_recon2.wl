@@ -1,8 +1,6 @@
 (* 验证 v4: Σ_a rm[i,a]*coeffM[a,j] 数值 == CM[i,j]? 行序是否一致 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
-kin = {s -> 3, s2 -> 1, msq -> 1};
+Get["Common.wl"];
+
 Get["np222_drr_raising_v4.mx"];
 rm = drR["ReductionMatrix"];
 coeffM = drR["CoefficientMatrix"];

@@ -1,7 +1,5 @@
 (* solve_k.wl — 从数据反解移位系数 k (graph-U 移位集) *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 SetTopology["SR212m3", Association[
   "Label" -> "2L2P", "Loop" -> {l1, l2}, "Leg" -> {p},
   "Propagators" -> {l1^2 - msq, (l1 + p)^2, l2^2 - msq, (l2 + p)^2, (l1 + l2 + p)^2 - msq},

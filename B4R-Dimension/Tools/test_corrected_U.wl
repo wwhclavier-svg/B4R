@@ -1,13 +1,8 @@
 (* test_corrected_U.wl — 用图论修正的 U 测试系数恒等式 *)
 (* 正确 U = (x1+x2)(x3+x4) + x5(x1+x2+x3+x4): 单项式对 = {1,3},{1,4},{2,3},{2,4},{1,5},{2,5},{3,5},{4,5} *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
-SetTopology["SR212m3", Association[
-  "Label" -> "2L2P", "Loop" -> {l1, l2}, "Leg" -> {p},
-  "Propagators" -> {l1^2 - msq, (l1 + p)^2, l2^2 - msq, (l2 + p)^2, (l1 + l2 + p)^2 - msq},
-  "MomCons" -> {}, "Replacements" -> {p^2 -> s}, "Top" -> {1, 0, 1, 0, 1}]];
-kin = {msq -> 1, s -> 3/2};
+Get["Common.wl"];
+
+
 Get["../SR212m3/sr212_3m_isp_rules_v3.mx"]; rules3 = rulesA; mast3 = mast; Clear[rulesA, mast, targets];
 Get["../SR212m3/sr212_3m_isp_rules_v4.mx"]; rules4 = rulesA; mast4 = mast; Clear[rulesA, mast, targets];
 Get["../SR212m3/sr212_3m_drr8.mx"];

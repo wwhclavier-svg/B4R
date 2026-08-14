@@ -1,7 +1,5 @@
 (* 不等质量 sunrise (SR212): 得到 j[1,-3,1,0,1] 的约化系数 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 RegisterAllFamilies[];
 
 (* SR212: 传播子 {1,3,5}=sunrise (m1,m3,m5 不等), {2,4}=ISP *)

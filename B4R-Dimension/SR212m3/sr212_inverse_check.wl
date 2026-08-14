@@ -1,7 +1,5 @@
 (* 验证 raising C 与 lowering L 的互逆性 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 
 (* raising C(d): J(d-2) = C(d) J(d) *)
 Get["sr212_3m_drr8.mx"];

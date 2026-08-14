@@ -1,7 +1,5 @@
 (* sr212_sunrise_isp_probe.wl — probe SR212 sunrise-subsector ISP targets *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 
 top = Topology["SR212", {s -> 1}];
 (* sunrise subsector: props {1,3,5}; ISPs relative to it: positions 2,4 *)

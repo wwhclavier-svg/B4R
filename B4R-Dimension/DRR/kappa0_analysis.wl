@@ -1,11 +1,9 @@
 (* kappa0_analysis.wl — kappa=1/d 无穷远结构: 齐次解? R0/L0 可逆性 + 首项递归验证 *)
 (* 2026-08-14: 用户问题 — L 的 kappa-零点与 c 的 kappa-极点能否递归消除产生齐次解 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 
-fam = "SR212m3";
-kinH = {msq -> 1, s -> 3/2};
+
+
 masters = {j[fam,1,0,1,0,0], j[fam,1,1,1,0,0], j[fam,0,1,0,1,1], j[fam,0,1,-1,1,1],
   j[fam,1,0,1,0,1], j[fam,1,-1,1,-1,1], j[fam,1,1,1,1,0], j[fam,1,1,1,1,1]};
 

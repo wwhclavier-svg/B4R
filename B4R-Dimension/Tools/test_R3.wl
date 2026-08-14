@@ -1,12 +1,7 @@
 (* test_R3.wl — 自洽小闭环: 修正 U → 3×3 R → 系数恒等式 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
-SetTopology["SR212m3", Association[
-  "Label" -> "2L2P", "Loop" -> {l1, l2}, "Leg" -> {p},
-  "Propagators" -> {l1^2 - msq, (l1 + p)^2, l2^2 - msq, (l2 + p)^2, (l1 + l2 + p)^2 - msq},
-  "MomCons" -> {}, "Replacements" -> {p^2 -> s}, "Top" -> {1, 0, 1, 0, 1}]];
-kin = {msq -> 1, s -> 3/2};
+Get["Common.wl"];
+
+
 
 (* 1. 新鲜约化 M5 的三个修正伙伴 (rank-0 dot-2) *)
 rank0targets = {j["SR212m3",2,0,2,0,1], j["SR212m3",2,0,1,0,2], j["SR212m3",1,0,2,0,2]};

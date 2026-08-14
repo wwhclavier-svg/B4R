@@ -1,13 +1,8 @@
 (* test_T_function.wl — 函数级检验 Tarasov raising 恒等式 (极点目标) *)
 (* J_ν(d-2) = Σ k_α J_{ν+α}(d), ν = {1,-3,1,0,1}, AMFlow 主积分 ε 展开 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
-SetTopology["SR212m3", Association[
-  "Label" -> "2L2P", "Loop" -> {l1, l2}, "Leg" -> {p},
-  "Propagators" -> {l1^2 - msq, (l1 + p)^2, l2^2 - msq, (l2 + p)^2, (l1 + l2 + p)^2 - msq},
-  "MomCons" -> {}, "Replacements" -> {p^2 -> s}, "Top" -> {1, 0, 1, 0, 1}]];
-kin = {msq -> 1, s -> 3/2};
+Get["Common.wl"];
+
+
 Get["../SR212m3/sr212_3m_isp_rules_v3.mx"]; rules3 = rulesA; mast3 = mast; Clear[rulesA, mast, targets];
 Get["../SR212m3/sr212_3m_isp_rules_v4.mx"]; rules4 = rulesA; mast4 = mast; Clear[rulesA, mast, targets];
 coeff3[nu_List] := Module[{tgt = j["SR212m3", Sequence @@ nu], src, expr},

@@ -1,9 +1,7 @@
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 RegisterAllFamilies[];
 normD = {x_Symbol /; SymbolName[x] === "d" :> d};
-kin = {m1 -> 1, m2 -> 2, m3 -> 3, m4 -> 4, M1 -> 1, M2 -> 2, M3 -> 3, M4 -> 4, s -> 5, t -> 6};
+
 top = Topology["BOX", kin];
 corners = Select[Tuples[{0, 1}, 4], Total[#] >= 1 &];
 targs = j["BOX", Sequence @@ #] & /@ corners;

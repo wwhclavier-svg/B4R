@@ -1,10 +1,8 @@
 (* tb123_orbits.wl — TB123 ±2 轨道内残量方向共线性检验 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
-fam = "TB123";
+Get["Common.wl"];
+
 top = Topology["TB123"];
-jT = j[fam, Sequence @@ #] &;
+
 
 (* 合并全部规则: 15 原始 + rank5-8/dot+rank + rank3/4 *)
 Get["tb123_poles2.mx"];
@@ -14,10 +12,10 @@ allR = DeleteDuplicates[Join[allR, allRules]];
 Get["tb123_rank34_rules.mx"];
 allR = DeleteDuplicates[Join[allR, newRules]];
 Get["tb123_drr.mx"];
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
-kinNum = {s -> 3, s1 -> 2, s2 -> 4};
+
+
 rulesF[nu_] := First[Select[allR, Rest[List @@ #[[1]]] === nu &]][[2]];
-coeffVec[nu_] := Table[Coefficient[rulesF[nu], effR[[i]]], {i, Length[effR]}];
+
 resv[nu_, d0_] := Table[Quiet[Residue[coeffVec[nu][[i]] /. normD, {d, d0}]], {i, 22}] /. kinNum;
 
 (* 各极点的携带目标 *)

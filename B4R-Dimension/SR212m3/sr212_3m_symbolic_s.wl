@@ -1,8 +1,6 @@
 (* sr212_3m_symbolic_s.wl — 检验约化系数极点是否依赖运动学 (符号 s, msq) *)
 (* 用 BladeReduce 默认全符号运动学, 检查分母是否含 s/msq *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 
 dvar = $d;
 

@@ -1,17 +1,14 @@
 (* tb123_frac_analyze.wl — 只用已保存的 rank5/6 规则做 8/3、10/3 吸收分析 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 Get["tb123_frac_rules.mx"];   (* {rules, masters} *)
 Get["tb123_drr.mx"];
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
-kinNum = {s -> 3, s1 -> 2, s2 -> 4};
+
+
 CMd = CM /. normD;
 
-rulesF[nu_] := First[Select[rules, Rest[List @@ #[[1]]] === nu &]][[2]];
-coeffVec[nu_] := Table[Coefficient[rulesF[nu], effR[[i]]], {i, Length[effR]}];
-lcoef[nu_, d0_, ord_] := Table[If[coeffVec[nu][[i]] === 0, 0,
-  SeriesCoefficient[Series[coeffVec[nu][[i]] /. normD, {d, d0, 3}], ord]], {i, 22}] /. kinNum;
+
+
+
 
 Print["[1] d*=8/3: 本征值 + 核支撑 + rank6@2/3 吸收"];
 M83k = CMd /. d -> 8/3 /. kinNum;

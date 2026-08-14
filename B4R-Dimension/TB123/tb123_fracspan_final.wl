@@ -1,19 +1,16 @@
 (* tb123_fracspan_final.wl — 分数零点完整残量空间分析 (15 原始 + 7 rank/dot+rank 目标) *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 Get["tb123_poles2.mx"];          (* rules: 15 原始目标 *)
 origRules = rules;
 Get["tb123_fracspan_rules.mx"];  (* {allRules}: rank5-8 + dot+rank *)
 allRules = DeleteDuplicates[Join[origRules, allRules]];
 Get["tb123_drr.mx"];
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
-kinNum = {s -> 3, s1 -> 2, s2 -> 4};
+
+
 CMd = CM /. normD;
 rulesF[nu_] := First[Select[allRules, Rest[List @@ #[[1]]] === nu &]][[2]];
-coeffVec[nu_] := Table[Coefficient[rulesF[nu], effR[[i]]], {i, Length[effR]}];
-lc[nu_, d0_, ord_] := Table[If[coeffVec[nu][[i]] === 0, 0,
-  SeriesCoefficient[Series[coeffVec[nu][[i]] /. normD, {d, d0, 3}], ord]], {i, 22}] /. kinNum;
+
+
 
 fracTargets = {{1,1,1,1,1,1,-5}, {1,1,1,1,1,1,-6}, {1,1,1,1,1,1,-7}, {1,1,1,1,1,1,-8},
                {2,1,1,1,1,1,-5}, {2,1,1,1,1,1,-6}, {2,2,1,1,1,1,-5}};

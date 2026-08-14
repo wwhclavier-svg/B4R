@@ -1,9 +1,7 @@
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 Get["sr212_3m_drr8.mx"];
-fam = "SR212m3";
-cleanName[m_j] := j[fam, Sequence @@ Drop[List @@ m, 1]];
+
+
 out = OpenWrite["sr212_3m_drr8.txt"];
 WriteString[out, "# SR212m3 sunrise family — complete master basis (8) raising DRR\n\n"];
 WriteString[out, "M_i(d-2) = Sum_j CMatrix[[i,j]] M_j(d)\n"];

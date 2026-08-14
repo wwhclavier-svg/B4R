@@ -1,11 +1,9 @@
 (* box_verify.wl — 精确复核: DRR 行构造 + Tarasov 恒等式 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 Get["oneloop_Box_drr.mx"];
 Get["box_rules.mx"];
 Get["box_rules_drr.mx"];
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
+
 CMd = CM /. normD;
 n = Length[masters];
 drrFam = First[masters][[1]];

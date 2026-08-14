@@ -1,12 +1,10 @@
 (* 精确验证 blRes 行序: 每行 a 的 BLInternalEX master sectors 是否 ⊆ 目标 a 的 sector *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
-RegisterAllFamilies[];
-kin = {s -> 3, s2 -> 1, msq -> 1};
+Get["Common.wl"];
+
+
 top = Topology["NP222", kin];
-fam = "NP222";
-corners = Select[Tuples[{0, 1}, 7], Total[#] >= 1 &];
+
+
 res = TimeConstrained[BladeReduce[top, j[fam, Sequence @@ #] & /@ corners, "Numeric" -> kin], 1800, $Aborted];
 masters = res["Masters"];
 seeds = Rest /@ (List @@ # & /@ masters);
@@ -19,7 +17,7 @@ DumpSave["np222_drr_raising_v5.mx", {CM, masters, effM, drR}];
 Print["saved v5"];
 
 (* 逐行 sector 一致性: reduced[[a]] 的非零列 effM sector ⊆ 目标 a sector *)
-sectorOf[idx_List] := Flatten[Position[idx, x_ /; x > 0]];
+
 ai = drR["AllShiftedIntegrals"];
 coeffM = drR["CoefficientMatrix"];
 epsR = {FIDev`FIDRR`Private`epsBlade -> (4 - d)/2};

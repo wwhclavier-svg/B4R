@@ -1,12 +1,10 @@
 (* tb123_eig.wl — det R 零点处 R 的本征值零点阶数 + 与约化系数极点阶数对照 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 Get["tb123_poles2.mx"];
 Get["tb123_drr.mx"];
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
+
 CMd = CM /. normD;
-kinNum = {s -> 3, s1 -> 2, s2 -> 4};
+
 
 (* 在 d* 附近取两个小偏移 e1, e2, 数值高精度求本征值, 识别趋于 0 者并估零点阶 *)
 eigOrders[d0_, e1_, e2_] := Module[{M1, M2, ev1, ev2, small1, small2, ords},
@@ -56,10 +54,9 @@ Print["8/3 (6)  |   6     |                   | d0=2/3: 无目标有极点");
 Print["3   (24) |   18    |                   | d0=1: rank3@1 阶? (见 predict)");
 Print["10/3(6)  |   6     |                   | d0=4/3: 无目标 (rank5 的 4/3 是自身极点, 非被吸收)");
 (* 精确验证 rank1@3 残量在 d*=5 的湮灭与阶数 *)
-rulesF[nu_] := First[Select[rules, Rest[List @@ #[[1]]] === nu &]][[2]];
-coeffVec[nu_] := Table[Coefficient[rulesF[nu], effR[[i]]], {i, Length[effR]}];
-lcoef[nu_, d0_, ord_] := Table[If[coeffVec[nu][[i]] === 0, 0,
-  SeriesCoefficient[Series[coeffVec[nu][[i]] /. normD, {d, d0, 3}], ord]], {i, 22}] /. kinNum;
+
+
+
 p1 = lcoef[{1,1,1,1,1,1,-1}, 3, -1];   (* rank1@3 简单残量 *)
 p0 = lcoef[{1,1,1,1,1,1,-1}, 3, 0];    (* rank1@3 常数项 *)
 T5 = Transpose[CMd /. d -> 5 /. kinNum];

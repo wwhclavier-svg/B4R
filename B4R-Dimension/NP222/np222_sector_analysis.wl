@@ -1,11 +1,9 @@
 (* np222_sector_analysis.wl — NP222: R 的 sector 块结构 + 弱三角性检查 (读 checkpoint) *)
 (* 2026-08-14: 检验 (a) 系数三角性 (b) R 弱三角性 => sector 子阵方程闭合性 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 
-fam = "NP222";
-kin = {s -> 3, s2 -> 1, msq -> 1};
+
+
 
 Get["np222_drr_raising.mx"];   (* {CM, masters, drR} *)
 effM = drR["BladeMasters"];
@@ -15,7 +13,7 @@ Print["seeds: ", nseed, "  effMasters: ", ncol, "  CM dims: ", Dimensions[CM]];
 cm = CM /. kin;
 
 (* sector of an integral index vector *)
-sectorOf[idx_List] := Flatten[Position[idx, x_ /; x > 0]];
+
 sectorName[m_] := sectorOf[Rest[List @@ m]];
 seedSec = sectorName /@ masters;
 colSec = sectorName /@ effM;

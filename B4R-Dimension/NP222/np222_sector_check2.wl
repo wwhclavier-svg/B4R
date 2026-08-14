@@ -1,13 +1,11 @@
 (* np222_sector_check2.wl — 修复后 NP222 raising CM 的 sector 一致性 (读 v2 checkpoint) *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
-kin = {s -> 3, s2 -> 1, msq -> 1};
+Get["Common.wl"];
+
 Get["np222_drr_raising_v2.mx"];   (* {CM, masters, effM, drR} *)
 cm = CM /. kin;
 alld = {x_Symbol /; SymbolName[x] === "d" :> d};
 cm = cm /. alld;
-sectorOf[idx_List] := Flatten[Position[idx, x_ /; x > 0]];
+
 Print["CM dims: ", Dimensions[CM], "  effMasters: ", Length[effM]];
 Print["effM[1..4] sectors: ", ToString[sectorOf[Rest[List @@ #]] & /@ effM[[1 ;; 4]], InputForm]];
 Print["effM[7] sector: ", ToString[sectorOf[Rest[List @@ effM[[7]]]], InputForm]];

@@ -1,11 +1,9 @@
 (* tb123_fracspan_analyze.wl — 8/3、10/3 处残量空间: 占满与否 + 嵌套 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 Get["tb123_fracspan_rules.mx"];    (* {rules} *)
 Get["tb123_drr.mx"];
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
-kinNum = {s -> 3, s1 -> 2, s2 -> 4};
+
+
 CMd = CM /. normD;
 
 (* 全部目标: 15 原始 + rank5-8 + dot+rank5/6 *)
@@ -16,10 +14,9 @@ allTargets = {{1,1,1,1,1,1,0}, {2,1,1,1,1,1,0}, {1,2,1,1,1,1,0}, {1,1,2,1,1,1,0}
   {1,1,1,1,1,1,-5}, {1,1,1,1,1,1,-6}, {1,1,1,1,1,1,-7}, {1,1,1,1,1,1,-8},
   {2,1,1,1,1,1,-5}, {2,1,1,1,1,1,-6}, {2,2,1,1,1,1,-5}};
 
-rulesF[nu_] := First[Select[rules, Rest[List @@ #[[1]]] === nu &]][[2]];
-coeffVec[nu_] := Table[Coefficient[rulesF[nu], effR[[i]]], {i, Length[effR]}];
-lcoef[nu_, d0_, ord_] := Table[If[coeffVec[nu][[i]] === 0, 0,
-  SeriesCoefficient[Series[coeffVec[nu][[i]] /. normD, {d, d0, 3}], ord]], {i, 22}] /. kinNum;
+
+
+
 
 poleHas[nu_, d0_] := Module[{ap, den},
   ap = Together[rulesF[nu] /. normD];

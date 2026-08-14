@@ -1,7 +1,5 @@
 (* 检查各对角块 raising/lowering 互逆 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 
 (* lowering L (完整) *)
 Get["sr212_lowering_drr.mx"];

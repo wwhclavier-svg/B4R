@@ -1,12 +1,10 @@
 (* 实验: blRes 行 a 与 blTargets[[a]] 的对应 — 用 sector 匹配定位 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
-RegisterAllFamilies[];
-kin = {s -> 3, s2 -> 1, msq -> 1};
+Get["Common.wl"];
+
+
 top = Topology["NP222", kin];
-fam = "NP222";
-corners = Select[Tuples[{0, 1}, 7], Total[#] >= 1 &];
+
+
 res = TimeConstrained[BladeReduce[top, j[fam, Sequence @@ #] & /@ corners, "Numeric" -> kin], 1800, $Aborted];
 masters = res["Masters"];
 seeds = Rest /@ (List @@ # & /@ masters);
@@ -15,7 +13,7 @@ If[drR === $Aborted || !AssociationQ[drR], Print["raising FAILED"]; Quit[]];
 ai = drR["AllShiftedIntegrals"];
 coeffM = drR["CoefficientMatrix"];
 effM = drR["BladeMasters"];
-sectorOf[idx_List] := Flatten[Position[idx, x_ /; x > 0]];
+
 epsR = {FIDev`FIDRR`Private`epsBlade -> (4 - d)/2};
 val[a_, j_] := N[coeffM[[a, j]] /. kin /. epsR /. d -> 5];
 

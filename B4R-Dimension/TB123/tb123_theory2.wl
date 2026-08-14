@@ -1,14 +1,12 @@
 (* tb123_theory2.wl — 残量几何与平衡检验 (数值化) *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 Get["tb123_poles2.mx"];
 Get["tb123_drr.mx"];
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
+
 CMd = CM /. normD;
-kinNum = {s -> 3, s1 -> 2, s2 -> 4};
-rulesF[nu_] := First[Select[rules, Rest[List @@ #[[1]]] === nu &]][[2]];
-coeffVec[nu_] := Table[Coefficient[rulesF[nu], effR[[i]]], {i, Length[effR]}];
+
+
+
 residueVec[nu_, d0_] := (Table[Quiet[Residue[coeffVec[nu][[i]] /. normD, {d, d0}]], {i, Length[effR]}] /. kinNum) // N;
 leadVec[nu_, d0_] := Table[If[coeffVec[nu][[i]] === 0, 0,
   SeriesCoefficient[Series[coeffVec[nu][[i]] /. normD, {d, d0, 3}], -2]], {i, Length[effR]}] /. kinNum // N;

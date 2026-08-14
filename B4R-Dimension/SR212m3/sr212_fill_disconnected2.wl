@@ -1,7 +1,5 @@
 (* 补齐不连通行 (msq=1,s=3/2), 验 C·L=I *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 
 (* 读连通行 (3,4,5,6,8), 数值 msq=1,s=3/2 *)
 Get["sr212_raising_subgraph2.mx"];

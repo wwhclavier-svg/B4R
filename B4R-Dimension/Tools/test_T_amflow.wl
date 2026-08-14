@@ -1,14 +1,9 @@
 (* test_T_amflow.wl — 函数级判决: Tarasov raising 恒等式, AMFlow generic d *)
 (* d = 9/2 - 2eps (d-2 = 5/2 - 2eps). 检验 3 个对象: master5, master6, 极点目标 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
-SetTopology["SR212m3", Association[
-  "Label" -> "2L2P", "Loop" -> {l1, l2}, "Leg" -> {p},
-  "Propagators" -> {l1^2 - msq, (l1 + p)^2, l2^2 - msq, (l2 + p)^2, (l1 + l2 + p)^2 - msq},
-  "MomCons" -> {}, "Replacements" -> {p^2 -> s}, "Top" -> {1, 0, 1, 0, 1}]];
+Get["Common.wl"];
+
 top = Topology["SR212m3"];
-kin = {msq -> 1, s -> 3/2};
+
 Get["../SR212m3/sr212_3m_isp_rules_v3.mx"]; rules3 = rulesA; mast3 = mast; Clear[rulesA, mast, targets];
 Get["../SR212m3/sr212_3m_isp_rules_v4.mx"]; rules4 = rulesA; mast4 = mast; Clear[rulesA, mast, targets];
 Get["../SR212m3/sr212_3m_amflow_generic.mx"];   (* results = {{d0, {m1,m2,m3}}, ...} *)

@@ -1,13 +1,7 @@
 (* sr212_3m_s_scan.wl — 数值运动学下修改 s, 验证 d 极点不变、常数分母随 s 变 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 
-SetTopology["SR212m3", Association[
-  "Label" -> "2L2P", "Loop" -> {l1, l2}, "Leg" -> {p},
-  "Propagators" -> {l1^2 - msq, (l1 + p)^2, l2^2 - msq, (l2 + p)^2, (l1 + l2 + p)^2 - msq},
-  "MomCons" -> {}, "Replacements" -> {p^2 -> s}, "Top" -> {1, 0, 1, 0, 1}
-]];
+
 
 cleanName[m_j] := j["SR212m3", Sequence @@ Drop[List @@ m, 1]];
 dvar = $d;

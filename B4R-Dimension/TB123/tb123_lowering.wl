@@ -1,11 +1,9 @@
 (* tb123_lowering.wl — 计算 TB123 lowering DRR (L 矩阵), 用于 det L 分析 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
-fam = "TB123";
+Get["Common.wl"];
+
 top = Topology["TB123"];
 Get["tb123_drr.mx"];   (* CM, masters, effR, drR *)
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
+
 seeds = Rest /@ (List @@ # & /@ effR);
 Print["#effR = ", Length[effR], "  seeds ok"];
 t0 = AbsoluteTime[];

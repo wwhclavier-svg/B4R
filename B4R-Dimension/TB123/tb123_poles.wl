@@ -1,13 +1,11 @@
 (* tb123_poles.wl — TB123 实际 d 极点数据生成 *)
 (* 目标: 多目标 BladeReduce -> 提取约化系数实际 d 极点表 *)
 (* 输出: tb123_poles.mx (规则+极点表) + 打印汇总 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 
-fam = "TB123";
+
 top = Topology["TB123"];
-jT = j[fam, Sequence @@ #] &;
+
 
 (* 目标集: corner + dot 提升 + ISP rank 提升 *)
 targets = {
@@ -37,7 +35,7 @@ rules = res["Rules"];
 Print["# masters: ", Length[masters]];
 
 (* 提取每个目标约化系数的 d 极点 *)
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
+
 dPoles[expr_] := Module[{ap, den, fl, roots, fac, sol, root},
   ap = Together[expr /. normD];
   den = Denominator[ap];

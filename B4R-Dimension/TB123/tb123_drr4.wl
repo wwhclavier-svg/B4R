@@ -1,24 +1,15 @@
 (* tb123_drr4.wl — 双向候选集 + 精确吸收检查 (Series 极限) *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 Get["tb123_drr.mx"];
 If[FileExistsQ["tb123_poles2.mx"], Get["tb123_poles2.mx"]; poleTable = poleTable2,
   Get["tb123_poles.mx"]];
 Print["CM dims: ", Dimensions[CM]];
 
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
-CMd = CM /. normD;
-kinNum = {s -> 3, s1 -> 2, s2 -> 4};
 
-numRoots[poly_, var_] := Module[{fl, roots, fac, sol},
-  If[FreeQ[poly, var] || !PolynomialQ[poly, var], Return[{}]];
-  fl = FactorList[poly]; roots = {};
-  Do[fac = fl[[i, 1]]; If[FreeQ[fac, var], Continue[]];
-    sol = Quiet[Solve[fac == 0, var]];
-    Do[If[NumericQ[d /. sol[[j]]], AppendTo[roots, d /. sol[[j]]]], {j, Length[sol]}],
-    {i, Length[fl]}];
-  Sort[DeleteDuplicates[roots]]];
+CMd = CM /. normD;
+
+
+
 
 detR = Det[CMd];
 detRnum = Together[detR /. kinNum];
@@ -34,7 +25,7 @@ Sfull = DeleteDuplicates[Join[Sdet, elemPoles]];
 Print["S (full): ", Sort[Sfull]];
 
 (* ── 双向候选集: d_* = s0 ± 2k ── *)
-depth[nu_] := Max[Total[Max[#, 0] & /@ nu], 1];
+
 candPoles2[nu_] := Module[{dep = depth[nu], ps = {}},
   Do[Do[AppendTo[ps, s0 + 2 k]; AppendTo[ps, s0 - 2 k], {k, 0, dep}], {s0, Sfull}];
   DeleteDuplicates[ps]];

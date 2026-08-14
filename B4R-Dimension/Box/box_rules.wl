@@ -1,9 +1,7 @@
 (* box_rules.wl — BOX (1L4P) 约化规则生成 @ kin = {m1..4->1..4, s->5, t->6}
    分 dot 层 BladeReduce, 逐层增量保存 (box_rules_dotK.mx), 最后合并 box_rules.mx *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
-kin = {m1 -> 1, m2 -> 2, m3 -> 3, m4 -> 4, M1 -> 1, M2 -> 2, M3 -> 3, M4 -> 4, s -> 5, t -> 6};
+Get["Common.wl"];
+
 top = Topology["BOX", kin];
 jT[inds__] := j["BOX", inds];
 

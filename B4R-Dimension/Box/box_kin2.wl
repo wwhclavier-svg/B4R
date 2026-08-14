@@ -1,9 +1,7 @@
 (* box_kin2.wl — 第二运动学点 (s=7, t=11) 的 DRR: det R/L 结构不变性检查 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 RegisterAllFamilies[];
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
+
 kin2 = {m1 -> 1, m2 -> 2, m3 -> 3, m4 -> 4, M1 -> 1, M2 -> 2, M3 -> 3, M4 -> 4, s -> 7, t -> 11};
 top = Topology["BOX", kin2];
 corners = Select[Tuples[{0, 1}, 4], Total[#] >= 1 &];

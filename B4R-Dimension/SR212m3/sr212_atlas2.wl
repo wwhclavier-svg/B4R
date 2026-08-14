@@ -1,10 +1,8 @@
 (* sr212_atlas2.wl — SR212m3 图谱 (零点硬编码, 修复作用域) *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
-fam = "SR212m3";
-kinH = {msq -> 1, s -> 3/2};
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
+Get["Common.wl"];
+
+
+
 Get["sr212m3_drr8_v2.mx"];
 Get["sr212m3_lowering_v2.mx"];
 CMd = CM /. normD;

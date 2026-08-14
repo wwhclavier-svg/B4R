@@ -1,12 +1,10 @@
 (* tb123_atlas.wl — TB123 家族完整图谱: det R / det L / 零点阶数 / 零空间 / 显式系数 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 Get["tb123_poles2.mx"];
 Get["tb123_drr.mx"];
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
+
 CMd = CM /. normD;
-kinNum = {s -> 3, s1 -> 2, s2 -> 4};
+
 
 Print["================================================================"];
 Print["[1] det R 的完整因子化 (kin = (3,2,4))"];
@@ -66,7 +64,7 @@ Print["dot 链: 单链 p1: dot1 {4,6}, dot3 {4,6,8}; 双侧 p5,p6: dot2 {4,6,8};
 Print["\n================================================================"];
 Print["[5] 显式约化系数 (Laurent 主部之和) 示例"];
 Print["================================================================"];
-rulesF[nu_] := First[Select[rules, Rest[List @@ #[[1]]] === nu &]][[2]];
+
 showCoeff[nu_, maxcomp_] := Module[{expr, comps, mi, c, ap},
   expr = rulesF[nu];
   comps = Select[effR, Coefficient[expr, #] =!= 0 &];
@@ -87,7 +85,7 @@ Print["\n================================================================"];
 Print["[6] det R 零点对 Laurent 系数向量的逐阶约束 (例: sp=4, d0=2)"];
 Print["================================================================"];
 (* rank2 目标在 d0=2 的 Laurent 系数: p2(一阶) 已验 ∈ ker Res[R,4]^T *)
-coeffVec[nu_] := Table[Coefficient[rulesF[nu], effR[[i]]], {i, Length[effR]}];
+
 lc[nu_, d0_, ord_] := Table[If[coeffVec[nu][[i]] === 0, 0,
   SeriesCoefficient[Series[coeffVec[nu][[i]] /. normD, {d, d0, 4}], ord]], {i, 22}] /. kinNum;
 T4 = Transpose[Quiet[Limit[(d - 4) CMd, d -> 4]] /. kinNum];

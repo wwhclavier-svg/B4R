@@ -1,9 +1,7 @@
 (* sr212_atlas.wl — SR212m3 家族完整图谱 (镜像 tb123_atlas.wl) *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
-fam = "SR212m3";
-kinH = {msq -> 1, s -> 3/2};
+Get["Common.wl"];
+
+
 normD = {x_Symbol /; SymbolName[x] === "d" :> d};
 
 Get["sr212m3_drr8_v2.mx"];     (* {CM, masters, effR, drR} *)

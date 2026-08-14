@@ -1,10 +1,8 @@
 (* tb123_fracspan2.wl — 修正版: 先存新规则, 再合并旧 rank5/6 规则 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
-fam = "TB123";
+Get["Common.wl"];
+
 top = Topology["TB123"];
-jT = j[fam, Sequence @@ #] &;
+
 newTargets = {
   jT[{1,1,1,1,1,1,-7}],
   jT[{1,1,1,1,1,1,-8}],
@@ -30,19 +28,8 @@ If[FileExistsQ["tb123_frac_rules.mx"],
 DumpSave["tb123_fracspan_rules.mx", {allRules}];
 Print["合并后规则数: ", Length[allRules], "  saved tb123_fracspan_rules.mx"];
 
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
-dPoles[expr_] := Module[{ap, den, fl, roots, fac, sol},
-  ap = Together[expr /. normD];
-  den = Denominator[ap];
-  If[den === 1, Return[{}]];
-  fl = FactorList[den];
-  roots = {};
-  Do[fac = fl[[i, 1]];
-    If[!FreeQ[fac, d] && PolynomialQ[fac, d],
-      sol = Quiet[Solve[fac == 0, d]];
-      Do[If[NumericQ[d /. sol[[j]]], AppendTo[roots, d /. sol[[j]]]], {j, Length[sol]}]],
-    {i, Length[fl]}];
-  Sort[DeleteDuplicates[roots]]];
+
+
 Print["=== 扩展目标极点 (合并规则) ==="];
 Do[target = newTargets[[k]];
   rule = Select[allRules, #[[1]] === target &];

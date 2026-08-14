@@ -1,8 +1,6 @@
 (* oneloop_detL_scan.wl — 多个 1L 家族: det L 有限处是否有零点? *)
 (* 2026-08-14: 检验 "闭合族 det R 为 d-多项式 => det L 无有限零点" 的普适性 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 RegisterAllFamilies[];
 
 normD = {x_Symbol /; SymbolName[x] === "d" :> d};

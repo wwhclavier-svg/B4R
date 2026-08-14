@@ -1,6 +1,4 @@
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 Get["../SR212m3/sr212_3m_drr8.mx"];
 
 norm = {x_Symbol /; SymbolName[x] === "d" :> d,

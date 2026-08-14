@@ -1,10 +1,8 @@
 (* lowering_identity_debug.wl — 数值诊断: 完整 lowering 恒等式在 d=10^6 的逐项核对 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 
-fam = "SR212m3";
-kinH = {msq -> 1, s -> 3/2};
+
+
 masters = {j[fam,1,0,1,0,0], j[fam,1,1,1,0,0], j[fam,0,1,0,1,1], j[fam,0,1,-1,1,1],
   j[fam,1,0,1,0,1], j[fam,1,-1,1,-1,1], j[fam,1,1,1,1,0], j[fam,1,1,1,1,1]};
 

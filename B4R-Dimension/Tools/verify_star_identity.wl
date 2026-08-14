@@ -1,8 +1,6 @@
 (* verify_star_identity.wl — 直接检验 c_ν(d-2) R(d) = Σ_α k_α(ν) c_{ν+α}(d) *)
 (* 目标: j[1,-3,1,0,1] (rank=3, 极点 {0,2/3}); 运动学 msq=1, s=3/2 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 SetTopology["SR212m3", Association[
   "Label" -> "2L2P", "Loop" -> {l1, l2}, "Leg" -> {p},
   "Propagators" -> {l1^2 - msq, (l1 + p)^2, l2^2 - msq, (l2 + p)^2, (l1 + l2 + p)^2 - msq},
@@ -10,7 +8,7 @@ SetTopology["SR212m3", Association[
   "Top" -> {1, 0, 1, 0, 1}
 ]];
 top = Topology["SR212m3"];
-kin = {msq -> 1, s -> 3/2};
+
 
 (* --- 载入系数规则 (v3: dot<=2 rank<=3 ISP; v4: 扩展) --- *)
 Get["../SR212m3/sr212_3m_isp_rules_v3.mx"]; rules3 = rulesA; mast3 = mast; Clear[rulesA, mast, targets];

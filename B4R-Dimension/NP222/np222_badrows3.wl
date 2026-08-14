@@ -1,11 +1,9 @@
 (* 完整违规行分析: coeffM[a,j] 非零 ⟹ effM[j] sector ⊆ 目标 a sector *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
-kin = {s -> 3, s2 -> 1, msq -> 1};
+Get["Common.wl"];
+
 epsR = {FIDev`FIDRR`Private`epsBlade -> (4 - d)/2};
 Get["np222_drr_raising_v4.mx"];
-sectorOf[idx_List] := Flatten[Position[idx, x_ /; x > 0]];
+
 coeffM = drR["CoefficientMatrix"];
 ai = drR["AllShiftedIntegrals"];
 val[a_, j_] := N[coeffM[[a, j]] /. kin /. epsR /. d -> 5];

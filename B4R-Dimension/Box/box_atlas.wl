@@ -2,13 +2,11 @@
    数据: oneloop_Box_drr.mx ({CM, LM, masters}) + box_rules.mx ({rulesA, masterList, targetsAll, targInfo, kin})
    运动学: m1..4 -> 1..4, s -> 5, t -> 6
    镜像 TB123-Family-Atlas / SR212-Family-Atlas 结构 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 Get["oneloop_Box_drr.mx"];
 If[!FileExistsQ["box_rules.mx"], Print["box_rules.mx 未生成"]; Quit[]];
 Get["box_rules.mx"];
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
+
 CMd = CM /. normD;
 LMd = LM /. normD;
 n = Length[masters];
@@ -32,7 +30,7 @@ Do[t = t0; nu = Rest[List @@ t];
   targInfo[t] = <|"nu" -> nu, "dot" -> Max[0, Total[nu] - 4],
     "shape" -> Sort[Select[nu, # >= 1 &], Greater]|>,
   {t0, targetsAll}];
-coeffVec[t_] := Table[Coefficient[rulesA[t], m] /. normD, {m, masters}];
+
 poleOrd[poly_, d0_] := Module[{sd}, sd = Quiet[Series[poly, {d, d0, 6}]];
   If[Head[sd] === SeriesData, Abs[sd[[4]]], 0]];
 

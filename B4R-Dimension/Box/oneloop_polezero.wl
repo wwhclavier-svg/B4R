@@ -1,8 +1,6 @@
 (* oneloop_polezero.wl — 1L 家族: 约化系数 d-极点 vs det R 零点的对应 (pole-chain 验证) *)
 (* 2026-08-14: 有意义的验证 — 系数极点的 recursion 类 (detR 零点闭包+吸收) vs Gamma 输入类 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 RegisterAllFamilies[];
 
 normD = {x_Symbol /; SymbolName[x] === "d" :> d};

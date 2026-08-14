@@ -1,10 +1,8 @@
 (* kappa_expansion_nullity.wl — v2: kappa-展开系数矩阵的零空间 (修正 Series 变量作用域) *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 
-fam = "SR212m3";
-kinH = {msq -> 1, s -> 3/2};
+
+
 
 Get["../SR212m3/sr212m3_drr8_v2.mx"];
 Get["../SR212m3/sr212m3_lowering_v2.mx"];

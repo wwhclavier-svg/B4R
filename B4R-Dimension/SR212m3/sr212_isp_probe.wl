@@ -1,7 +1,5 @@
 (* sr212_isp_probe.wl — quick probe: can BladeReduce handle SR212 ISP targets? *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 
 top = Topology["SR212", {s -> 1}];
 targets = {

@@ -1,9 +1,7 @@
 (* np222_test.wl — NP222 (非平面 2L3P, 7 传播子): 全套理论验证 *)
 (* 2026-08-14: 用更复杂例子检验: 闭合 / detR 多项式性 / detL 无有限零点 / kappa=0 结构 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
-RegisterAllFamilies[];
+Get["Common.wl"];
+
 
 normD = {x_Symbol /; SymbolName[x] === "d" :> d};
 numRoots[poly_, var_] := Module[{fl, roots, fac, sol, root},
@@ -16,14 +14,14 @@ numRoots[poly_, var_] := Module[{fl, roots, fac, sol, root},
   Sort[DeleteDuplicates[roots]]];
 
 (* 非退化运动学: msq=1, s=3, s2=1 *)
-kin = {s -> 3, s2 -> 1, msq -> 1};
+
 top = Topology["NP222", kin];
-fam = "NP222";
+
 cleanName[m_j] := j[fam, Sequence @@ Drop[List @@ m, 1]];
 
 (* ── 1. masters 发现 (corner 约化) ── *)
 Print["### [1] master discovery ###"];
-corners = Select[Tuples[{0, 1}, 7], Total[#] >= 1 &];
+
 targs = j[fam, Sequence @@ #] & /@ corners;
 t0 = AbsoluteTime[];
 res = TimeConstrained[BladeReduce[top, targs, "Numeric" -> kin], 7200, $Aborted];

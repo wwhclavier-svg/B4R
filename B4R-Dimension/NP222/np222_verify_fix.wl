@@ -1,16 +1,14 @@
 (* np222_verify_fix.wl — 验证 BladeDRR 修复: NP222 raising 后 CM 的 sector 一致性 *)
 (* 2026-08-15: BLInternalEX -> Blade 实际 masters 修复后, CM[seed7, {1,4}] 应为 0 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
-RegisterAllFamilies[];
+Get["Common.wl"];
 
-kin = {s -> 3, s2 -> 1, msq -> 1};
+
+
 top = Topology["NP222", kin];
-fam = "NP222";
+
 
 (* masters: 缓存 corner 约化 *)
-corners = Select[Tuples[{0, 1}, 7], Total[#] >= 1 &];
+
 t0 = AbsoluteTime[];
 res = TimeConstrained[BladeReduce[top, j[fam, Sequence @@ #] & /@ corners, "Numeric" -> kin], 1800, $Aborted];
 masters = res["Masters"];
@@ -28,7 +26,7 @@ DumpSave["np222_drr_raising_v2.mx", {CM, masters, effM, drR}];
 cm = CM /. kin;
 alld = {x_Symbol /; SymbolName[x] === "d" :> d};
 cm = cm /. alld;
-sectorOf[idx_List] := Flatten[Position[idx, x_ /; x > 0]];
+
 
 (* 检查 1: seed7 行 (sector {3,4,5,7}) 的非零列 sector 必须 ⊆ {3,4,5,7} *)
 Print["### 检查 seed7 (sector {3,4,5,7}) 行 ###"];

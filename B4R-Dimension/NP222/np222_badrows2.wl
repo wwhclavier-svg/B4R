@@ -1,10 +1,8 @@
 (* 打印 coeffM 行 46 详细 + 目标 46 与约化结果的 sector 一致性 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
-kin = {s -> 3, s2 -> 1, msq -> 1};
+Get["Common.wl"];
+
 Get["np222_drr_raising_v4.mx"];
-sectorOf[idx_List] := Flatten[Position[idx, x_ /; x > 0]];
+
 coeffM = drR["CoefficientMatrix"];
 ai = drR["AllShiftedIntegrals"];
 Print["目标 46: ", ToString[ai[[46]], InputForm], " sector ", sectorOf[Rest[List @@ ai[[46]]]]];

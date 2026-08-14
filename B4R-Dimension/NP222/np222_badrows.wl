@@ -1,10 +1,8 @@
 (* 验证 blRes 行序: reduced[[a]] 对应 goodShifted[[a]]? *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
-kin = {s -> 3, s2 -> 1, msq -> 1};
+Get["Common.wl"];
+
 Get["np222_drr_raising_v4.mx"];
-sectorOf[idx_List] := Flatten[Position[idx, x_ /; x > 0]];
+
 coeffM = drR["CoefficientMatrix"];
 ai = drR["AllShiftedIntegrals"];
 Print["coeffM dims: ", Dimensions[coeffM], "  AllShiftedIntegrals len: ", Length[ai]];

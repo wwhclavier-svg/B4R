@@ -22,6 +22,7 @@
 | `BaikovLetter/` | 8 | BaikovLetter 包对照 |
 | `massless_sunrise/` | 6 | 无质量 sunrise 闭合 |
 | `VC111/` | 4 | 2L 真空 sunrise |
+| `Common/` | 1 | **通用前导模块**(见 §6) |
 | `cache/` | 1.7G | Blade/FIDev 约化缓存(内容寻址,勿动) |
 | 根文档 | 13 | 见 §4 |
 
@@ -121,7 +122,27 @@
 | `DRR-Closure-Archive.md` | DRR 闭合恒等式档案 |
 | `HANDOVER.md` | 交接记录(2026-08-11,历史) |
 
-## 5. 维护建议
+## 6. 共同模块(2026-08-15 提取)
+
+**布局**: `Common/B4RCommon.wl`(通用前导)+ 各族 `Common.wl`(族级定义)。
+**加载链**: 脚本 `Get["Common.wl"]` → 族模块 `Get["../Common/B4RCommon.wl"]` → FIDev。
+
+| 模块 | 内容 | 覆盖 |
+|---|---|---|
+| `Common/B4RCommon.wl` | `Off[shdw]` + `$FIDevRoot` + FIDev 加载 + 规范 `normD`(d 与 $d) | 143 个脚本共用前导 |
+| `TB123/Common.wl` | `kinNum`(×22)、`fam`、`jT`、`depth`、`rulesF`、`coeffVec`、`numRoots`、`dPoles`、`lcoef`、`lc` | 30/30 脚本 |
+| `SR212m3/Common.wl` | `fam`、`kinH`、`numericRules`、`cleanName`、`SetTopology`(多行)、`numRoots` | 44/48 |
+| `Box/Common.wl` | `kin`、`coeffVec`(rulesA 版) | 13/13 |
+| `NP222/Common.wl` | `kin`、`fam`、`sectorOf`、`corners`、`RegisterAllFamilies[]` | 15/15 |
+| `DRR/Common.wl` | `fam`、`kinH` | 19/21 |
+| `Tools/Common.wl` | `kin`、`SetTopology`(单行) | 22/34 |
+
+- **提取原则**: 只删除与模块**逐字相同**的行;变体(如 SR212 系 `normD` 只含 `d`、`rulesF[allR]` 版)留在脚本内,加载后遮蔽模块定义,行为零改变。
+- **未改写脚本(19,前导异质/历史遗留,保留内联副本)**: `SR212m3/{sr212_3m_amflow_cancel,sr212_3m_isp_reformat,sr212_3m_isp_relations,sr212_amflow_cancel2}.wl`、`DRR/{laurent6,laurent_final}.wl`、`Tools/{build_tri_data,check_families,fidev_drr_check,fidev_U_check,inspect_sr212_coeff,j111check,j211,j211b,j211c,j211d,peek2,peek3}.wl`。
+- **回归验证(2026-08-15)**: `tb123_verify.wl` 与 `box_verify.wl` 重构后重跑,与重构前日志**内容逐行一致**(15/15、140 目标 0 失败、0/560/840/560/140 全同);全库解析检查零新增失败。
+- 规则: 新增脚本一律 `Get["Common.wl"]`,新工具函数先考虑放入族模块。
+
+## 7. 维护建议
 
 1. **`.log` 不入库**(`.gitignore` 已加 `*.log`):全部可由同名 .wl 重新生成; 随族存放于各子目录。
 2. **`.mx` 不入库**(`.gitignore` 已有 `*.mx`):内容寻址数据,可再生成。

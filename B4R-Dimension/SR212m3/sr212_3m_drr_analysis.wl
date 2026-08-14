@@ -1,11 +1,9 @@
 (* DRR 8x8 矩阵打印 + 极点/行列式零点/约化系数极点对比 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 Get["sr212_3m_drr8.mx"];
 
-fam = "SR212m3";
-cleanName[m_j] := j[fam, Sequence @@ Drop[List @@ m, 1]];
+
+
 
 (* 用局部 d 替换 Private d *)
 privD = FIDev`FIDRR`Private`d;

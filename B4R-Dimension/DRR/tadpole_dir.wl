@@ -1,7 +1,5 @@
 (* tadpole_dir.wl — 用 tadpole 解析答案判定 Blade DRR 的方向约定 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 SetTopology["tad1", Association[
   "Label" -> "1L tadpole",
   "Loop" -> {l1},

@@ -1,11 +1,9 @@
 (* tb123_analyze.wl — 从 tb123_poles.mx 重新提取极点 + 对照候选集 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 Get["tb123_poles.mx"];
 Print["loaded: #targets=", Length[targets], " #masters=", Length[masters]];
 
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
+
 dPoles[expr_] := Module[{ap, den, fl, roots, fac, sol},
   ap = Together[expr /. normD];
   den = Denominator[ap];

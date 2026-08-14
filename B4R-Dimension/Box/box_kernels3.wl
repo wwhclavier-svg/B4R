@@ -1,9 +1,7 @@
 (* box_kernels3.wl — 右/左零空间的精确验证 (修正版) *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 Get["oneloop_Box_drr.mx"];
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
+
 CMd = CM /. normD;
 n = Length[masters];
 zerosR = {2, 3, 4, 5};

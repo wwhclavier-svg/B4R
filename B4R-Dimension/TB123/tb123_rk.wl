@@ -1,7 +1,5 @@
 (* tb123_rk.wl — 每个 det R 零点: R_k 分解 + r1/r2 与 ker R_0^T 的对齐 + 零点/极点贡献区分 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 Get["tb123_poles2.mx"];
 allR = rules;
 Get["tb123_fracspan_rules.mx"];
@@ -9,13 +7,12 @@ allR = DeleteDuplicates[Join[allR, allRules]];
 Get["tb123_rank34_rules.mx"];
 allR = DeleteDuplicates[Join[allR, newRules]];
 Get["tb123_drr.mx"];
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
-kinNum = {s -> 3, s1 -> 2, s2 -> 4};
+
+
 CMd = CM /. normD;
 rulesF[nu_] := First[Select[allR, Rest[List @@ #[[1]]] === nu &]][[2]];
-coeffVec[nu_] := Table[Coefficient[rulesF[nu], effR[[i]]], {i, Length[effR]}];
-lc[nu_, d0_, ord_] := Table[If[coeffVec[nu][[i]] === 0, 0,
-  SeriesCoefficient[Series[coeffVec[nu][[i]] /. normD, {d, d0, 3}], ord]], {i, 22}] /. kinNum;
+
+
 
 (* R 在 sp 的 Laurent 系数: Res = R_{-1}, R0 = R_0, R1 = R_1 (逐元素 Limit) *)
 Rcoef[sp_, k_] := Module[{el},

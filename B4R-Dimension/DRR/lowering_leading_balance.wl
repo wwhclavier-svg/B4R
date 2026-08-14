@@ -1,10 +1,8 @@
 (* lowering_leading_balance.wl — 完整首阶平衡验证: r.L0 = pref0 (b0 r + sum_ISP b_beta r_beta) *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 
-fam = "SR212m3";
-kinH = {msq -> 1, s -> 3/2};
+
+
 masters = {j[fam,1,0,1,0,0], j[fam,1,1,1,0,0], j[fam,0,1,0,1,1], j[fam,0,1,-1,1,1],
   j[fam,1,0,1,0,1], j[fam,1,-1,1,-1,1], j[fam,1,1,1,1,0], j[fam,1,1,1,1,1]};
 

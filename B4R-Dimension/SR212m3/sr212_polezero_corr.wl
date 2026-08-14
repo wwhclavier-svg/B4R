@@ -1,7 +1,5 @@
 (* 比较各对角块的极点/零点, 注意平移 R(d)L(d-2)=I *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 
 zerosPoly[p_, d_] := DeleteDuplicates[Sort[d /. Solve[p == 0, d]]];
 polesPoly[p_, d_] := DeleteDuplicates[Sort[d /. Solve[Denominator[Together[p]] == 0, d]]];

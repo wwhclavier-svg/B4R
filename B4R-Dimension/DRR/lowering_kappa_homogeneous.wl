@@ -1,12 +1,10 @@
 (* lowering_kappa_homogeneous.wl — 检验: r 是否在 (L0 - pref0 b0 I) 的左零空间中 *)
 (* 2026-08-14: 用户论证 — B0 移到 LHS 后, RHS 发散好于 LHS => r.(L0 - pref0 b0 I) = 0 *)
 (* pref0 = lim d^2 pref = 4/s;  b0 = term27 coeff = -(msq/4)(msq-s)^2;  kin {1,3/2}: pref0 b0 = -1/6 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 
-fam = "SR212m3";
-kinH = {msq -> 1, s -> 3/2};
+
+
 masters = {j[fam,1,0,1,0,0], j[fam,1,1,1,0,0], j[fam,0,1,0,1,1], j[fam,0,1,-1,1,1],
   j[fam,1,0,1,0,1], j[fam,1,-1,1,-1,1], j[fam,1,1,1,1,0], j[fam,1,1,1,1,1]};
 

@@ -2,9 +2,7 @@
 (* sr212_isp_poles.wl — SR212 sunrise-subsector ISP 目标的 Blade 约化系数极点/零点表 *)
 (* 约定: SR212 传播子 {1,3,5} 为 sunrise topsector; {2,4} 为相对 ISP (负指标). *)
 (* 运行: wolframscript -script sr212_isp_poles.wl *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 
 dvar = $d;
 

@@ -1,7 +1,5 @@
 (* 分析 lowering DRR 矩阵: 极点, 行列式零点, 与 raising 对比 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 Get["sr212_lowering_drr.mx"];
 
 (* 用局部 d *)
@@ -11,13 +9,7 @@ prefLocal = pref[d] /. privD -> d;
 labels = {"j[1,0,1,0,0]","j[1,1,1,0,0]","j[0,1,0,1,1]","j[0,1,-1,1,1]",
           "j[1,0,1,0,1]","j[1,-1,1,-1,1]","j[1,1,1,1,0]","j[1,1,1,1,1]"};
 
-numRoots[poly_, var_] := Module[{fl, roots, fac, sol, root},
-  If[FreeQ[poly,var] || !PolynomialQ[poly,var], Return[{}]];
-  fl = FactorList[poly]; roots={};
-  Do[fac=fl[[i,1]]; If[FreeQ[fac,var], Continue[]];
-    sol=Quiet[Solve[fac==0,var]]; If[Length[sol]>0, root=var/.First[sol]; If[NumericQ[root], AppendTo[roots,root]]],
-    {i,Length[fl]}];
-  Sort[DeleteDuplicates[roots]]];
+
 kinFacDen[c_] := DeleteDuplicates[DeleteCases[FactorList[Denominator[Together[c]]][[All,1]], _?NumericQ]];
 
 Print["Lowering prefactor = ", prefLocal];

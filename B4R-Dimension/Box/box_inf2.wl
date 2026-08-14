@@ -1,7 +1,5 @@
 (* box_inf2.wl - 精确化: B 特征多项式 / 系数整除定理 / 斜率谱识别 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 Get["oneloop_Box_drr.mx"];
 Get["box_rules.mx"];
 If[FileExistsQ["box_rules_drr.mx"],
@@ -10,7 +8,7 @@ If[FileExistsQ["box_rules_drr.mx"],
     StringMatchQ[#, "FIIBP" ~~ __] &];
   remapB = {j[fn_String, inds__] /; MemberQ[rulesFamsB, fn] :> j[drrFam, inds]};
   rulesA = Join[rulesA, Association[# -> (rulesB[#] /. remapB) & /@ Keys[rulesB]]]];
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
+
 CMd = CM /. normD;
 n = Length[masters];
 drrFam = First[masters][[1]];
@@ -18,7 +16,7 @@ rulesFams = Select[DeleteDuplicates[Cases[rulesA, j[fn_String, ___] :> fn, Infin
   StringMatchQ[#, "FIIBP" ~~ __] &];
 remap = {j[fn_String, inds__] /; MemberQ[rulesFams, fn] :> j[drrFam, inds]};
 rulesA = Association[# -> (rulesA[#] /. remap) & /@ Keys[rulesA]];
-coeffVec[t_] := Table[Coefficient[rulesA[t], m] /. normD, {m, masters}];
+
 B1 = D[CMd, d];
 
 Print["=================================================================="];

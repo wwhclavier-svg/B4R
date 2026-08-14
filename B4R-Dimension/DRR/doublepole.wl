@@ -1,7 +1,5 @@
 (* 检验: 约化系数分母是否有 d 的重复因子 (double/higher pole) *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 
 dotTargets[top_, fam_, P_, maxDot_] := Module[{all, dot, nus},
   all = {};

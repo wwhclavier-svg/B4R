@@ -1,12 +1,10 @@
 (* 验证 BLReduce 输出顺序 = 输入 blTargets 顺序 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
-RegisterAllFamilies[];
-kin = {s -> 3, s2 -> 1, msq -> 1};
+Get["Common.wl"];
+
+
 top = Topology["NP222", kin];
-fam = "NP222";
-corners = Select[Tuples[{0, 1}, 7], Total[#] >= 1 &];
+
+
 res = TimeConstrained[BladeReduce[top, j[fam, Sequence @@ #] & /@ corners, "Numeric" -> kin], 1800, $Aborted];
 masters = res["Masters"];
 seeds = Rest /@ (List @@ # & /@ masters);

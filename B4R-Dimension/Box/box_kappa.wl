@@ -4,9 +4,7 @@
    kappa 形式: (B^T/kappa + A^T) . c(nu)(1/kappa - 2) = -Sum_a nu_a c(nu+e_a)(1/kappa)
    每阶 kappa^s: B^T p(nu,s+1) + A^T p(nu,s) = -Sum_a nu_a p(nu+e_a,s)
    其中 p(nu,m) = c(nu)(1/kappa-2) 的 kappa^m 系数 (由 P(d) 多项式系数 c(nu,k) 线性组合) *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 Get["oneloop_Box_drr.mx"];
 Get["box_rules.mx"];
 If[FileExistsQ["box_rules_drr.mx"],
@@ -15,7 +13,7 @@ If[FileExistsQ["box_rules_drr.mx"],
     StringMatchQ[#, "FIIBP" ~~ __] &];
   remapB = {j[fn_String, inds__] /; MemberQ[rulesFamsB, fn] :> j[drrFam, inds]};
   rulesA = Join[rulesA, Association[# -> (rulesB[#] /. remapB) & /@ Keys[rulesB]]]];
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
+
 CMd = CM /. normD;
 LMd = LM /. normD;
 n = Length[masters];
@@ -24,7 +22,7 @@ rulesFams = Select[DeleteDuplicates[Cases[rulesA, j[fn_String, ___] :> fn, Infin
   StringMatchQ[#, "FIIBP" ~~ __] &];
 remap = {j[fn_String, inds__] /; MemberQ[rulesFams, fn] :> j[drrFam, inds]};
 rulesA = Association[# -> (rulesA[#] /. remap) & /@ Keys[rulesA]];
-coeffVec[t_] := Table[Coefficient[rulesA[t], m] /. normD, {m, masters}];
+
 B1 = D[CMd, d];
 A0 = CMd /. d -> 0;
 Print["B = R'(d) (kappa^{-1} 系数矩阵),  A = R(0) (kappa^0 系数矩阵),  R(1/kappa) = B/kappa + A 验证: ",

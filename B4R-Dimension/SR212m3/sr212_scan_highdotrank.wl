@@ -1,26 +1,14 @@
 (* sr212_scan_highdotrank.wl — dot 与 rank 同时较高: 新 d-极点? + 无穷远 (kappa=1/d) 结构 *)
 (* 2026-08-14: 用户问题 (1)(2) — 高 dot 高 rank 区域 + detR/detL 在 kappa=0 的零点 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 
-SetTopology["SR212m3", Association[
-  "Label" -> "2L2P", "Loop" -> {l1, l2}, "Leg" -> {p},
-  "Propagators" -> {l1^2 - msq, (l1 + p)^2, l2^2 - msq, (l2 + p)^2, (l1 + l2 + p)^2 - msq},
-  "MomCons" -> {}, "Replacements" -> {p^2 -> s}, "Top" -> {1, 0, 1, 0, 1}
-]];
-fam = "SR212m3";
-kinH = {msq -> 1, s -> 3/2};
+
+
+
 masters = {j[fam,1,0,1,0,0], j[fam,1,1,1,0,0], j[fam,0,1,0,1,1], j[fam,0,1,-1,1,1],
   j[fam,1,0,1,0,1], j[fam,1,-1,1,-1,1], j[fam,1,1,1,1,0], j[fam,1,1,1,1,1]};
-cleanName[m_j] := j[fam, Sequence @@ Drop[List @@ m, 1]];
-numRoots[poly_, var_] := Module[{fl, roots, fac, sol, root},
-  If[FreeQ[poly,var] || !PolynomialQ[poly,var], Return[{}]];
-  fl = FactorList[poly]; roots={};
-  Do[fac=fl[[i,1]]; If[FreeQ[fac,var], Continue[]];
-    sol=Quiet[Solve[fac==0,var]]; If[Length[sol]>0, root=var/.First[sol]; If[NumericQ[root], AppendTo[roots,root]]],
-    {i,Length[fl]}];
-  Sort[DeleteDuplicates[roots]]];
+
+
 
 (* --- 目标生成: dot 3,4 x rank 3..6 (代表性配置) --- *)
 targets = {};

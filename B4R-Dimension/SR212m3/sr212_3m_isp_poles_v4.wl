@@ -1,9 +1,7 @@
 (* sr212_3m_isp_poles_v4.wl — 塔检验: 扩展 rank/dot *)
 (* 预言: (上塔) dot=1,rank=3 目标应有 d 极点 8/3; dot=2 继续到 14/3.        *)
 (*       (下塔) rank=4,dot=0 目标应有 -4/3; rank=5 应有 -10/3 (及从 0 出发的 -2,-4). *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 
 dvar = $d;
 
@@ -22,7 +20,7 @@ SetTopology["SR212m3", Association[
   "Replacements" -> {p^2 -> s},
   "Top" -> {1, 0, 1, 0, 1}
 ]];
-numericRules = {msq -> 1, s -> 3/2};
+
 
 cleanName[m_j] := j["SR212m3", Sequence @@ Drop[List @@ m, 1]];
 

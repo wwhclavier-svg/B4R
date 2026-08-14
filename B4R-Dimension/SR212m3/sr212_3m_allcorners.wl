@@ -1,12 +1,6 @@
 (* 约化所有 corner 积分, 收集完整主积分基 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
-SetTopology["SR212m3", Association[
-  "Label" -> "2L2P", "Loop" -> {l1, l2}, "Leg" -> {p},
-  "Propagators" -> {l1^2 - msq, (l1 + p)^2, l2^2 - msq, (l2 + p)^2, (l1 + l2 + p)^2 - msq},
-  "MomCons" -> {}, "Replacements" -> {p^2 -> s}, "Top" -> {1, 0, 1, 0, 1}
-]];
+Get["Common.wl"];
+
 cleanName[m_j] := j["SR212m3", Sequence @@ Drop[List @@ m, 1]];
 (* 所有 {0,1} 指标向量, 至少一个 1 *)
 corners = Select[Tuples[{0,1},5], Total[#] >= 1 &];

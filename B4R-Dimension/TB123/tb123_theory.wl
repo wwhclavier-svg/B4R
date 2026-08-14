@@ -6,14 +6,12 @@
    5) 残量几何: d0=4 的全部残量是否落在 Res[R,6]^T 的行空间 (秩 3) — "驱动"而非"泛型"
    6) 残量方向通用性: 同一 d0 不同目标的残量方向是否 (近似) 相同
 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 Get["tb123_poles2.mx"];
 Get["tb123_drr.mx"];
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
+
 CMd = CM /. normD;
-kinNum = {s -> 3, s1 -> 2, s2 -> 4};
+
 
 Print["================================================================"];
 Print["[1] sp=8 之谜: R(8) 的核与 det"];
@@ -39,14 +37,7 @@ Print["det R(8) 因子: ", Factor[detR8]];
 Print["\n================================================================"];
 Print["[2] Sdet 运动学无关性: 三个运动学点的 det R 分子 d-根"];
 Print["================================================================"];
-numRoots[poly_, var_] := Module[{fl, roots, fac, sol},
-  If[FreeQ[poly, var] || !PolynomialQ[poly, var], Return[{}]];
-  fl = FactorList[poly]; roots = {};
-  Do[fac = fl[[i, 1]]; If[FreeQ[fac, var], Continue[]];
-    sol = Quiet[Solve[fac == 0, var]];
-    Do[If[NumericQ[d /. sol[[j]]], AppendTo[roots, d /. sol[[j]]]], {j, Length[sol]}],
-    {i, Length[fl]}];
-  Sort[DeleteDuplicates[roots]]];
+
 Do[pt = pts[[1]];
   detRpt = Together[Det[CMd] /. pt];
   Print["kin ", pt, ": detR num d-roots = ", numRoots[Numerator[detRpt], d],
@@ -56,7 +47,7 @@ Do[pt = pts[[1]];
 Print["\n================================================================"];
 Print["[3] dot 链极点阶数 (放大假设: 元素极点处传播 +1 阶)"];
 Print["================================================================"];
-rulesF[nu_] := First[Select[rules, Rest[List @@ #[[1]]] === nu &]][[2]];
+
 po[nu_, d0_] := poleOrder[rulesF[nu] /. normD, d0];
 Print["corner j[1,1,1,1,1,1,0]   @4: 阶 = ", po[{1,1,1,1,1,1,0}, 4]];
 Print["dot1  j[2,1,1,1,1,1,0]   @4: 阶 = ", po[{2,1,1,1,1,1,0}, 4],

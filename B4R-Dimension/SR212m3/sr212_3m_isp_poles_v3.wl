@@ -1,9 +1,7 @@
 (* sr212_3m_isp_poles_v3.wl — SR212-3m sunrise ISP 目标, 提高 rank/dot, 扩大 targets *)
 (* 详细展示每个约化系数的 d 极点/零点 (含重数) 与因子化分子/分母 *)
 (* 运行: wolframscript -script sr212_3m_isp_poles_v3.wl *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 
 dvar = $d;
 
@@ -22,7 +20,7 @@ SetTopology["SR212m3", Association[
   "Replacements" -> {p^2 -> s},
   "Top" -> {1, 0, 1, 0, 1}
 ]];
-numericRules = {msq -> 1, s -> 3/2};
+
 
 cleanName[m_j] := j["SR212m3", Sequence @@ Drop[List @@ m, 1]];
 

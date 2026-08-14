@@ -1,8 +1,6 @@
 (* box_rules2.wl — 补充: DRR 的 43 个 Tarasov 移位目标 (含零指标) 的约化规则 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
-kin = {m1 -> 1, m2 -> 2, m3 -> 3, m4 -> 4, M1 -> 1, M2 -> 2, M3 -> 3, M4 -> 4, s -> 5, t -> 6};
+Get["Common.wl"];
+
 top = Topology["BOX", kin];
 Get["box_drr_close.mx"];
 shifted = DeleteDuplicates[drR["AllShiftedIntegrals"]];

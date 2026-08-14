@@ -1,9 +1,7 @@
 (* detL_analysis.wl — det L 零点 vs 高 dot 极点: 检验 "det L 齐次解" 假设 *)
 (* 2026-08-14: 用户假设 — detL=0 处的齐次解能否解释高 dot 积分的约化系数 *)
 (* 理论: 闭合 C(d+2)L(d)=I ==> det L(d) = 1/det R(d+2)  (零点 <-> det R 的 d-极点) *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 
 normD = {x_Symbol /; SymbolName[x] === "d" :> d};
 numRoots[poly_, var_] := Module[{fl, roots, fac, sol, root},

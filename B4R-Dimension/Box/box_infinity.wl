@@ -1,8 +1,6 @@
 (* box_infinity.wl - BOX DRR 在无穷远点 d->Infinity 附近的行为; kappa = 1/d 零点分析
    记号规范: 不用 * 作后缀记号 (避免 math -script 注释陷阱), 用 dStar / kStar *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 Get["oneloop_Box_drr.mx"];
 Get["box_rules.mx"];
 If[FileExistsQ["box_rules_drr.mx"],
@@ -11,7 +9,7 @@ If[FileExistsQ["box_rules_drr.mx"],
     StringMatchQ[#, "FIIBP" ~~ __] &];
   remapB = {j[fn_String, inds__] /; MemberQ[rulesFamsB, fn] :> j[drrFam, inds]};
   rulesA = Join[rulesA, Association[# -> (rulesB[#] /. remapB) & /@ Keys[rulesB]]]];
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
+
 CMd = CM /. normD;
 LMd = LM /. normD;
 n = Length[masters];
@@ -25,7 +23,7 @@ Do[t = t0; nu = Rest[List @@ t];
   targInfo[t] = <|"nu" -> nu, "dot" -> Max[0, Total[nu] - 4],
     "shape" -> Sort[Select[nu, # >= 1 &], Greater]|>,
   {t0, targetsAll}];
-coeffVec[t_] := Table[Coefficient[rulesA[t], m] /. normD, {m, masters}];
+
 detRnum = Factor[Together[Det[Map[Together, CMd, {2}]]]];
 detLnum = Factor[Together[Det[Map[Together, LMd, {2}]]]];
 

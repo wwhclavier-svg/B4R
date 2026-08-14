@@ -1,10 +1,8 @@
 (* debug_detR2.wl — 精简诊断 det R *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 Get["../TB123/tb123_drr.mx"];
 Print["CM dims: ", Dimensions[CM]];
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
+
 CMd = CM /. normD;
 detR = Det[CMd];
 Print["detR contains d: ", !FreeQ[detR, d]];

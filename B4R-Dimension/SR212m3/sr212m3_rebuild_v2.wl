@@ -2,28 +2,16 @@
 (* 2026-08-14: TODO3 — 用修复后 U (SortBy 修复) 重建 8×8 CM, 重做 det/零向量/吸收,
    重估 L=2 DRR 闭合 (旧 2/3 残差可能随修复消失) *)
 (* 输出: sr212m3_drr8_v2.mx (raising), sr212m3_lowering_v2.mx (lowering) *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 
-SetTopology["SR212m3", Association[
-  "Label" -> "2L2P", "Loop" -> {l1, l2}, "Leg" -> {p},
-  "Propagators" -> {l1^2 - msq, (l1 + p)^2, l2^2 - msq, (l2 + p)^2, (l1 + l2 + p)^2 - msq},
-  "MomCons" -> {}, "Replacements" -> {p^2 -> s}, "Top" -> {1, 0, 1, 0, 1}
-]];
-fam = "SR212m3";
-cleanName[m_j] := j[fam, Sequence @@ Drop[List @@ m, 1]];
+
+
+
 masters = {j[fam,1,0,1,0,0], j[fam,1,1,1,0,0], j[fam,0,1,0,1,1], j[fam,0,1,-1,1,1],
   j[fam,1,0,1,0,1], j[fam,1,-1,1,-1,1], j[fam,1,1,1,1,0], j[fam,1,1,1,1,1]};
 seeds = Rest /@ (List @@ # & /@ masters);
 normD = {x_Symbol /; SymbolName[x] === "d" :> d};
-numRoots[poly_, var_] := Module[{fl, roots, fac, sol, root},
-  If[FreeQ[poly,var] || !PolynomialQ[poly,var], Return[{}]];
-  fl = FactorList[poly]; roots={};
-  Do[fac=fl[[i,1]]; If[FreeQ[fac,var], Continue[]];
-    sol=Quiet[Solve[fac==0,var]]; If[Length[sol]>0, root=var/.First[sol]; If[NumericQ[root], AppendTo[roots,root]]],
-    {i,Length[fl]}];
-  Sort[DeleteDuplicates[roots]]];
+
 
 (* ═══════════ [1] Raising 8×8 (修复后 FIDRR) ═══════════ *)
 Print["### [1] Raising DRR (fixed FIDRR) ###"];

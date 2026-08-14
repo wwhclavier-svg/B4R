@@ -3,25 +3,16 @@
    - d0+2 ∈ detR 零点: R(d0+2) 奇异 → 检验残量 ∥ ker R(d0+2)^T
    - d0+2 ∈ R 元素极点 (= L 零点): R 有 Laurent 主部 → 检验残量 ∥ ker Res[R, d0+2]^T
    - d0+2 正则可逆: 不吸收 → 向上传播 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
+Get["Common.wl"];
 Get["tb123_drr.mx"];
 If[FileExistsQ["tb123_poles2.mx"], Get["tb123_poles2.mx"]; poleTable = poleTable2,
   Get["tb123_poles.mx"]];
 
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
-CMd = CM /. normD;
-kinNum = {s -> 3, s1 -> 2, s2 -> 4};
 
-numRoots[poly_, var_] := Module[{fl, roots, fac, sol},
-  If[FreeQ[poly, var] || !PolynomialQ[poly, var], Return[{}]];
-  fl = FactorList[poly]; roots = {};
-  Do[fac = fl[[i, 1]]; If[FreeQ[fac, var], Continue[]];
-    sol = Quiet[Solve[fac == 0, var]];
-    Do[If[NumericQ[d /. sol[[j]]], AppendTo[roots, d /. sol[[j]]]], {j, Length[sol]}],
-    {i, Length[fl]}];
-  Sort[DeleteDuplicates[roots]]];
+CMd = CM /. normD;
+
+
+
 
 detRnum = Together[Det[CMd] /. kinNum];
 Sdet = numRoots[Numerator[detRnum], d];

@@ -1,10 +1,8 @@
 (* tb123_fractional.wl — 8/3 与 10/3 处的情况: rank5@4/3 -> sp=10/3, rank6@2/3 -> sp=8/3 *)
-Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
-Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
-fam = "TB123";
+Get["Common.wl"];
+
 top = Topology["TB123"];
-jT = j[fam, Sequence @@ #] &;
+
 newTargets = {
   jT[{1,1,1,1,1,1,-5}],   (* rank5: 极点含 4/3 *)
   jT[{1,1,1,1,1,1,-6}]    (* rank6: 极点含 2/3, 4/3 *)
@@ -21,15 +19,14 @@ Print["# masters: ", Length[masters]];
 DumpSave["tb123_frac_rules.mx", {rules, masters}];
 Print["saved tb123_frac_rules.mx"];
 
-normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
-kinNum = {s -> 3, s1 -> 2, s2 -> 4};
+
+
 Get["tb123_drr.mx"];
 CMd = CM /. normD;
 
-rulesF[nu_] := First[Select[rules, Rest[List @@ #[[1]]] === nu &]][[2]];
-coeffVec[nu_] := Table[Coefficient[rulesF[nu], effR[[i]]], {i, Length[effR]}];
-lcoef[nu_, d0_, ord_] := Table[If[coeffVec[nu][[i]] === 0, 0,
-  SeriesCoefficient[Series[coeffVec[nu][[i]] /. normD, {d, d0, 3}], ord]], {i, 22}] /. kinNum;
+
+
+
 
 Print["\n================================================================"];
 Print["[1] 8/3 处: 本征值结构 + 核支撑 + rank6@2/3 吸收检验"];
