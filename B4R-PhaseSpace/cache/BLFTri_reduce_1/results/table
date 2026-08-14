@@ -1,4 +1,0 @@
-{{BL[BLFTri, {1, 0, 1}], BL[BLFTri, {1, 1, 0}]}, 
- {BL[BLFTri, {1, 1, 1}] -> {(1/8 - eps/4)/(eps - (eps*s1)/8), 
-    (-1/8 + eps/4)/(eps - (eps*s1)/8)}, BL[BLFTri, {1, 0, 1}] -> {1, 0}, 
-  BL[BLFTri, {1, 1, 0}] -> {0, 1}}}

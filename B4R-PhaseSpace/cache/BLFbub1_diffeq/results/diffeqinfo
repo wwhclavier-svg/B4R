@@ -1,3 +1,0 @@
-{{BL[BLFbub1, {1, 1}], BL[BLFbub1, {1, 0}]}, {s}, 
- {{BL[BLFbub1, {0, 2}]/(2*s) - BL[BLFbub1, {1, 1}]/(2*s) + 
-    ((1 - s)*BL[BLFbub1, {1, 2}])/(2*s), 0}}}

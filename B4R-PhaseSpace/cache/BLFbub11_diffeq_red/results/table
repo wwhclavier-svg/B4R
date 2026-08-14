@@ -1,3 +1,0 @@
-{{((-1/2 + (eps*s)/4)*BLInternalEX[1])/(s - s^2/4) + 
-   ((1/2 - eps/2)*BLInternalEX[2])/(s - s^2/4), 0}, BLInternalEX[1], 
- BLInternalEX[2]}

@@ -1,2 +1,0 @@
-{{(-2*eps*BLInternalEX[1])/s, ((1 - 2*eps)*BLInternalEX[2])/s}, 
- BLInternalEX[1], BLInternalEX[2]}
