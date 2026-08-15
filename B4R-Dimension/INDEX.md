@@ -1,37 +1,38 @@
 # B4R-Dimension 工作区分类索引(2026-08-15, 子目录化 + 清理)
 
-> 本索引分类本目录全部 **375 个文件**(2026-08-15 起按家族/主题**物理分入子目录**,
+> 本索引分类本目录全部 **385 个文件**(2026-08-15 起按家族/主题**物理分入子目录**,
 > 与 §2 分类表一致;同日归档 45 个死脚本/孤儿数据至 `_archive/`, 见 §3.4;
 > `HANDOVER.md` 归档、TB123 三文档合并为 `TB123.md`、Status §1–§10 归档至
 > `Status-Archive-2026-08.md`、`Idea_CoefMod.md` 并入 `B4R-Dimension.md`(第一部)、
-> 图谱统一家族命名(`Box.md`/`SR212m3.md`) 亦于 2026-08-15 完成)。
+> 图谱统一家族命名(`Box.md`/`SR212m3.md`)、sr212m0 无质量对照(8 脚本 + `SR212m0.md`)
+> 与通用图谱引擎 `Common/FamilyAtlas.wl` 亦于 2026-08-15 完成)。
 > 命名约定: `家族_功能.扩展名`。
-> **布局**: 根目录 = 文档(10 .md) + 12 个家族子目录 + `Common/` + `_archive/` + `cache/`。
+> **布局**: 根目录 = 文档(11 .md) + 12 个家族子目录 + `Common/` + `_archive/` + `cache/`。
 > **运行约定**: 脚本在其所在子目录内运行; 同族数据文件用裸名 `Get`, 跨族数据用
 > `../家族/文件名`(DRR/Tools 的跨族引用已在 2026-08-15 统一改写)。
 
-## 1. 总览(375 = 364 子目录 + 10 根文档 + 1 通用模块)
+## 1. 总览(385 = 372 子目录 + 11 根文档 + 2 通用模块)
 
 | 子目录 | 文件数 | 内容 |
 |---|---|---|
-| `SR212m3/` | 117 | 2L sunrise 有质量(最大家族) |
+| `SR212m3/` | 124 | 2L sunrise 有质量 + sr212m0 无质量对照(08-15) |
 | `TB123/` | 61 | 2L3P 无质量 Tri-Box(08-15 主战场) |
 | `Box/` | 42 | 1L4P 盒 + 1L 泡泡(08-15 图谱) |
 | `Tools/` | 23 | 调试/检查/工具(已清理 08-15) |
 | `DRR/` | 35 | DRR 理论分析(与家族解耦的结构研究) |
 | `NP222/` | 18 | 2L2P 非平面盒(调试链已归档) |
-| `AMFlow/` | 23 | AMFlow 交叉验证(d 极点探测) |
+| `AMFlow/` | 24 | AMFlow 交叉验证(d 极点探测) |
 | `Framework/` | 19 | 早期框架/验证(大写前缀) |
 | `TRI/` | 8 | 1L 三角(旧探针已归档) |
 | `BaikovLetter/` | 8 | BaikovLetter 包对照 |
 | `massless_sunrise/` | 6 | 无质量 sunrise 闭合 |
 | `VC111/` | 4 | 2L 真空 sunrise |
-| `Common/` | 1 | **通用前导模块**(见 §6) |
+| `Common/` | 2 | **通用前导 + FamilyAtlas 通用图谱引擎**(见 §6) |
 | `_archive/` | 46 | **归档**(40 死脚本 + 2 失败日志 + 3 孤儿数据 + 1 历史交接文档;gitignored,可从 git 历史恢复) |
 | `cache/` | 1.7G | Blade/FIDev 约化缓存(内容寻址,勿动) |
-| 根文档 | 10 | 见 §4 |
+| 根文档 | 11 | 见 §4 |
 
-类型统计(不含 cache/_archive): 163 脚本(155 族脚本 + 7 族 Common + 1 B4RCommon) + 117 日志(不入库,见 §7) + 84 数据 + 10 文档 = 375。
+类型统计(不含 cache/_archive): 171 脚本(163 族脚本 + 7 族 Common + 1 B4RCommon) + 117 日志(不入库,见 §7) + 84 数据 + 11 文档 + 2 通用模块(B4RCommon + FamilyAtlas) = 385。
 
 ## 2. 家族要点
 
@@ -113,7 +114,7 @@
    (`sr212m3_drr8_v3.mx`、`diagdrr_output.txt`、`tri0_reduction_table.txt`) 移入 `_archive/`;
    `sr212_3m_highdotrank_v2.mx`(0 字节)删除。均可在 git 历史恢复。
 
-## 4. 文档导航(10,根目录)
+## 4. 文档导航(11,根目录)
 
 | 文档 | 角色 |
 |---|---|
@@ -125,6 +126,7 @@
 | `Box.md` | BOX 完整图谱(仿射 R、饱和核、坐标子空间、κ 结构) |
 | `TB123.md` | TB123 合并文档:Part I 测试记录+复核、Part II 理论分析、Part III 完整图谱(2026-08-15 三合一) |
 | `SR212m3.md` | SR212m3 图谱 + 两族对照 |
+| `SR212m0.md` | SR212m0 无质量图谱(解耦 1x1 递推、e1 共线塔、rank 分数极点吸收;通用引擎验证) |
 | `ReductionCoeffPoles.md` | 约化系数极点经验表(跨家族) |
 | `DRR-Closure-Archive.md` | DRR 闭合恒等式档案 |
 | ~~`HANDOVER.md`~~ | 交接记录(2026-08-11,历史)——已归档至 `_archive/HANDOVER.md`(2026-08-15) |
@@ -137,6 +139,7 @@
 | 模块 | 内容 | 覆盖 |
 |---|---|---|
 | `Common/B4RCommon.wl` | `Off[shdw]` + `$FIDevRoot` + FIDev 加载 + 规范 `normD`(d 与 $d) | 143 个脚本共用前导 |
+| `Common/FamilyAtlas.wl` | **通用图谱引擎**: 14 检查项(det 因子化/零点谱/R_k/系数极点/吸收检验/κ/留数方向/L 结构/解耦), `RunFamilyAtlas[cfg]` 一键运行(清单见 `SR212m0.md` 附录) | sr212m0 已验证 |
 | `TB123/Common.wl` | `kinNum`(×22)、`fam`、`jT`、`depth`、`rulesF`、`coeffVec`、`numRoots`、`dPoles`、`lcoef`、`lc` | 30/30 脚本 |
 | `SR212m3/Common.wl` | `fam`、`kinH`、`numericRules`、`cleanName`、`SetTopology`(多行)、`numRoots` | 44/48 |
 | `Box/Common.wl` | `kin`、`coeffVec`(rulesA 版) | 13/13 |

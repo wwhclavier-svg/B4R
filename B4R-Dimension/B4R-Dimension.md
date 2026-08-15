@@ -103,6 +103,20 @@ $\vec r_m=(r^{(1)}_{d_0,m},\dots,r^{(M)}_{d_0,m})$（主积分编号为指标）
 4. 留数递推 + $\ker R^T$ 约束代码化；
 5. 跨目标约束接入 $A\cdot p=b$。
 
+### 已实现：FamilyAtlas 通用图谱引擎（2026-08-15）
+
+上述原理链的**逐族经验检验**已固化为通用工具
+[`Common/FamilyAtlas.wl`](Common/FamilyAtlas.wl)：配置 raising/lowering DRR 矩阵与
+约化规则数据路径后 `RunFamilyAtlas[cfg]` 一键执行 14 个检查项——det R/L 因子化与
+闭合、零点谱（阶数 vs nullity 饱和检验）、元素极点扫描（$S$ 集）、各 $S$ 点
+$R_k$ Laurent 分解、dot/rank 约化系数 d-极点与塔结构、吸收/传播检验（$R^T r=0$
+张成判据）、**det 零点处 $R_k/L_k$ 左零空间序列**、**Laurent 主部 $\{r_m\}$ 与
+$\ker(R_k^T)$（sp=$d_a$+2，向上/dot 塔）/ $\ker(L_k^T)$（sm=$d_a$−2，向下/rank 塔）
+的逐阶对齐**、κ=1/d 分析、留数方向、$L$ 结构、sector 解耦检测。
+检查项清单与首个验证用例见 [`SR212m0.md`](SR212m0.md)（无质量 sunrise，
+2026-08-15）；该族结果确认了"L 零点是向上塔的源（锚点留数 ∈ ker $L_0^T$）、
+rank 分数极点在 det R 零点被 leading 核精确吸收"的图像。
+
 ## 0. 原始想法
 
 假设有费曼积分 $J_\nu$ 到主积分 $J_i$ 的约化
@@ -164,6 +178,12 @@ $$ \boxed{\; R(d)^T\, c_\nu(d-2) \;=\; \sum_{\alpha \in S_R} U_\alpha\Bigl[\prod
 相反——这是 **raising** 关系，把 $c_\nu$ 与更高指标的 $c_{\nu+\alpha}$ 联系起来。
 
 ## 3. 极点链约束：ansatz 的先验来源
+
+> **四族经验综合（2026-08-15）**：本节原理在 TB123 / Box / SR212m3 / SR212m0 上的
+> 全部检验结果已综合为**一般规则 R0–R6**（极点候选集、轨道二分、逐实例吸收判据、
+> 轨道端点、主部子空间约束、极点阶数、多项式部分）与任意 ν 的判定流程，见
+> [`B4R-DRR-Summary.md`](B4R-DRR-Summary.md) §10；检验工具为
+> `Common/FamilyAtlas.wl`（14 检查项）。
 
 把函数方程（relabel $d \to d_0+2$）写成
 
