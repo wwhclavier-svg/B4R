@@ -14,7 +14,7 @@
 3. 确认与 **DRR 的极点** 及 **Det 零点** 的关系；
 4. 验证 raising/lowering DRR 的互逆（闭合）。
 
-**当前状态（2026-08-14 更新）**：约化系数极点已获得系统数据；FIDev 的 DRR 关系准备中发现并修复的问题（含 2026-08-14 的单项式变量序根因修正，见 §2.2 与 UsageNotes B4 坑 1）已全部解决；**`L=2`（sunrise）DRR 闭合在修复后精确成立**——massive 8×8 与 massless 2×2 均验证 `C(d+2)L(d)=L(d-2)C(d)=I`（符号零矩阵）。旧"无质量下 2/3 归一化因子"是错位单项式 bug 的产物，**不是真实归一化问题**（详见 §3.1 更新与 `Idea_CoefMod.md` §3 ⚠ item 6）。
+**当前状态（2026-08-14 更新）**：约化系数极点已获得系统数据；FIDev 的 DRR 关系准备中发现并修复的问题（含 2026-08-14 的单项式变量序根因修正，见 §2.2 与 UsageNotes B4 坑 1）已全部解决；**`L=2`（sunrise）DRR 闭合在修复后精确成立**——massive 8×8 与 massless 2×2 均验证 `C(d+2)L(d)=L(d-2)C(d)=I`（符号零矩阵）。旧"无质量下 2/3 归一化因子"是错位单项式 bug 的产物，**不是真实归一化问题**（详见 §3.1 更新与 `B4R-Dimension.md` §3 ⚠ item 6）。
 
 ---
 
@@ -155,4 +155,4 @@ banana 块: C[1,1](d) = 4(-240+242d-81d^2+9d^3)/(3(d-4)),
 2. ~~修正 FIDev raising/lowering 的 banana 归一化~~ — **不需要**（假说否证）。
 3. ~~**将子图 U 修复正式合入 `FIDev/FIDRR/RaisingDRR`**（当前为独立脚本 `sr212_raising_subgraph2.wl`）~~ — **已确认不需要（2026-08-14）**：重建的 R8 row 1（tadpole²）自动正确 $((d-2)^2/4msq^2, 0, \ldots)$，且 `fidev_drr_check.wl` 用修复后 `RaisingDRR`（全图 U + 正确单项式）直接成立——旧"漏子图生成树项"症状实为单项式错位的另一表现（错位单项式 {1,2},{3,4} 使 seed {1,0,1,0,0} 的系数 $U_\alpha\prod(\nu_a{+}\alpha_a{-}1)_{\alpha_a} = \nu_1\nu_2 = 0$ → 行退化为 0）；正确 {1,3} 单项式给出系数 $= \nu_1\nu_3 = 1 \to J_{2,0,2,0,0}$ 自动正确。独立脚本 `sr212_raising_subgraph2.wl` 可归档删除。
 4. ~~修正后重跑 sunrise `L=2` 闭合~~ — **已完成（2026-08-14）**：massive 8×8（`sr212m3_rebuild_v2.wl`）+ massless 2×2（`massless_sunrise_close_v2.wl`）均符号精确闭合。
-5. 新数据（2026-08-14 产出）：8×8 CM `sr212m3_drr8_v2.mx`/`sr212m3_lowering_v2.mx`；det R8 零点 $\{2^{(4)},3^{(8)},4/3,8/3^{(2)},10/3\}$；吸收检查（rank-3/5/6 极点残量 ∥ ker R8^T；$-2$、$-4/3$ 非 ker 吸收）详见 `Idea_CoefMod.md` §3 ⚠ item 6。
+5. 新数据（2026-08-14 产出）：8×8 CM `sr212m3_drr8_v2.mx`/`sr212m3_lowering_v2.mx`；det R8 零点 $\{2^{(4)},3^{(8)},4/3,8/3^{(2)},10/3\}$；吸收检查（rank-3/5/6 极点残量 ∥ ker R8^T；$-2$、$-4/3$ 非 ker 吸收）详见 `B4R-Dimension.md` §3 ⚠ item 6。

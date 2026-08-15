@@ -2,8 +2,8 @@
 
 > 本文是 TB123 / SR212m3 / BOX 三族差分维数递推(DRR)研究的**总纲**,汇总本会话全部结论。
 > 详细数据见: `TB123.md`(Part I 复核 / Part II 理论 / Part III TB123 图谱)、
-> `SR212-Family-Atlas.md`(SR212m3 图谱)、
-> `BOX-Family-Atlas.md`(1L4P BOX 图谱, 2026-08-15 新增)、`Idea_CoefMod.md`(框架,已更新记号)。
+> `SR212m3.md`(SR212m3 图谱)、
+> `Box.md`(1L4P BOX 图谱, 2026-08-15 新增)、`B4R-Dimension.md`(框架,已更新记号)。
 
 ## 0. 会话概览
 
@@ -108,7 +108,7 @@ c_ν(1/κ) 的 κ^m 系数);784 项检验 0 失败;闭式 c_ν(d) = L(d)ᵀ·(�
 raising DRR 的单项式来自**第一 Symanzik $U$**(生成树弦积),不是第二 Symanzik $F$;
 系数记 $U_\alpha[\prod_a(\nu_a{+}\alpha_a{-}1)_{\alpha_a}]$,lowering 记 $B_\beta$。
 依据 Tarasov [hep-th/9606018]、Lee [arXiv:1007.2256],与 FIDev `RaisingDRR`/
-`SymanzikMonomials` 一致。已同步 `Idea_CoefMod.md`、`B4R-Dimension-Status.md`、
+`SymanzikMonomials` 一致。已同步 `B4R-Dimension.md`、`B4R-Dimension-Status.md`、
 `TB123.md`、`DRR-Closure-Archive.md`。
 
 ## 7. 开放问题
@@ -130,9 +130,9 @@ raising DRR 的单项式来自**第一 Symanzik $U$**(生成树弦积),不是第
 | 文档 | 内容 |
 |---|---|
 | `TB123.md` | TB123 合并文档（2026-08-15 三合一）：Part I 测试记录 + 复核、Part II 理论分析（吸收判据修正、δ-级数、运动学无关性）、Part III 完整图谱（det R/L、本征值、rank/dot 增长、残量空间、轨道、R_k） |
-| `SR212-Family-Atlas.md` | SR212m3 图谱 + 两族对照 |
-| `BOX-Family-Atlas.md` | 1L4P BOX 图谱(2026-08-15):仿射 R、连续整数零点、饱和核、坐标子空间核、系数多项式性 |
-| `Idea_CoefMod.md` | 框架文档(U_α/B_β 记号已更新) |
+| `SR212m3.md` | SR212m3 图谱 + 两族对照 |
+| `Box.md` | 1L4P BOX 图谱(2026-08-15):仿射 R、连续整数零点、饱和核、坐标子空间核、系数多项式性 |
+| `B4R-Dimension.md` | 框架文档(U_α/B_β 记号已更新) |
 | `B4R-Dimension-Status.md` | 状态文档(记号已同步) |
 
 ## 9. 会话经验教训(2026-08-15)
@@ -154,7 +154,7 @@ raising DRR 的单项式来自**第一 Symanzik $U$**(生成树弦积),不是第
 5. **两族对照胜过单族深挖**:吸收型(SR212m3,残量共线/轨道共线)与传播型(TB123,残量分散)
    的对照,把"残量几何"从个案变成判据("轨道共线 ⟺ 锚点锁定")。**教训**:机制类结论至少
    用两个极端样本验证。
-6. **文档公式必须对照实现代码**:Idea_CoefMod 的 "2nd Symanzik F" 与 FIDev `RaisingDRR`
+6. **文档公式必须对照实现代码**:B4R-Dimension.md 的 "2nd Symanzik F" 与 FIDev `RaisingDRR`
    (第一 Symanzik U)不符,凭记忆写公式导致系统性记号错误。**教训**:公式落地前 grep 实现
    的 usage/源码。
 

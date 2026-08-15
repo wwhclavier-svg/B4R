@@ -1,6 +1,10 @@
 # B4R — 开发状态
 
-> **更新**: 2026-08-11（Blade 后端多族 Step-3 测试完成 + FIDE `Method->"Blade"` 进行中）
+> **更新**: 2026-08-15（Dimension 轨道文档体系整理完成：纲领合并为
+> [B4R-Dimension/B4R-Dimension.md](B4R-Dimension/B4R-Dimension.md)（差分模主线 + matching 附录 A），
+> 当前进展见 [B4R-Dimension/B4R-Dimension-Status.md](B4R-Dimension/B4R-Dimension-Status.md)
+> 与总纲 [B4R-Dimension/B4R-DRR-Summary.md](B4R-Dimension/B4R-DRR-Summary.md)）
+> **此前**: 2026-08-11（Blade 后端多族 Step-3 测试完成 + FIDE `Method->"Blade"` 进行中）
 > **项目**: Bootstrap for Reduction — PhaseSpace + Dimension 双轨道
 > **依赖**: FIDev（FIIBP, FIDE, FIDRR, FIFam, FIRep）
 
@@ -232,7 +236,7 @@ Landau 奇点，如 bub10 d=6 的 s=1）齐次界不适用，流水线用 `landa
 
 ### P3 — 独立轨道
 
-6. **B4R-Dimension** — DRR/DREAM（Aug 10 活跃，§4.3 盲测试）
+6. **B4R-Dimension** — 差分模路线为主线（2026-08-15）：L=2 DRR 闭合精确、TB123 候选集双向化 15/15、吸收/传播机制几何图像（详见 [B4R-Dimension/B4R-Dimension-Status.md](B4R-Dimension/B4R-Dimension-Status.md) §11–§13）；开放点：-2/-4/3 非-ker 吸收机制、d=3/d=10/3 零点物理解释、MatchingEngine B5 修复
 
 ---
 
@@ -246,5 +250,8 @@ Landau 奇点，如 bub10 d=6 的 s=1）齐次界不适用，流水线用 `landa
 | [B4R-PhaseSpace/ReductionBootstrap-PhaseSpace.md](B4R-PhaseSpace/ReductionBootstrap-PhaseSpace.md) | 纲领 |
 | [B4R-PhaseSpace/B4R-MultiFamily-Step3-Tests.md](B4R-PhaseSpace/B4R-MultiFamily-Step3-Tests.md) | **Blade 后端多族 Step-3 测试报告（2026-08-11）** |
 | [B4R-Dimension/](B4R-Dimension/) | 维数轨道 |
+| [B4R-Dimension/B4R-Dimension.md](B4R-Dimension/B4R-Dimension.md) | Dimension 纲领（差分模主线 + matching 附录 A，2026-08-15 合并） |
+| [B4R-Dimension/B4R-DRR-Summary.md](B4R-Dimension/B4R-DRR-Summary.md) | DRR 理论总纲（2026-08-15） |
+| [B4R-Dimension/B4R-Dimension-Status.md](B4R-Dimension/B4R-Dimension-Status.md) | Dimension 当前状态（§11 起） |
 | [FIIBP.wl](../FIDev/FIDev/FIIBP/FIIBP.wl) | IBP 约化 |
 | [FIDE.wl](../FIDev/FIDev/FIDE/FIDE.wl) | DE 生成 |

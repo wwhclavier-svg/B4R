@@ -132,7 +132,7 @@ rank 1/2 全部无极点；dot≥1 的所有目标（即使 rank=2）也无极�
 > **⚠ 警告（2026-08-13；2026-08-14 根因修正）**：本节 8×8 CMatrix 由 FIDev
 > `RaisingDRR` 的错位单项式集建成（`SymanzikMonomials` 信任 `Variables`
 > 顺序导致指数向量基错位：圈对 {1,3},{2,4} 被错记为 {1,2},{3,4}；详见
-> `UsageNotes.md` B4 坑 1 与 `Idea_CoefMod.md` §3 ⚠ 段；bug 已修复）。
+> `UsageNotes.md` B4 坑 1 与 `B4R-Dimension.md` §3 ⚠ 段；bug 已修复）。
 > 正确单项式重建的 3×3 $R_3$（ISP 基）给出
 > $\det R_3 = -\frac{2}{25}(d-3)^2(d-2)^2(3d-8)(3d-4)$，恒等式检验全部通过。
 > 本节矩阵及其结构要点待重建后复核。

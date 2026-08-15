@@ -10,7 +10,7 @@
 ## 11. 差分模路线 + 根因修复（2026-08-13/14）★ 最新
 
 > 新路线：把约化系数向量 $c_\nu(d)$ 组织为 $\mathbb{C}[d]$-格 $M_{cf}$，DRR 给出系数向量之间的**函数方程** $(\star)$，其极点链分析**先验地**给出 ansatz 的候选极点集与阶数界。
-> 完整文档：`Idea_CoefMod.md`（原理闭合 + 六步计算链）、`ReductionCoeffPoles.md`（d 极点/零点汇总表）、`DRR-Closure-Archive.md`（DRR 闭合归档 + FIDev 问题记录）。
+> 完整文档：`B4R-Dimension.md`（原理闭合 + 六步计算链）、`ReductionCoeffPoles.md`（d 极点/零点汇总表）、`DRR-Closure-Archive.md`（DRR 闭合归档 + FIDev 问题记录）。
 
 ### 11.1 核心恒等式（差分方程）
 
@@ -100,8 +100,8 @@ $$R(d)^T\, c_\nu(d-2) = \sum_{\alpha\in S_R} U_\alpha\Bigl[\prod_a(\nu_a+\alpha_
 > 脚本: `tb123_{smoke,poles,analyze,drr,drr3,drr4,absorb,laurent,laurent2}.wl`
 > **理论总纲（2026-08-15 晚）**: `B4R-Dimension/B4R-DRR-Summary.md` —— 吸收判据修正
 > （张成检验）、δ-级数机制、残量空间/轨道/R_k 结构、SR212m3 对照,全部结论与文档地图。
-> 详细图谱: `TB123.md` Part III、`SR212-Family-Atlas.md`;框架记号（U_α/B_β）见
-> `Idea_CoefMod.md` §2。**工作区分类索引**: `B4R-Dimension/INDEX.md`（395 文件按
+> 详细图谱: `TB123.md` Part III、`SR212m3.md`;框架记号（U_α/B_β）见
+> `B4R-Dimension.md` §2。**工作区分类索引**: `B4R-Dimension/INDEX.md`（395 文件按
 > 家族/主题分类导航）。
 > **⚠ 2026-08-15 晚修正**: §13.1 吸收检验行与 §13.2 #3 的"传播型 vs 吸收型"表述已被
 > `TB123.md` Part II 修正——判据应为张成检验 $R^T r=0$（非平行检验）；修正后 TB123
@@ -118,7 +118,7 @@ $$R(d)^T\, c_\nu(d-2) = \sum_{\alpha\in S_R} U_\alpha\Bigl[\prod_a(\nu_a+\alpha_
 | 候选集(双向 $s_0{\pm}2k$) | **15/15 ✅** |
 | Laurent 吸收检验 | ~~全部 25 极点实例 NOT-absorbed → 传播型~~ **已修正**：判据误用平行检验；张成检验下 18/30 实例吸收、仅高 d dot 链（6→8→10）传播（见 `TB123.md` Part II §II.2） |
 
-### 13.2 对主文档的修正(Idea_CoefMod.md §3)
+### 13.2 对主文档的修正(B4R-Dimension.md §3)
 
 1. **候选集双向化**: $P(\nu) \subseteq \{s_0 \pm 2k\}$(向上 F-塔 + 向下 U-塔)
 2. **L 零点 = R 元素极点**: 闭合 $C(d{+}2)L(d)=I$ ⟹ $\det L = 1/\det R(d{+}2)$;
