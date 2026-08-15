@@ -1,8 +1,8 @@
 # B4R-Dimension DRR 理论图谱总结(2026-08-15)
 
 > 本文是 TB123 / SR212m3 / BOX 三族差分维数递推(DRR)研究的**总纲**,汇总本会话全部结论。
-> 详细数据见: `TB123-Test-Record.md`(复核)、`TB123-Theory.md`(理论)、
-> `TB123-Family-Atlas.md`(TB123 图谱)、`SR212-Family-Atlas.md`(SR212m3 图谱)、
+> 详细数据见: `TB123.md`(Part I 复核 / Part II 理论 / Part III TB123 图谱)、
+> `SR212-Family-Atlas.md`(SR212m3 图谱)、
 > `BOX-Family-Atlas.md`(1L4P BOX 图谱, 2026-08-15 新增)、`Idea_CoefMod.md`(框架,已更新记号)。
 
 ## 0. 会话概览
@@ -109,7 +109,7 @@ raising DRR 的单项式来自**第一 Symanzik $U$**(生成树弦积),不是第
 系数记 $U_\alpha[\prod_a(\nu_a{+}\alpha_a{-}1)_{\alpha_a}]$,lowering 记 $B_\beta$。
 依据 Tarasov [hep-th/9606018]、Lee [arXiv:1007.2256],与 FIDev `RaisingDRR`/
 `SymanzikMonomials` 一致。已同步 `Idea_CoefMod.md`、`B4R-Dimension-Status.md`、
-`TB123-Theory.md`、`TB123-Family-Atlas.md`、`DRR-Closure-Archive.md`。
+`TB123.md`、`DRR-Closure-Archive.md`。
 
 ## 7. 开放问题
 
@@ -129,9 +129,7 @@ raising DRR 的单项式来自**第一 Symanzik $U$**(生成树弦积),不是第
 
 | 文档 | 内容 |
 |---|---|
-| `TB123-Test-Record.md` | 原始测试记录 + §8 复核(含 §5 方法修正) |
-| `TB123-Theory.md` | 吸收判据修正、δ-级数、极点阶平衡、运动学无关性 |
-| `TB123-Family-Atlas.md` | TB123 完整图谱:det R/L、本征值、rank/dot 增长、残量空间、轨道、R_k |
+| `TB123.md` | TB123 合并文档（2026-08-15 三合一）：Part I 测试记录 + 复核、Part II 理论分析（吸收判据修正、δ-级数、运动学无关性）、Part III 完整图谱（det R/L、本征值、rank/dot 增长、残量空间、轨道、R_k） |
 | `SR212-Family-Atlas.md` | SR212m3 图谱 + 两族对照 |
 | `BOX-Family-Atlas.md` | 1L4P BOX 图谱(2026-08-15):仿射 R、连续整数零点、饱和核、坐标子空间核、系数多项式性 |
 | `Idea_CoefMod.md` | 框架文档(U_α/B_β 记号已更新) |
@@ -141,7 +139,7 @@ raising DRR 的单项式来自**第一 Symanzik $U$**(生成树弦积),不是第
 
 ### 理论与方法层面
 
-1. **吸收判据的"张成 vs 平行"是方法论级教训**:记录 §5 用"残量与核基向量平行"检验,
+1. **吸收判据的"张成 vs 平行"是方法论级教训**:TB123.md Part I §I.5 用"残量与核基向量平行"检验,
    对 nullity>1 的核(19 维、3 维)系统性误报"NOT absorbed",导致"全传播型"的错误结论。
    **教训**:线性判据优先用精确线性代数($R^\top r = 0$,张成成员性),不要用几何启发式
    (平行于某个基向量);nullity>1 时平行检验几乎必然失败。

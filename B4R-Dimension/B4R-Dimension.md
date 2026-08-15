@@ -1,5 +1,9 @@
 # Reduction Bootstrap：修正纲领
 
+> **路线指引（2026-08-15）**：本文是 **matching 路线** 的纲领——已完成验证（5 案例 51/51，见
+> `Status-Archive-2026-08.md` §9–§10），视为定稿。**当前研究主线为差分模路线**：
+> 框架见 [Idea_CoefMod.md](Idea_CoefMod.md)，总纲见 [B4R-DRR-Summary.md](B4R-DRR-Summary.md)。
+
 > 核心思想：**主积分的 Laurent 数据是外部输入**，通过约化恒等式在多个 $d$ 值上的 matching，产生约化系数 ansatz 参数之间的**线性关系**。该方法不声称能完全确定 $c_i(d)$，而是将独立参数压缩到最低限度；剩余自由度需要目标积分的少量额外信息来固定。
 
 ---

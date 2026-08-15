@@ -1,7 +1,7 @@
 (* box_atlas.wl — BOX (1L4P) 家族完整图谱 (v2)
    数据: oneloop_Box_drr.mx ({CM, LM, masters}) + box_rules.mx ({rulesA, masterList, targetsAll, targInfo, kin})
    运动学: m1..4 -> 1..4, s -> 5, t -> 6
-   镜像 TB123-Family-Atlas / SR212-Family-Atlas 结构 *)
+   镜像 TB123.md Part III / SR212-Family-Atlas 结构 *)
 Get["Common.wl"];
 Get["oneloop_Box_drr.mx"];
 If[!FileExistsQ["box_rules.mx"], Print["box_rules.mx 未生成"]; Quit[]];

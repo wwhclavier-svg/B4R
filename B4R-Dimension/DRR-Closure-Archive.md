@@ -1,7 +1,7 @@
 # B4R-Dimension 子任务归档：约化系数 d 极点/零点 + DRR 闭合（2026-08-13）
 
 > 本归档记录 sunrise（SR212）家族上，约化系数关于 `d` 的极点/零点结构、与主积分极点/零点及 DRR 极点/Det 零点的关系，以及在验证 raising/lowering DRR 互逆过程中发现的 FIDev 问题。
-> 兄弟文档：`ReductionCoeffPoles.md`（约化系数极点表）、`B4R-Dimension-Status.md`（核心纲领验证）。
+> 兄弟文档：`ReductionCoeffPoles.md`（约化系数极点表）、`Status-Archive-2026-08.md`（核心纲领验证，原 Status §1–§10）。
 
 ---
 

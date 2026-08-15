@@ -1,4 +1,4 @@
-(* tb123_verify.wl — 独立复核 TB123-Test-Record.md 的所有量化声明 *)
+(* tb123_verify.wl — 独立复核 TB123.md Part I(原 TB123-Test-Record.md)的所有量化声明 *)
 (* 只读 tb123_poles2.mx 与 tb123_drr.mx, 不重跑 Blade *)
 Get["Common.wl"];
 
