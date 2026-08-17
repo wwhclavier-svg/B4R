@@ -71,7 +71,7 @@ $$\sum_k r_k \cdot R_{n-k}(d_0+2) = \sum_\alpha U_\alpha\, kc(\nu,\alpha)\, s_n^
 ## 现状与下一步
 
 - ✅ **per-target 机制验证**：给定极点结构 + 吸收约束 + 对偶方程匹配，约化系数被唯一确定并与 Blade 精确一致（MVP 阶段伙伴系数暂取自 Blade 作脚手架）。
-- ✅ **数值版验证**（`program/bootstrap_numeric_tb123.wl`）：伙伴数据改由**固定 d 的数值后端** `numBackend[nu, d0]`（可替换）逐项数值化，generic d 采样重构——corner/dot1/rank1 三目标 == Blade True。修复了"采样点未避开伙伴极点 → rhs 发散 → 系统无解"的根因（详见 README 踩坑记录）。
+- ✅ **数值版验证**（`program/bootstrap_numeric_tb123.wl`，2026-08-17 已并入 clean 模式并删除原文件，见 `program/README.md` 集成说明）：伙伴数据改由**固定 d 的数值后端** `numBackend[nu, d0]`（可替换）逐项数值化，generic d 采样重构——corner/dot1/rank1 三目标 == Blade True。修复了"采样点未避开伙伴极点 → rhs 发散 → 系统无解"的根因（详见 README 踩坑记录）。
 - ⚠️ **全闭包 bootstrap**（伙伴也未知、去 Blade 依赖）进行中：corner 1 步闭包（12 目标、~6500 未知量）的解空间诊断在建方程阶段；F 塔（dot 方向）开放的结构性问题需要渐近边界或更紧的闭包处理。
 - 下一步：全闭包求解（FiniteFlow 稀疏求解替换精确求解）、符号运动学采样重构、自动 k_max/解空间扫描。
 
@@ -79,4 +79,4 @@ $$\sum_k r_k \cdot R_{n-k}(d_0+2) = \sum_\alpha U_\alpha\, kc(\nu,\alpha)\, s_n^
 
 - R 矩阵: `sr212_tb123_R15.mx`（22×22, 符号运动学；Windows 备份 `tmp/tb123data/`）
 - 规则（验证用）: `sr212_tb123_rules22x.mx`（87 条 Blade 规则）
-- 主程序: `bootstrap_tb123.wl`；诊断: `bootstrap_diag.wl`
+- 主程序: `program/bootstrap_tb123.wl`；诊断: `program/dev/bootstrap_diag.wl`、`program/dev/bootstrap_full.wl`

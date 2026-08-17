@@ -10,7 +10,7 @@ R22 = R15;
 Get["/root/sr212_stage0/sr212_tb123_effM22.mx"];
 Get["/root/sr212_stage0/sr212_tb123_rules22x.mx"];
 nm = Length[effM22];
-coeffV[nu_List] := Module[{tgt = FIDev`FIIBP`j["TB123", Sequence @@ nu], pos},
+coeffV[nu_List] := Module[{tgt = FIDev`FIIBP`"j"["TB123", Sequence @@ nu], pos},
   pos = First[FirstPosition[effM22, tgt, {0}]];
   If[pos > 0, Return[UnitVector[nm, pos]]];
   If[!KeyExistsQ[rulesB, tgt], Return[$Missing[nu]]];

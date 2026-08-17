@@ -19,7 +19,7 @@ uTerms[nu0_] := Module[{out = {}},
     If[kc =!= 0 && Length[alpha] == Length[nu0], AppendTo[out, {kc, nu0 + alpha}]],
     {k, Length[sm]}];
   out];
-coeffV[nu_List] := Module[{tgt = FIDev`FIIBP`j["TB123", Sequence @@ nu], pos},
+coeffV[nu_List] := Module[{tgt = FIDev`FIIBP`"j"["TB123", Sequence @@ nu], pos},
   pos = First[FirstPosition[effM22, tgt, {0}]];
   If[pos > 0, Return[UnitVector[nm, pos]]];
   If[!KeyExistsQ[rulesB, tgt], Return[$Missing[nu]]];

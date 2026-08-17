@@ -2,54 +2,64 @@
 
 > 解析约束 + 采样重构得到约化系数 c_ν(d) 的 Mathematica 程序。
 > 算法说明见 `../对偶差分方程bootstrap-程序.md`；理论背景见 `../B4R-Dimension.md` §2。
-> 日期: 2026-08-17。
+> 日期: 2026-08-17（2026-08-17 集成 4 个版本为单程序）。
 
 ## 目录结构
 
 ```
 program/
-  bootstrap_tb123.wl        # 主程序 (核约化 + k_max 递增, Laurent 匹配版)
-  bootstrap_clean_tb123.wl  # 干净自举版 (R/L 由 FIDev DimensionalRecurrence 生成/缓存)
-  bootstrap_numeric_tb123.wl# 数值版 (generic d 采样 + numBackend 可替换数值后端)
-  bootstrap_semi_tb123.wl   # 半自举采样重构版 (generic d 采样, 精确重建)
-  bootstrap_kr.wl           # 核约化演示 (吸收核参数化 + 减幅统计)
+  bootstrap_tb123.wl        # 统一程序: 单文件 4 模式 (laurent/kr/semi/clean)
   tests/
     check_cand_complete.wl  # Q1: 候选极点集完备性 (87 目标全检查)
     dotrank_poles.wl        # dot+rank 极点集 + 参数空间维数
     check_d01.wl            # d0=1 各携带者 r1@1 吸收归属 (sp=3)
   dev/
-    bootstrap_mvp4.wl       # per-target 递增 k_max 开发版
     bootstrap_full.wl       # 全闭包诊断 (进行中)
     bootstrap_diag.wl       # 全闭包解空间测量
 ```
+
+`bootstrap_tb123.wl` 按命令行参数选择模式（默认 `laurent`）：
+
+| mode | 原独立版本（已并入） | 要点 |
+|------|----------------------|------|
+| `laurent` | `bootstrap_tb123.wl` | 核约化 + k_max 递增, Laurent 逐极点匹配, 精确有理数 |
+| `kr` | `bootstrap_kr.wl` | 核约化演示: 吸收核参数化 + 减幅统计 (kmax=2 固定) |
+| `semi` | `bootstrap_semi_tb123.wl` | 半自举采样重构: 实际极点+阶数参数化, 精确重建 |
+| `clean` | `bootstrap_clean_tb123.wl` | 干净自举: R/L 由 FIDev `DimensionalRecurrence` 生成 (缓存优先) |
 
 ## 运行
 
 WSL + Mathematica:
 ```bash
-wolframscript -script bootstrap_tb123.wl
+wolframscript -script bootstrap_tb123.wl          # 默认 laurent
+wolframscript -script bootstrap_tb123.wl semi     # 其他模式
+wolframscript -script bootstrap_tb123.wl clean
 ```
 
 ## 数据依赖
 
 程序读取（WSL 路径 `/root/sr212_stage0/`，Windows 备份在 `H:/work/tmp/tb123data/`）：
-- `sr212_tb123_effM22.mx` — 22 个 effMasters（**输入**：主积分集）
+- `sr212_tb123_effM22.mx` — 22 个 effMasters（**输入**：主积分集，所有模式必需）
+- `sr212_tb123_R15.mx` — 旧 Blade DRR 缓存（laurent/kr/semi 模式用；R22 = R15）
 - `sr212_tb123_R22_fidev.mx` — raising DRR R(d)（**FIDev `DimensionalRecurrence` 生成产物**，
-  缓存优先；缺缓存时程序内联生成，约 10 分钟）
+  clean 模式缓存优先；缺缓存时程序内联生成，约 10 分钟）
 - `sr212_tb123_L22_fidev.mx` — lowering DRR L(d)（同上；closure `R(d+2)·L(d)=I` 已验证）
-- `sr212_tb123_rules22x.mx` — 87 条 Blade 约化规则（**仅用于验证比对**；半自举 MVP 的 numBackend 脚手架）
+- `sr212_tb123_rules22x.mx` — 87 条 Blade 约化规则（**仅用于验证比对/伙伴数值**；半自举的 numBackend 脚手架）
 
-## 验证状态
+laurent/kr/semi 缺 `R15.mx` 时程序报错并提示改用 clean 模式（FIDev 生成）。
 
-- corner / dot1 / rank1 三目标重构与 Blade **精确一致**（误差 0）；
-- **干净自举**（`bootstrap_clean_tb123.wl`）：输入仅 masters + 目标，R/L 由 FIDev
-  `DimensionalRecurrence` 生成，极点结构/吸收核从 R(d) 推导，边界 c=e_i 内置——
-  三目标同样 == Blade True（26 采样点 × 22 分量 = 572 方程，解空间 0）；
+## 验证状态（各模式均 == Blade 精确一致）
+
+- **laurent**：corner / dot1 / rank1 三目标重构与 Blade **精确一致**（误差 0）；
+  极点消除 + k_max 递增正确检出极点真实阶（k=1 无解 → k=2 唯一解）。
+- **kr**：核约化减幅：corner 242→198（18%）、rank1 418→296（29%）。
+- **semi**：实际极点参数化 + 采样精确重建，三目标同样 == Blade True。
+- **clean**：输入仅 masters + 目标，R/L 由 FIDev `DimensionalRecurrence` 生成，
+  极点结构/吸收核从 R(d) 推导，边界 c=e_i 内置——
+  三目标 == Blade True（26 采样点 × 22 分量 = 572 方程，解空间 0）。
 - 候选极点集覆盖全部 87 目标实际极点（`tests/check_cand_complete.wl`：未覆盖数 0）；
-- k_max 递增正确检出极点真实阶（k=1 无解 → k=2 唯一解）；
-- 核约化减幅：corner 242→198（18%）、rank1 418→296（29%）；
-- **数值版**（`bootstrap_numeric_tb123.wl`）：固定 d 数值后端（`numBackend[nu, d0]`，可替换）
-  采样重构三目标均 == Blade True（60 采样点 × 22 分量 = 1320 方程，解空间 0）。
+- **数值版**（已删除，其修复已并入 clean 的采样点逻辑）：固定 d 数值后端采样重构
+  三目标均 == Blade True（60 采样点 × 22 分量 = 1320 方程，解空间 0）。
   修复 2026-08-17：采样点集合加入全部伙伴候选极点后通过（见踩坑记录）。
 
 ## lowering 对偶方程结论（2026-08-17）
@@ -70,10 +80,11 @@ wolframscript -script bootstrap_tb123.wl
   masters 锚定的联合系统 + FiniteFlow 稀疏求解（见 dev/ 诊断脚本）——为下一阶段。
 - 核约化目前对所有阶套用首阶核；对"首阶吸收、低阶逃逸"的极点（如 rank3@1）需修正为
   只参数化首阶。
+- clean 模式采样点数固定 60（`bootNumeric` 的 `nSamp0` 参数可调）。
 
 ## 踩坑记录
 
-- **采样点必须避开伙伴积分的极点**（本次数值版不一致的根因）：对偶方程
+- **采样点必须避开伙伴积分的极点**（数值版不一致的根因）：对偶方程
   `c_ν(d-2)·R(d) = Σ U_α kc c_{ν+α}(d)` 的 RHS 逐项数值化时，若采样点落在某伙伴
   `ν+α` 的候选极点 `P(ν+α)` 上（如 corner 的 dot≥2 伙伴在 d=7,9,11… 有
   `Sset+2k` 平移极点），`numBackend[nuP, sd] = 1/0 → ∞` 污染整行方程，表现为
@@ -94,3 +105,16 @@ wolframscript -script bootstrap_tb123.wl
   `Part::partw` 并污染分解。应解 `kd×kd` 的 `kb.Transpose[kb]`（行线性无关 ⟹ 满秩）
   或用 `LeastSquares[kb, rk]`。用精确有理数检查残量可表示性：
   `MatrixRank[Append[kb, rk]] == Length[kb]`。
+
+## 集成说明（2026-08-17）
+
+- 原 5 个独立脚本（tb123/kr/semi/clean/numeric）合并为 `bootstrap_tb123.wl` 单程序；
+  numeric 版被 clean 完全取代（其采样点修复已并入），已删除；kr/semi/clean 内容并入
+  对应模式。git 历史（提交 f655de3）保留全部原文件，可随时恢复。
+- clean 模式的 R/L 生成确为 FIDev 函数：`DimensionalRecurrence` 定义于
+  `FIDev/FIDev/FIDRR/FIDRR.wl:370`（`Method->"Blade"` 走
+  `FIDev\`FIDRR\`BladeDimensionalRecurrence`）；`R22_fidev.mx`/`L22_fidev.mx`
+  即其 DumpSave 产物——缓存存在时直接读缓存，缺缓存才内联生成。
+- 统一程序共享加载/工具（uTerms、candPoles、leadM/absorbKer、coeffBlade/coeffSym），
+  各模式逻辑与原独立脚本一致；semi 模式内部符号（r[nu,p,k,i]、pc[nu,j,i]）与其他
+  模式（r[p,k,i]、pc[j,i]）不冲突。

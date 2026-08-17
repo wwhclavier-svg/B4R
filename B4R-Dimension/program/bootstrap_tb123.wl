@@ -1,46 +1,95 @@
 (* ============================================================ *)
-(* bootstrap_tb123.wl — 解析约束 + 采样重构的约化系数 bootstrap   *)
+(* bootstrap_tb123.wl — 对偶差分方程 bootstrap 统一程序 (TB123)   *)
 (*                                                              *)
-(* 目标: 不依赖 Laporta/BladeReduce 求全系统, 仅由 Blade 生成的    *)
-(*   DRR 矩阵 R(d)、U 单项式、极点结构与吸收约束, 重建目标积分的   *)
-(*   约化系数 c_ν(d) (22 个 effMaster 上的有理函数).              *)
+(* 2026-08-17 由 4 个版本集成:                                   *)
+(*   laurent — 核约化 + k_max 递增, Laurent 逐极点匹配 (原主程序)  *)
+(*   kr      — 核约化演示, 吸收核参数化 + 减幅统计 (原 bootstrap_kr) *)
+(*   semi    — 半自举采样重构, 实际极点参数化 (原 bootstrap_semi)  *)
+(*   clean   — 干净自举, R/L 由 FIDev DimensionalRecurrence 生成  *)
+(*             (原 bootstrap_clean; 缓存优先, 缺缓存内联生成)      *)
+(* 算法说明见 `../对偶差分方程bootstrap-程序.md`;                  *)
+(* 理论背景见 `../B4R-Dimension.md` §2。                          *)
 (*                                                              *)
-(* 算法 (详见 B4R-Dimension/对偶差分方程bootstrap-TB123吸收网格.md): *)
-(*   1. 极点候选集: rank/dot 界 [d_R-2·rank, d_L+2·dot] ∩ (S∪±2k) *)
-(*   2. 极点主部 ansatz: c_ν(d)=Σ r_{d0,k}/(d-d0)^k + P_ν(d)       *)
-(*   3. 极点消除匹配方程: 对偶方程 Laurent 逐阶匹配 (从下至上)      *)
-(*   4. k_max 递增: k=1 起解, 不一致则升, 已确定的低阶代入为已知    *)
-(*   5. 精确有理数求解; FiniteFlow 采样重构为可扩展路径             *)
-(*                                                              *)
-(* 用法: 设置 targetNu 为目标指标, 运行得重构系数并与 Blade 比对.    *)
-(* 2026-08-17 创建. 验证: corner/dot1/rank1 重构 == Blade 精确.    *)
+(* 用法: wolframscript -script bootstrap_tb123.wl [mode]        *)
+(*       mode ∈ {laurent, kr, semi, clean}, 默认 laurent        *)
 (* ============================================================ *)
 
+(* ---------- 0. 模式选择 ---------- *)
+mode = "laurent";
+If[Length[$ScriptCommandLine] >= 2,
+  m0 = $ScriptCommandLine[[-1]];
+  If[MemberQ[{"laurent", "kr", "semi", "clean"}, m0], mode = m0,
+    Print["警告: 未知模式 '", m0, "', 用默认 laurent"]]];
+Print["== 模式: ", mode, "  (laurent/kr/semi/clean)"];
+
+(* ---------- 1. 加载 (共用) ---------- *)
 Get["/root/blade/Blade.wl"];
 Get["/mnt/h/work/Projects/B4R/B4R-Dimension/Common/B4RCommon.wl"];
 Off[General::shdw];
-
-(* ---------- 配置 ---------- *)
 fam = "TB123";
 kinNum = {s -> 3, s1 -> 2, s2 -> 4};   (* 固定有理数运动学点 *)
 dR = Symbol["d"];
 
-Get["/root/sr212_stage0/sr212_tb123_R15.mx"];
-R22 = R15;                              (* 22×22 raising DRR, 符号 d *)
-Get["/root/sr212_stage0/sr212_tb123_effM22.mx"];
-Get["/root/sr212_stage0/sr212_tb123_rules22x.mx"];  (* Blade 规则 (验证用) *)
+(* 主积分集 (输入): 22 个 effMasters *)
+effCache = "/root/sr212_stage0/sr212_tb123_effM22.mx";
+If[FileExistsQ[effCache], Get[effCache],
+  Print["ERROR: 缺少主积分集 ", effCache, " (输入要求)"];
+  Quit[]];
 nm = Length[effM22];
+masters = effM22;
+seeds = Rest /@ (List @@ # & /@ masters);
 
-(* ---------- 工具 ---------- *)
-(* Blade 系数向量 (验证/脚手架, 代入数值运动学) *)
-coeffBlade[nu_List] := Module[{tgt = FIDev`FIIBP`j["TB123", Sequence @@ nu], pos},
-  pos = First[FirstPosition[effM22, tgt, {0}]];
-  If[pos > 0, Return[UnitVector[nm, pos]]];
-  If[!KeyExistsQ[rulesB, tgt], Return[$Missing[nu]]];
-  Table[Together[Coefficient[rulesB[tgt], m] /. kinNum], {m, effM22}]];
+(* Blade 约化规则 (验证/伙伴/数值后端用; clean 的 numBackend 脚手架) *)
+rulesCache = "/root/sr212_stage0/sr212_tb123_rules22x.mx";
+If[FileExistsQ[rulesCache], Get[rulesCache],
+  Print["WARNING: 缺 ", rulesCache, " — 伙伴系数/验证受限"]];
+
+(* R(d): raising DRR。
+   - laurent/kr/semi: 旧 Blade DRR 缓存 R15 (已验证基线);
+   - clean: FIDev DimensionalRecurrence 产物 R22_fidev 缓存优先,
+     缺缓存则内联生成 (约 10 分钟) 并 DumpSave。L(d) 同理。 *)
+R15Cache = "/root/sr212_stage0/sr212_tb123_R15.mx";
+RCache = "/root/sr212_stage0/sr212_tb123_R22_fidev.mx";
+LCache = "/root/sr212_stage0/sr212_tb123_L22_fidev.mx";
+Switch[mode,
+  "clean",
+    If[FileExistsQ[RCache],
+      Get[RCache],   (* 副作用恢复 R22 *)
+      Print["生成 raising DRR (FIDev DimensionalRecurrence, Method->Blade)..."];
+      t0 = AbsoluteTime[];
+      drR = TimeConstrained[DimensionalRecurrence[Topology[fam], fam, masters, seeds,
+        Direction -> "Raising", Method -> "Blade"], 5400, $Aborted];
+      If[drR === $Aborted || !AssociationQ[drR] || !KeyExistsQ[drR, "CMatrix"],
+        Print["RAISING FAILED"]; Quit[]];
+      R22 = drR["CMatrix"] /. {FIDev`FIDRR`Private`d :> dR, d :> dR};
+      Print["  R(d) ", Dimensions[R22], " (elapsed ", Round[AbsoluteTime[] - t0], " s)"];
+      DumpSave[RCache, R22]];
+    If[FileExistsQ[LCache],
+      Get[LCache],   (* 副作用恢复 L22 *)
+      Print["生成 lowering DRR (FIDev DimensionalRecurrence, Method->Blade)..."];
+      t0 = AbsoluteTime[];
+      drL = TimeConstrained[DimensionalRecurrence[Topology[fam], fam, masters, seeds,
+        Direction -> "Lowering", Method -> "Blade"], 5400, $Aborted];
+      If[drL === $Aborted || !AssociationQ[drL] || !KeyExistsQ[drL, "CMatrix"],
+        Print["LOWERING FAILED"]; Quit[]];
+      L22 = drL["CMatrix"] /. {FIDev`FIDRR`Private`d :> dR, d :> dR};
+      Print["  L(d) ", Dimensions[L22], " (elapsed ", Round[AbsoluteTime[] - t0], " s)"];
+      DumpSave[LCache, L22]];
+    (* lowering 对偶方程结论 (2026-08-17): closure R(d+2)·L(d)=I 已验证,
+       纯 lowering 递推不终止; 本模式只用 R(d) 做对偶方程, L(d) 存档验证. *)
+    Print["  closure 检查: ", Quiet[AllTrue[Flatten[Together[(R22 /. dR -> dR + 2) . L22 - IdentityMatrix[nm]]], # === 0 &]]],
+  _,
+    If[FileExistsQ[R15Cache],
+      Get[R15Cache]; R22 = R15,
+      Print["ERROR: 缺 ", R15Cache, " (laurent/kr/semi 模式需要)"];
+      Print["  可用 clean 模式 (FIDev 生成 R/L) 或补缓存"]; Quit[]]];
+Print["R(d) 尺寸: ", Dimensions[R22]];
+
+(* ---------- 2. 共用工具 ---------- *)
+R22k = Together /@ (R22 /. kinNum);
 
 (* U 单项式移位项: {kc, ν+α}, kc = ∏_{a:α_a=1} ν_a *)
-sm = SymanzikMonomials[Topology["TB123"]];
+sm = SymanzikMonomials[Topology[fam]];
 uTerms[nu0_] := Module[{out = {}},
   Do[
     alpha = sm[[k, 1]];
@@ -49,27 +98,34 @@ uTerms[nu0_] := Module[{out = {}},
     {k, Length[sm]}];
   out];
 
-(* ---------- 奇异点集与候选极点 ---------- *)
-R22k = Together /@ (R22 /. kinNum);
+(* Blade 系数向量: 数值化 (代入 kinNum) — laurent/kr/clean 验证用 *)
+coeffBlade[nu_List] := Module[{tgt = FIDev`FIIBP`"j"[fam, Sequence @@ nu], pos},
+  pos = First[FirstPosition[effM22, tgt, {0}]];
+  If[pos > 0, Return[UnitVector[nm, pos]]];
+  If[!KeyExistsQ[rulesB, tgt], Return[$Missing[nu]]];
+  Table[Together[Coefficient[rulesB[tgt], m] /. kinNum], {m, effM22}]];
+(* Blade 系数向量: 符号 (不代入 kinNum) — semi/clean(numBackend) 用 *)
+coeffSym[nu_List] := Module[{tgt = FIDev`FIIBP`"j"[fam, Sequence @@ nu], pos},
+  pos = First[FirstPosition[effM22, tgt, {0}]];
+  If[pos > 0, Return[UnitVector[nm, pos]]];
+  If[!KeyExistsQ[rulesB, tgt], Return[$Missing[nu]]];
+  Table[Together[Coefficient[rulesB[tgt], m]], {m, effM22}]];
+
+(* 奇异点集 S 与候选极点 P(ν) ⊆ [d_R−2·rank, d_L+2·dot] ∩ (S ∪ ±2k) *)
 detR = Factor[Det[R22 /. kinNum]];
-numZeros = Select[DeleteDuplicates[Flatten[{dR /. Solve[Numerator[Together[detR]] == 0, dR]}]], NumericQ];
-denPoles = Select[DeleteDuplicates[Flatten[{dR /. Solve[Denominator[Together[detR]] == 0, dR]}]], NumericQ];
-elemPoles = Select[DeleteDuplicates[Flatten[Table[
+numZ = Select[DeleteDuplicates[Flatten[{dR /. Solve[Numerator[Together[detR]] == 0, dR]}]], NumericQ];
+denZ = Select[DeleteDuplicates[Flatten[{dR /. Solve[Denominator[Together[detR]] == 0, dR]}]], NumericQ];
+elemP = Select[DeleteDuplicates[Flatten[Table[
   Quiet[dR /. Solve[Denominator[R22k[[i, j]]] == 0, dR]], {i, nm}, {j, nm}]]], NumericQ];
-Sset = Sort[Union[numZeros, denPoles, elemPoles]];
-dRmin = Min[numZeros];         (* d_R: 最小 det R 零点 (下界端点) *)
-dLmax = Max[denPoles] - 2;     (* d_L: 最大 det L 零点 (上界端点) *)
+Sset = Sort[Union[numZ, denZ, elemP]];
+dRmin = Min[numZ]; dLmax = Max[denZ] - 2;
+candPoles[nu_] := Module[{r, dot, lo, hi, sh},
+  r = -nu[[7]]; dot = Total[Max[#, 0] & /@ (nu[[1 ;; 6]] - 1)];
+  lo = dRmin - 2 r; hi = dLmax + 2 dot;
+  sh = DeleteDuplicates[Flatten[Table[Sset + 2 kk, {kk, -30, 30}]]];
+  Sort[Select[sh, lo <= # <= hi &]]];
 
-(* 候选极点: P(ν) ⊆ [d_R − 2·rank, d_L + 2·dot] ∩ (S ∪ ±2k) *)
-candidatePoles[nu_List] := Module[{r, dot, lo, hi, shifts},
-  r = -nu[[7]];
-  dot = Total[Max[#, 0] & /@ (nu[[1 ;; 6]] - 1)];
-  lo = dRmin - 2 r;
-  hi = dLmax + 2 dot;
-  shifts = DeleteDuplicates[Flatten[Table[Sset + 2 kk, {kk, -30, 30}]]];
-  Sort[Select[shifts, lo <= # <= hi &]]];
-
-(* ---------- leading-order 矩阵 + 吸收核 (核约化) ---------- *)
+(* leading-order 矩阵 + 吸收核: ker[leadM(sp)]^T 约束极点主部 *)
 leadM[sp_] := Module[{den, anyPole, M},
   den = Table[Denominator[Together[R22k[[i, j]]]] /. dR -> sp, {i, nm}, {j, nm}];
   anyPole = AnyTrue[Flatten[den], # === 0 &];
@@ -80,14 +136,30 @@ leadM[sp_] := Module[{den, anyPole, M},
   M];
 kerCache = <||>;
 absorbKer[sp_] := (If[!KeyExistsQ[kerCache, sp],
-    kerCache[sp] = Quiet[NullSpace[Transpose[leadM[sp]]]]]; kerCache[sp]);
+  kerCache[sp] = Quiet[NullSpace[Transpose[leadM[sp]]]]]; kerCache[sp]);
 
-(* ---------- 极点消除匹配方程 bootstrap (单目标, 核约化 + k_max 递增) ---------- *)
-(* partnerData[nu]: 伙伴系数 (MVP 阶段取自 Blade; 全闭包时为未知量) *)
-bootTarget[nu_List, partnerData_, degPoly0_: 2, kmaxLimit_: 4] := Module[
-  {P, terms, kmaxCur, done, result, knownR, vars, cAns, Eexpr, eqs, sol},
-  P = candidatePoles[nu];
+(* 目标实际极点 + 阶数 (从 rules22x 提取; semi 模式用) *)
+actualPoles[nu_] := Module[{cv = coeffSym[nu], poles, out = {}, kk, p, nminVals},
+  If[!VectorQ[cv], Return[{}]];
+  poles = DeleteDuplicates[Flatten[Table[
+    Quiet[dR /. Solve[Denominator[Together[cv[[i]] /. kinNum]] == 0, dR]], {i, nm}]]];
+  poles = Select[poles, NumericQ];
+  Do[p = poles[[kk]];
+    nminVals = Table[With[{ss = Quiet[Series[cv[[i]] /. kinNum, {dR, p, 4}]]},
+      If[Head[ss] === SeriesData, ss[[4]], 0]], {i, nm}];
+    AppendTo[out, {p, -Min[nminVals]}],
+    {kk, Length[poles]}];
+  out];
+
+(* ---------- 3. 模式 laurent: 核约化 + k_max 递增, Laurent 匹配 ---------- *)
+(* 对偶方程 E(d) = c_ν(d)·R(d+2) − Σ U_α kc c_{ν+α}(d+2) ≡ 0,
+   在每候选极点逐阶提取 Laurent 系数; k_max 从 1 递增, 检出真实极点阶数. *)
+bootLaurent[nu_List, partnerData_ : Automatic, degPoly0_: 2, kmaxLimit_: 4] := Module[
+  {P, terms, pd, kmaxCur, done, result, knownR, vars, cAns, Eexpr, eqs, sol,
+   rhsBase, eqsM, bvec, nullSp, kp, k, j, i, p, kb, kd, n, cf, a},
+  P = candPoles[nu];
   terms = uTerms[nu];
+  pd = If[partnerData === Automatic, coeffBlade, partnerData];
   knownR = <||>;
   kmaxCur = 1;
   done = False;
@@ -105,13 +177,13 @@ bootTarget[nu_List, partnerData_, degPoly0_: 2, kmaxLimit_: 4] := Module[
         Do[Do[AppendTo[vars, rr[p, k, i]], {i, nm}], {k, 1, kmaxCur}]],
       {kp, Length[P]}];
     Do[Do[AppendTo[vars, pc[j, i]], {i, nm}], {j, 0, degPoly0}];
-    (* RHS: 伙伴系数 (partnerData) *)
+    (* RHS: 伙伴系数 (默认 Blade 真值; 全闭包时可为未知量) *)
     rhsBase = ConstantArray[0, nm];
     Do[
       kc = terms[[a, 1]]; nuP = terms[[a, 2]];
-      rhsBase = rhsBase + kc*(partnerData[nuP] /. dR -> dR + 2),
+      rhsBase = rhsBase + kc*(pd[nuP] /. dR -> dR + 2),
       {a, Length[terms]}];
-    (* 匹配方程: E(d) = c(d).R(d+2) - Σ U kc c_{ν+α}(d+2), 逐极点提取 *)
+    (* 匹配方程: 逐极点提取 Laurent 系数 *)
     Eexpr = (cAns /. knownR) . (R22k /. dR -> dR + 2) - rhsBase;
     eqs = {};
     Do[
@@ -139,16 +211,237 @@ bootTarget[nu_List, partnerData_, degPoly0_: 2, kmaxLimit_: 4] := Module[
   {result, kmaxCur}
 ];
 
-(* ---------- 验证 ---------- *)
-testNus = {{1, 1, 1, 1, 1, 1, 0}, {2, 1, 1, 1, 1, 1, 0}, {1, 1, 1, 1, 1, 1, -1}};
-tNames = {"corner", "dot1", "rank1"};
-str = "== bootstrap_tb123 验证 (极点消除 + k_max 递增, 精确有理数) ==\n";
-Do[
-  {cRec, kUsed} = bootTarget[testNus[[kk]], coeffBlade];
-  cTrue = coeffBlade[testNus[[kk]]];
-  ok = AllTrue[Flatten[Together[cRec - cTrue]], # === 0 &];
-  str = str <> tNames[[kk]] <> " " <> ToString[testNus[[kk]]] <> ": kmax=" <> ToString[kUsed] <>
-    " 重构==Blade? " <> ToString[ok] <> "\n";
-  Print[tNames[[kk]], " kmax=", kUsed, " 重构==Blade? ", ok],
-  {kk, 3}];
-Print[str];
+runLaurent[] := Module[{testNus, tNames, str, kk, cRec, kUsed, cTrue, ok},
+  testNus = {{1, 1, 1, 1, 1, 1, 0}, {2, 1, 1, 1, 1, 1, 0}, {1, 1, 1, 1, 1, 1, -1}};
+  tNames = {"corner", "dot1", "rank1"};
+  str = "== laurent 验证 (极点消除 + k_max 递增, 精确有理数) ==\n";
+  Do[
+    {cRec, kUsed} = bootLaurent[testNus[[kk]]];
+    cTrue = coeffBlade[testNus[[kk]]];
+    ok = AllTrue[Flatten[Together[cRec - cTrue]], # === 0 &];
+    str = str <> tNames[[kk]] <> " " <> ToString[testNus[[kk]]] <> ": kmax=" <> ToString[kUsed] <>
+      " 重构==Blade? " <> ToString[ok] <> "\n";
+    Print[tNames[[kk]], " kmax=", kUsed, " 重构==Blade? ", ok],
+    {kk, 3}];
+  Print[str]];
+
+(* ---------- 4. 模式 kr: 核约化演示 (吸收核参数化 + 减幅统计) ---------- *)
+(* 与 laurent 同构, 但 kmax 固定 2, 打印各极点核维与未知量减幅. *)
+bootKR[nu_, degPoly0_: 2] := Module[
+  {P, terms, rhsBase, vars, cAns, Eexpr, eqs, sol, kb, poleKerDim, nullSp,
+   nv, nvFull, kp, k, j, i, p, sp, kd, n, cf, eqsM, bvec, kc, nuP, cTrue, cRec, ok},
+  P = candPoles[nu];
+  terms = uTerms[nu];
+  rhsBase = ConstantArray[0, nm];
+  Do[kc = terms[[a, 1]]; nuP = terms[[a, 2]];
+    rhsBase = rhsBase + kc*(coeffBlade[nuP] /. dR -> dR + 2), {a, Length[terms]}];
+  (* 未知量: 吸收极点 → 核系数 a[p,k,j]; 传播极点 → 自由 22 维 r[p,k,i]; 多项式 pc *)
+  vars = {};
+  cAns = Table[Sum[pc[j, i] dR^j, {j, 0, degPoly0}], {i, nm}];
+  poleKerDim = {};
+  Do[
+    p = P[[kp]];
+    sp = p + 2;
+    kb = absorbKer[sp];
+    kd = Length[kb];
+    AppendTo[poleKerDim, {p, kd}];
+    If[kd > 0,
+      (* 吸收极点: 核系数参数化 *)
+      Do[cAns = cAns + (Sum[a[p, k, j] kb[[j]], {j, kd}])/(dR - p)^k, {k, 1, 2}];
+      Do[Do[AppendTo[vars, a[p, k, j]], {j, kd}], {k, 1, 2}],
+      (* 传播极点: 自由 22 维 *)
+      Do[cAns = cAns + Table[r[p, k, i], {i, nm}]/(dR - p)^k, {k, 1, 2}];
+      Do[Do[AppendTo[vars, r[p, k, i]], {i, nm}], {k, 1, 2}]],
+    {kp, Length[P]}];
+  Do[Do[AppendTo[vars, pc[j, i]], {i, nm}], {j, 0, degPoly0}];
+  nv = Length[vars];
+  nvFull = 2*Length[P]*nm + (degPoly0 + 1)*nm;
+  Print["=== ", ToString[nu], " 候选极点: ", P];
+  Print["  核约化: 未知量 ", nv, "  (未约化 ", nvFull, ", 减 ", Round[100 (1 - nv/nvFull)], "%)"];
+  Print["  各极点核维: ", poleKerDim];
+  (* 匹配方程 (Laurent 逐阶, k=2 固定) *)
+  Eexpr = cAns . (R22k /. dR -> dR + 2) - rhsBase;
+  eqs = {};
+  Do[
+    p = P[[kp]];
+    Do[
+      Do[
+        cf = Quiet[SeriesCoefficient[Eexpr[[i]], {dR, p, n}]];
+        If[!FreeQ[cf, _a | _r | _pc], AppendTo[eqs, Together[cf] == 0]],
+        {i, nm}],
+      {n, -3, degPoly0}],
+    {kp, Length[P]}];
+  {eqsM, bvec} = {CoefficientArrays[eqs[[All, 1]], vars][[2]], -CoefficientArrays[eqs[[All, 1]], vars][[1]]};
+  nullSp = NullSpace[eqsM];
+  Print["  方程 ", Length[eqs], "  解空间 ", Length[nullSp]];
+  If[Length[nullSp] == 0,
+    sol = Quiet[LinearSolve[eqsM, bvec]];
+    If[VectorQ[sol],
+      cTrue = coeffBlade[nu];
+      cRec = cAns /. Association[Thread[vars -> sol]];
+      ok = AllTrue[Flatten[Together[cRec - cTrue]], # === 0 &];
+      Print["  重构 == Blade ? ", ok]]];
+  nv];
+
+runKR[] := Module[{testNus, kk},
+  testNus = {{1, 1, 1, 1, 1, 1, 0}, {1, 1, 1, 1, 1, 1, -1}};
+  Do[bootKR[testNus[[kk]]], {kk, 2}]];
+
+(* ---------- 5. 模式 semi: 半自举采样重构 (实际极点参数化) ---------- *)
+(* 极点取自 rules22x 实际极点 + 阶数 (非候选极点); 精确重建 (正规方程/LeastSquares). *)
+runSemi[] := Module[
+  {targets, poleOf, degPolyOf, vars, nv, cAns, allP, badD, samp0, samp,
+   eqs, eqsMat, b, Amat, sol, valMap, cHat, cTrue, diff, ok, err, t0,
+   t, nu, kk, p, ord, k, i, j, a, kc, nuP, terms, lhs, rhs, sd, lv, rv, s},
+  targets = {{1, 1, 1, 1, 1, 1, 0}, {2, 1, 1, 1, 1, 1, 0}, {1, 1, 1, 1, 1, 1, -1}};
+  poleOf = Association[# -> actualPoles[#] & /@ targets];
+  Print["各目标极点: ", poleOf];
+  (* 每目标残量 r[nu,p,k,i] + 多项式 pc[nu,j,i]; degPoly 按实测分子次数 *)
+  degPolyOf = Association[
+    {1, 1, 1, 1, 1, 1, 0} -> 2, {2, 1, 1, 1, 1, 1, 0} -> 4, {1, 1, 1, 1, 1, 1, -1} -> 3];
+  vars = {};
+  Do[
+    nu = targets[[t]];
+    Do[{p, ord} = poleOf[nu][[kk]];
+      Do[Do[AppendTo[vars, r[nu, p, k, i]], {i, nm}], {k, 1, ord}],
+      {kk, Length[poleOf[nu]]}];
+    Do[Do[AppendTo[vars, pc[nu, j, i]], {i, nm}], {j, 0, degPolyOf[nu]}],
+    {t, Length[targets]}];
+  nv = Length[vars];
+  Print["未知量数: ", nv];
+  cAns[nu_] := Module[{out},
+    out = Table[Sum[pc[nu, j, i] dR^j, {j, 0, degPolyOf[nu]}], {i, nm}];
+    Do[{p, ord} = poleOf[nu][[kk]];
+      Do[out = out + Table[r[nu, p, k, i], {i, nm}]/(dR - p)^k, {k, 1, ord}],
+      {kk, Length[poleOf[nu]]}];
+    out];
+  (* 采样点: 避开目标极点与 ±2 平移 *)
+  allP = DeleteDuplicates[Join[Flatten[Values[poleOf][[All, All, 1]]], {2, 4}]];
+  badD = DeleteDuplicates[Join[allP, allP - 2, allP + 2]];
+  samp0 = Table[17/5 + k*3/5, {k, 0, 20}] // Rationalize;
+  samp = Select[samp0, !MemberQ[badD, #] && !MemberQ[badD, # - 2] &];
+  Print["采样点数: ", Length[samp]];
+  (* 方程: c_ν(d-2)·R(d) = Σ U_α kc c_{ν+α}(d), 采样 *)
+  Print["构建方程..."];
+  t0 = AbsoluteTime[];
+  eqs = {};
+  Do[
+    nu = targets[[t]];
+    lhs = (cAns[nu] /. dR -> dR - 2) . R22k;
+    terms = uTerms[nu];
+    rhs = ConstantArray[0, nm];
+    Do[kc = terms[[a, 1]]; nuP = terms[[a, 2]];
+      If[KeyExistsQ[rulesB, FIDev`FIIBP`"j"[fam, Sequence @@ nuP]],
+        rhs = rhs + kc*(coeffSym[nuP] /. kinNum)],
+      {a, Length[terms]}];
+    Do[
+      sd = samp[[s]];
+      lv = lhs /. dR -> sd;
+      rv = rhs /. dR -> sd;
+      Do[AppendTo[eqs, lv[[i]] == rv[[i]]], {i, nm}],
+      {s, Length[samp]}],
+    {t, Length[targets]}];
+  Print["方程数: ", Length[eqs], "  (elapsed ", Round[AbsoluteTime[] - t0], " s)"];
+  (* 精确 LinearSolve (正规方程) *)
+  Print["求解..."];
+  t0 = AbsoluteTime[];
+  eqsMat = CoefficientArrays[eqs[[All, 1]] - eqs[[All, 2]], vars];
+  b = -Normal[eqsMat[[1]]];
+  Amat = Normal[eqsMat[[2]]];
+  Print["矩阵维数: ", Dimensions[Amat], "  秩(mod p): ",
+    MatrixRank[Amat, Modulus -> 9223372036854765837]];
+  sol = Quiet[LinearSolve[Transpose[Amat] . Amat, Transpose[Amat] . b]];
+  If[Head[sol] =!= List, Print["正规方程奇异, 用 LeastSquares"]; sol = LeastSquares[N[Amat, 60], N[b, 60]]];
+  Print["残差 ||Ax-b||: ", Norm[Amat . sol - b], "  (elapsed ", Round[AbsoluteTime[] - t0], " s)"];
+  (* 重构 + 验证 *)
+  valMap = Association[Thread[vars -> sol]];
+  Do[
+    nu = targets[[t]];
+    cHat = Together[cAns[nu] /. valMap];
+    cTrue = coeffSym[nu] /. kinNum;
+    diff = Together[cHat - cTrue];
+    ok = AllTrue[diff, # === 0 &];
+    err = Max[Abs[N[diff, 30]]];
+    Print[nu, ": 与 Blade 精确一致? ", ok, "  最大误差 ", N[err, 4]],
+    {t, Length[targets]}];
+  Export["/root/sr212_stage0/tb123run/bootstrap_semi.txt",
+    "未知量 " <> ToString[nv] <> " 方程 " <> ToString[Length[eqs]], "Text"]];
+
+(* ---------- 6. 模式 clean: 干净自举 (FIDev R/L + 固定 d 数值后端采样) ---------- *)
+(* 输入仅 masters + 目标; 边界 c=e_i 内置; 伙伴数值来自 numBackend (可替换后端). *)
+numBackend[nu_List, d0_] := Module[{c = coeffSym[nu]},
+  If[!VectorQ[c] || MemberQ[c, $Missing], Return[$Missing[nu]]];
+  c /. kinNum /. dR -> d0];
+(* 验证用真值 (运动学数值化, d 保持符号) *)
+coeffTrue[nu_List] := Table[
+  Together[Coefficient[rulesB[FIDev`FIIBP`"j"[fam, Sequence @@ nu]], m] /. kinNum], {m, effM22}];
+
+bootNumeric[nu_, degPoly0_: 2, kmax0_: 2, nSamp0_: 60] := Module[
+  {P, terms, vars, cAns, sampPts, eqs, sol, kb, nv, nullSp, cRec, ok,
+   kp, k, j, i, p, kd, cand, si, sd, lhs, rhs, kc, nuP, cb, lv, rv, a,
+   eqsM, bvec},
+  P = candPoles[nu];
+  terms = uTerms[nu];
+  (* ansatz (核约化) *)
+  vars = {};
+  cAns = Table[Sum[pc[j, i] dR^j, {j, 0, degPoly0}], {i, nm}];
+  Do[
+    p = P[[kp]]; kb = absorbKer[p + 2]; kd = Length[kb];
+    If[kd > 0,
+      Do[cAns = cAns + (Sum[a[p, k, j] kb[[j]], {j, kd}])/(dR - p)^k, {k, 1, kmax0}];
+      Do[Do[AppendTo[vars, a[p, k, j]], {j, kd}], {k, 1, kmax0}],
+      Do[cAns = cAns + Table[rr[p, k, i], {i, nm}]/(dR - p)^k, {k, 1, kmax0}];
+      Do[Do[AppendTo[vars, rr[p, k, i]], {i, nm}], {k, 1, kmax0}]],
+    {kp, Length[P]}];
+  Do[Do[AppendTo[vars, pc[j, i]], {i, nm}], {j, 0, degPoly0}];
+  nv = Length[vars];
+  (* 采样点: 避开极点与移位极点, 以及伙伴积分的候选极点 (见 README 踩坑记录) *)
+  allP = DeleteDuplicates[Join[P, P - 2, P + 2,
+    Union @@ (candPoles /@ (terms[[All, 2]])), {2, 4}]];
+  sampPts = {};
+  cand = 11/3;
+  While[Length[sampPts] < nSamp0, cand += 2/3;
+    If[FreeQ[allP, cand], AppendTo[sampPts, cand]]; If[cand > 80, Break[]]];
+  (* 对偶方程: c_ν(d-2)·R(d) = Σ U_α kc c_{ν+α}(d), 采样 *)
+  eqs = {};
+  Do[
+    sd = sampPts[[si]];
+    lhs = (cAns /. dR -> sd - 2) . (R22k /. dR -> sd);
+    rhs = ConstantArray[0, nm];
+    Do[
+      kc = terms[[a, 1]]; nuP = terms[[a, 2]];
+      cb = numBackend[nuP, sd];
+      If[!MemberQ[cb, $Missing] && VectorQ[cb] &&
+        FreeQ[cb, ComplexInfinity | DirectedInfinity | Indeterminate],
+        rhs = rhs + kc*cb],
+      {a, Length[terms]}];
+    lv = lhs; rv = rhs;
+    Do[AppendTo[eqs, Together[lv[[i]] - rv[[i]]] == 0], {i, nm}],
+    {si, Length[sampPts]}];
+  {eqsM, bvec} = {CoefficientArrays[eqs[[All, 1]], vars][[2]], -CoefficientArrays[eqs[[All, 1]], vars][[1]]};
+  nullSp = NullSpace[eqsM];
+  Print["  ", ToString[nu], " 未知量 ", nv, " 方程 ", Length[eqs], " 解空间 ", Length[nullSp]];
+  If[Length[nullSp] == 0,
+    sol = Quiet[LinearSolve[eqsM, bvec]];
+    If[VectorQ[sol],
+      cRec = cAns /. Association[Thread[vars -> sol]];
+      ok = AllTrue[Flatten[Together[cRec - coeffTrue[nu]]], # === 0 &];
+      Print["  重构 == Blade ? ", ok],
+      Print["  LinearSolve 无解 (不一致)"]],
+    Print["  欠定 (需要更多采样点或更高 kmax)"]];
+  nv];
+
+runClean[] := Module[{testNus, tNames, kk},
+  testNus = {{1, 1, 1, 1, 1, 1, 0}, {2, 1, 1, 1, 1, 1, 0}, {1, 1, 1, 1, 1, 1, -1}};
+  tNames = {"corner", "dot1", "rank1"};
+  Do[Print["=== ", tNames[[kk]]]; bootNumeric[testNus[[kk]]], {kk, 3}];
+  Print["done"]];
+
+(* ---------- 7. 分发 ---------- *)
+Switch[mode,
+  "laurent", runLaurent[],
+  "kr", runKR[],
+  "semi", runSemi[],
+  "clean", runClean[],
+  _, Print["未知模式: ", mode, " (可选 laurent/kr/semi/clean)"]];
+Print["== 完成 (mode: ", mode, ")"];
