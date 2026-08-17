@@ -114,11 +114,12 @@
    (`sr212m3_drr8_v3.mx`、`diagdrr_output.txt`、`tri0_reduction_table.txt`) 移入 `_archive/`;
    `sr212_3m_highdotrank_v2.mx`(0 字节)删除。均可在 git 历史恢复。
 
-## 4. 文档导航(11,根目录)
+## 4. 文档导航(12,根目录)
 
 | 文档 | 角色 |
 |---|---|
 | **`INDEX.md`** | **本索引**(分类导航,子目录布局) |
+| `B4R-Dimension-TheoryReview.md` | **理论审查**(2026-08-16):主纲领数学思路整理 + 不足清单 D1–D11 + 补足方案 P1–P9(挠模表述/Casoratian 比/κ=0 首项递归/表观奇点 desingularization/Γ 输入极点类) |
 | **`B4R-DRR-Summary.md`** | **总纲**:两族+BOX 对照、吸收判据修正、残量/轨道/R_k 结构、文档地图 |
 | **`B4R-Dimension.md`** | **主纲领**(2026-08-15 合并):第一部 差分模框架(原 Idea_CoefMod,系数格/差分方程,U_α/B_β 记号) + 附录 A matching 纲领(定稿) |
 | `B4R-Dimension-Status.md` | 当前状态/审计(§11 起差分模路线) |
