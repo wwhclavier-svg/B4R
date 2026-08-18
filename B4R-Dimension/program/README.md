@@ -1,22 +1,35 @@
-# 对偶差分方程 bootstrap 程序（TB123 算例）
+# 对偶差分方程 bootstrap 程序（TB123 算例 + SR212m3 本机验证）
 
 > 解析约束 + 采样重构得到约化系数 c_ν(d) 的 Mathematica 程序。
 > 算法说明见 `../对偶差分方程bootstrap-程序.md`；理论背景见 `../B4R-Dimension.md` §2。
 > 日期: 2026-08-17（2026-08-17 集成 4 个版本为单程序）。
+> 2026-08-18: 本机 (非 WSL) 迁移 + SR212m3 数据管线 + B 段 v2 直接采样重构验证。
 
 ## 目录结构
 
 ```
 program/
-  bootstrap_tb123.wl        # 统一程序: 单文件 4 模式 (laurent/kr/semi/clean)
+  bootstrap_tb123.wl        # 统一程序: 单文件 5 模式 (laurent/kr/semi/clean/trans) — TB123
+  bootstrap_sr212m3.wl      # SR212m3 本机版 (trans 模式; 数据在 ../data/)
   tests/
-    check_cand_complete.wl  # Q1: 候选极点集完备性 (87 目标全检查)
-    dotrank_poles.wl        # dot+rank 极点集 + 参数空间维数
-    check_d01.wl            # d0=1 各携带者 r1@1 吸收归属 (sp=3)
+    check_cand_complete.wl  # Q1: 候选极点集完备性 (87 目标全检查) [TB123]
+    dotrank_poles.wl        # dot+rank 极点集 + 参数空间维数 [TB123]
+    check_d01.wl            # d0=1 各携带者 r1@1 吸收归属 (sp=3) [TB123]
+    test_trans_aonly.wl     # A 段搬运公式 vs Blade 主部 (TB123 3 目标)
+    test_sr212_transport.wl # SR212m3 rank-6 搬运验证 (WSL 数据版, 3-master 基; 本机用 local 版)
+    test_sr212_transport_local.wl  # 本机版 (8-master 基, data/sr212m3_R.mx) ✅ 已测
+    test_trans_small.wl     # 综合小规模测试 (A 段通过; B 段求解验证进行中)
+    test_direct_recon.wl    # B 段 v2 直接采样重构 (TB123, 有限域 PolynomialMod)
+    test_direct_recon_sr212m3.wl   # B 段 v2 SR212m3 本机版 ✅ 已测 (4 目标全过)
+    cache/                  # FIDev/Blade 运行缓存 (SR212m3, 本地生成)
   dev/
     bootstrap_full.wl       # 全闭包诊断 (进行中)
     bootstrap_diag.wl       # 全闭包解空间测量
 ```
+
+数据 (本机): `../data/` 下 `sr212m3_masters.mx` (8 masters + 111 targets + rules)、
+`sr212m3_R.mx` / `sr212m3_L.mx` (FIDev DimensionalRecurrence 生成, closure 已验证)、
+`sr212m3_rules_ext.mx` (171 条扩展规则, 覆盖 U 伙伴闭包)。
 
 `bootstrap_tb123.wl` 按命令行参数选择模式（默认 `laurent`）：
 
@@ -29,7 +42,7 @@ program/
 
 ## 运行
 
-WSL + Mathematica:
+本机 + Mathematica:
 ```bash
 wolframscript -script bootstrap_tb123.wl          # 默认 laurent
 wolframscript -script bootstrap_tb123.wl semi     # 其他模式
@@ -38,7 +51,8 @@ wolframscript -script bootstrap_tb123.wl clean
 
 ## 数据依赖
 
-程序读取（WSL 路径 `/root/sr212_stage0/`，Windows 备份在 `H:/work/tmp/tb123data/`）：
+TB123 数据在**本地** `../data/tb123/`（目录已建；`.mx` 文件需从
+WSL `/root/sr212_stage0/` 或 Windows 备份 `H:/work/tmp/tb123data/` 拷贝一次）：
 - `sr212_tb123_effM22.mx` — 22 个 effMasters（**输入**：主积分集，所有模式必需）
 - `sr212_tb123_R15.mx` — 旧 Blade DRR 缓存（laurent/kr/semi 模式用；R22 = R15）
 - `sr212_tb123_R22_fidev.mx` — raising DRR R(d)（**FIDev `DimensionalRecurrence` 生成产物**，
@@ -46,7 +60,12 @@ wolframscript -script bootstrap_tb123.wl clean
 - `sr212_tb123_L22_fidev.mx` — lowering DRR L(d)（同上；closure `R(d+2)·L(d)=I` 已验证）
 - `sr212_tb123_rules22x.mx` — 87 条 Blade 约化规则（**仅用于验证比对/伙伴数值**；半自举的 numBackend 脚手架）
 
-laurent/kr/semi 缺 `R15.mx` 时程序报错并提示改用 clean 模式（FIDev 生成）。
+程序/脚本依赖（本机路径，已本地化）：Blade `Projects/blade/Blade.wl`、
+`Common/B4RCommon.wl`；SR212m3 版另需 FIDev `Projects/FIDev`（数据在 `../data/`）。
+程序输出（dev/ 诊断、测试 txt）写入 `../data/tb123/out/`。
+
+laurent/kr/semi 缺 `R15.mx` 时程序报错并提示改用 clean 模式（FIDev 生成），
+或从 WSL 拷贝 `sr212_tb123_R15.mx` 到 `../data/tb123/`。
 
 ## 验证状态（各模式均 == Blade 精确一致）
 
@@ -119,3 +138,48 @@ laurent/kr/semi 缺 `R15.mx` 时程序报错并提示改用 clean 模式（FIDev
 - 统一程序共享加载/工具（uTerms、candPoles、leadM/absorbKer、coeffBlade/coeffSym），
   各模式逻辑与原独立脚本一致；semi 模式内部符号（r[nu,p,k,i]、pc[nu,j,i]）与其他
   模式（r[p,k,i]、pc[j,i]）不冲突。
+
+## 本机迁移与 SR212m3 验证（2026-08-18）
+
+本机环境（非 WSL，无 `/root/`、`/mnt/h/`）依赖位置：
+- FIDev: `~/work-knowledge/Projects/FIDev`（`$FIDevRoot` 需覆盖，见 `B4RCommon.wl`）
+- Blade: `~/work-knowledge/Projects/blade/Blade.wl`（`loadBlade` 候选已含本机路径）
+- 数据: `~/work-knowledge/Projects/B4R/B4R-Dimension/data/`
+
+### SR212m3 数据管线（全部 FIDev + Blade 本机生成）
+
+| 产物 | 生成脚本 | 要点 |
+|------|---------|------|
+| `data/sr212m3_masters.mx` | `sr212m3_gen_all.wl` | 端到端 `BladeReduce` 自动发现 8 masters + 111 规则 (corner+dot1, 56s) |
+| `data/sr212m3_R.mx` / `L.mx` | 同上 | `DimensionalRecurrence[..., Method->"Blade"]`；**Blade 路径返回 `"CMatrix"` key 而非 `"RaisingDRRMatrix"`**（Native 路径才有后者）；closure `R(d+2)·L(d)=I` True |
+| `data/sr212m3_rules_ext.mx` | `sr212m3_gen_rules_ext.wl` | 171 条规则 (U 伙伴 2 层闭包, 62 目标, 91s) |
+
+8 masters: `{10100, 11100, 01011, 01-111, 10101, 1-11-11, 11110, 11111}`（与 bench 已知基一致）。
+`BladeMasters` 只返回 topsector maximal-cut master（1 个），完整基须用端到端
+`BladeReduce[top, targets]` 的 `res["Masters"]`。
+
+### 测试状态
+
+| 测试 | 状态 |
+|------|------|
+| `test_sr212_transport_local.wl` (rank-6 搬运) | ✅ 8-master 基 + 本机 R(d); 传播极点 -2, -4/3 搬运==Blade 精确, -4 伪极点, 吸收判据正确 |
+| `test_direct_recon_sr212m3.wl` (B 段 v2 直接采样重构) | ✅ 4 目标全过 (dot1/rank1/rank3/rank6); 伪极点自动归零, 真实传播极点 -2, -4/3 残量非零; rank6 需 60 采样点 (220 未知量) |
+| TB123 系 6 个测试 | ⏳ 需 TB123 数据 (effM22/rules22x/R15) 本机重生成 |
+
+### 踩坑记录（2026-08-18 新增）
+
+- **`denZ` 为空时 `dLmax` 退化**：detR 是纯多项式（无 d 分母）时 `denZ={}`，
+  `Max[{}] = -∞` 使候选极点集为空、方程组 0 个。修复：`dLmax = If[Length[denZ]>0, Max[denZ]-2, Max[Sset]-2]`。
+- **BladeDRR 返回 key 是 `"CMatrix"`**：`DimensionalRecurrence` 的 Blade 路径
+  （`FIDev\`BladeDimensionalRecurrence`）返回含 `"CMatrix"` 的 Association；
+  `"RaisingDRRMatrix"`/`"LoweringDRRMatrix"` 是 Native 路径的 key。脚本须兼容两者。
+- **U 伙伴规则覆盖**：111 条 corner+dot1 规则不足以支撑 trans 模式（U 伙伴如
+  `{3,0,2,0,1}` 无规则 → 搬运数据缺失，全部退回自由残量）。已生成 `rules_ext`
+  171 条覆盖 2 层 U 闭包。
+- **方向决策（2026-08-18）**：trans（U 项搬运）依赖伙伴 c_{ν+α} 迭代，已在采样重构
+  讨论中排除——正确方向是 **B 段 v2 直接采样重构**（`test_direct_recon*.wl`）：
+  伪极点不预判不删除、全部候选保留为参数，采样方程自然解零残量；
+  真实传播极点由采样解出（残量非零），无需 U 伙伴数据。
+- **R(d) 在 d=2 展开**（msq=1, s=3/2）：R0=R(2) rank 5 corank 3，
+  R1=R'(2) rank 7 corank 1；ker(R0) 3 维（master 2,4,6 方向）。
+  完整矩阵见 `/tmp/R_expand_d2.out`。
