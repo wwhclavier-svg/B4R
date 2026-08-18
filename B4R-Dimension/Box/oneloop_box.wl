@@ -4,15 +4,15 @@ normD = {x_Symbol /; SymbolName[x] === "d" :> d};
 
 top = Topology["BOX", kin];
 corners = Select[Tuples[{0, 1}, 4], Total[#] >= 1 &];
-targs = j["BOX", Sequence @@ #] & /@ corners;
+targs = "j"["BOX", Sequence @@ #] & /@ corners;
 res = TimeConstrained[BladeReduce[top, targs, "Numeric" -> kin], 1800, $Aborted];
 masters = res["Masters"];
 Print["masters: ", Length[masters]];
 seeds = Rest /@ (List @@ # & /@ masters);
 drR = TimeConstrained[DimensionalRecurrence[top, "BOX", masters, seeds, Direction -> "Raising", Method -> "Blade"], 3600, $Aborted];
-CM = drR["CMatrix"] /. normD;
+CM = drR["RaisingDRRMatrix"] /. normD;
 drL = TimeConstrained[DimensionalRecurrence[top, "BOX", masters, seeds, Direction -> "Lowering", Method -> "Blade"], 3600, $Aborted];
-LM = drL["CMatrix"] /. normD;
+LM = drL["LoweringDRRMatrix"] /. normD;
 n = Length[masters];
 Print["dims: ", Dimensions[CM], "/", Dimensions[LM]];
 Id = IdentityMatrix[n];

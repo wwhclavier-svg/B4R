@@ -3,7 +3,7 @@
 Get["Common.wl"];
 
 top = Topology["BOX", kin];
-jT[inds__] := j["BOX", inds];
+jT[inds__] := "j"["BOX", inds];
 
 (* 目标集: 按 dot = Sum[nu]-4 分层 *)
 perms[v_] := DeleteDuplicates[Permutations[v]];
@@ -41,11 +41,11 @@ Do[lev = lv;
   {lv, Keys[allTargets]}];
 
 (* corner 显式规则: j[BOX,nu] -> j[FIIBP...,nu] *)
-famSym = If[masterList === {}, "FIIBPBOX", SymbolName[Head[First[masterList]]]];
+famSym = If[masterList === {}, "FIIBPBOX", Head[First[masterList]]];
 cornerRules = Association[];
 Do[nu = List @@ m;
   t = jT[Sequence @@ nu];
-  cornerRules[t] = j[famSym, Sequence @@ nu],
+  cornerRules[t] = "j"[famSym, Sequence @@ nu],
   {m, masterList}];
 Do[If[KeyExistsQ[cornerRules, t], rulesA[t] = cornerRules[t]], {t, allTargets["dot0"]}];
 

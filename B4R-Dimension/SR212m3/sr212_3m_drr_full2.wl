@@ -8,10 +8,10 @@ Get["Common.wl"];
 
 (* 完整 4-master 基: tadpole^2, bubble(p)*tadpole, sunrise corner, sunrise+double ISP *)
 masters = {
-  j[fam, 1, 0, 1, 0, 0],
-  j[fam, 1, 1, 1, 0, 0],
-  j[fam, 1, 0, 1, 0, 1],
-  j[fam, 1, -1, 1, -1, 1]
+  "j"[fam, 1, 0, 1, 0, 0],
+  "j"[fam, 1, 1, 1, 0, 0],
+  "j"[fam, 1, 0, 1, 0, 1],
+  "j"[fam, 1, -1, 1, -1, 1]
 };
 seeds = Rest /@ (List @@ # & /@ masters);
 Print["Input masters (", Length[masters], "): ", cleanName /@ masters];
@@ -21,10 +21,10 @@ dr = TimeConstrained[
     Direction -> "Raising", Method -> "Blade"],
   7200, $Aborted];
 If[dr === $Aborted, Print["TIMEOUT"]; Quit[]];
-If[!AssociationQ[dr] || !KeyExistsQ[dr, "CMatrix"],
+If[!AssociationQ[dr] || !KeyExistsQ[dr, "RaisingDRRMatrix"],
   Print["DRR failed: ", dr]; Quit[]];
 
-CM = dr["CMatrix"];
+CM = dr["RaisingDRRMatrix"];
 effM = dr["BladeMasters"];
 Print["CMatrix dims: ", Dimensions[CM]];
 Print["BladeMasters (output): ", cleanName /@ effM];

@@ -11,7 +11,7 @@
 *)
 Off[General::shdw];
 current = DirectoryName[$InputFileName];
-$AMFlowRoot = AbsoluteFileName[FileNameJoin[{current, "..", "..", "amflow"}]];
+$AMFlowRoot = "/root/.Mathematica/Applications/AMFlow";
 Get[FileNameJoin[{$AMFlowRoot, "AMFlow.m"}]];
 
 SetReductionOptions["IBPReducer" -> "Blade"];

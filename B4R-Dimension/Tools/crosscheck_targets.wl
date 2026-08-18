@@ -2,8 +2,8 @@
 Get["Common.wl"];
 
 
-myTargets = {j["SR212m3", 1, -2, 1, 0, 1], j["SR212m3", 1, -3, 1, 0, 1]};
-pm = {j["SR212m3",1,0,1,0,0], j["SR212m3",1,0,1,0,1], j["SR212m3",1,-1,1,-1,1]};
+myTargets = {"j"["SR212m3", 1, -2, 1, 0, 1], "j"["SR212m3", 1, -3, 1, 0, 1]};
+pm = {"j"["SR212m3",1,0,1,0,0], "j"["SR212m3",1,0,1,0,1], "j"["SR212m3",1,-1,1,-1,1]};
 res = BladeReduce[Topology["SR212m3", kin], myTargets, pm, "Numeric" -> kin];
 freshRules = Association[res["Rules"]];
 Print["fresh masters: ", res["Masters"]];

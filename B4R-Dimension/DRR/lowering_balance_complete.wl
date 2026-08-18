@@ -8,8 +8,8 @@ SetTopology["SR212m3", Association[
 ]];
 
 
-masters = {j[fam,1,0,1,0,0], j[fam,1,1,1,0,0], j[fam,0,1,0,1,1], j[fam,0,1,-1,1,1],
-  j[fam,1,0,1,0,1], j[fam,1,-1,1,-1,1], j[fam,1,1,1,1,0], j[fam,1,1,1,1,1]};
+masters = {"j"[fam,1,0,1,0,0], "j"[fam,1,1,1,0,0], "j"[fam,0,1,0,1,1], "j"[fam,0,1,-1,1,1],
+  "j"[fam,1,0,1,0,1], "j"[fam,1,-1,1,-1,1], "j"[fam,1,1,1,1,0], "j"[fam,1,1,1,1,1]};
 
 Get["../SR212m3/sr212m3_lowering_v2.mx"];
 lmk = LM /. kinH;
@@ -28,7 +28,7 @@ missing = {};
 Do[
   Do[
     nup = tg + ispBeta[[k, 1]];
-    If[!KeyExistsQ[hr, j[fam, Sequence @@ nup]] && FreeQ[missing, nup], AppendTo[missing, nup]],
+    If[!KeyExistsQ[hr, "j"[fam, Sequence @@ nup]] && FreeQ[missing, nup], AppendTo[missing, nup]],
     {k, Length[ispBeta]}],
   {tg, testTargets}];
 Print["missing degree-preserving partners: ", Length[missing]];
@@ -37,7 +37,7 @@ Do[Print["  ", ToString[missing[[k]], InputForm]], {k, Length[missing]}];
 (* 补约化 *)
 If[Length[missing] > 0,
   res = TimeConstrained[BladeReduce[Topology["SR212m3", kinH],
-    j[fam, Sequence @@ #] & /@ missing, masters, "Numeric" -> kinH], 3600, $Aborted];
+    "j"[fam, Sequence @@ #] & /@ missing, masters, "Numeric" -> kinH], 3600, $Aborted];
   If[res === $Aborted || !AssociationQ[res] || !KeyExistsQ[res, "Rules"], Print["reduction FAILED"]; Quit[]];
   extra = Association[res["Rules"]];
   hr = Join[hr, extra];
@@ -45,7 +45,7 @@ If[Length[missing] > 0,
   DumpSave["sr212_3m_highdotrank_v2.mx", {hr, masters, targets, {}}];];
 
 leadVec[nu_List] := Module[{c8, dot},
-  c8 = Table[Together[Coefficient[hr[j[fam, Sequence @@ nu]], m]], {m, masters}] /. kinH /. $d -> d;
+  c8 = Table[Together[Coefficient[hr["j"[fam, Sequence @@ nu]], m]], {m, masters}] /. kinH /. $d -> d;
   dot = (nu[[1]] - 1) + (nu[[3]] - 1) + (nu[[5]] - 1);
   Table[Limit[c8[[i]]/d^dot, d -> Infinity], {i, 8}]
 ];
@@ -60,7 +60,7 @@ Do[
   Do[
     sh = ispBeta[[k, 1]]; bc = ispBeta[[k, 2]];
     nup = nu + sh;
-    If[!KeyExistsQ[hr, j[fam, Sequence @@ nup]], Print["  STILL MISSING ", nup]; okAll = False; Break[]];
+    If[!KeyExistsQ[hr, "j"[fam, Sequence @@ nup]], Print["  STILL MISSING ", nup]; okAll = False; Break[]];
     rhs = rhs + pref0*bc*leadVec[nup],
     {k, Length[ispBeta]}];
   Print["  ", ToString[nu, InputForm], "  ||lhs - rhs|| = ",

@@ -8,8 +8,8 @@ SetTopology["SR212m3", Association[
 ]];
 
 
-masters = {j[fam,1,0,1,0,0], j[fam,1,1,1,0,0], j[fam,0,1,0,1,1], j[fam,0,1,-1,1,1],
-  j[fam,1,0,1,0,1], j[fam,1,-1,1,-1,1], j[fam,1,1,1,1,0], j[fam,1,1,1,1,1]};
+masters = {"j"[fam,1,0,1,0,0], "j"[fam,1,1,1,0,0], "j"[fam,0,1,0,1,1], "j"[fam,0,1,-1,1,1],
+  "j"[fam,1,0,1,0,1], "j"[fam,1,-1,1,-1,1], "j"[fam,1,1,1,1,0], "j"[fam,1,1,1,1,1]};
 
 Get["../SR212m3/sr212m3_lowering_v2.mx"];
 lmk = LM /. kinH;
@@ -28,18 +28,18 @@ missing = {};
 Do[
   Do[
     nup = tg + ispBeta[[k, 1]];
-    If[!KeyExistsQ[hr, j[fam, Sequence @@ nup]] && FreeQ[missing, nup], AppendTo[missing, nup]],
+    If[!KeyExistsQ[hr, "j"[fam, Sequence @@ nup]] && FreeQ[missing, nup], AppendTo[missing, nup]],
     {k, Length[ispBeta]}],
   {tg, testTargets}];
 Print["missing partners: ", Length[missing], "  -> ", ToString /@ missing];
 If[Length[missing] > 0,
   res = TimeConstrained[BladeReduce[Topology["SR212m3", kinH],
-    j[fam, Sequence @@ #] & /@ missing, masters, "Numeric" -> kinH], 3600, $Aborted];
+    "j"[fam, Sequence @@ #] & /@ missing, masters, "Numeric" -> kinH], 3600, $Aborted];
   If[res === $Aborted || !AssociationQ[res] || !KeyExistsQ[res, "Rules"], Print["reduction FAILED"]; Quit[]];
   hr = Join[hr, Association[res["Rules"]]];
   Print["reduced extra: ", Length[res["Rules"]], "; total: ", Length[hr]]];
 
-coeff[nu_List] := Table[Together[Coefficient[hr[j[fam, Sequence @@ nu]], m]], {m, masters}] /. kinH /. $d -> d;
+coeff[nu_List] := Table[Together[Coefficient[hr["j"[fam, Sequence @@ nu]], m]], {m, masters}] /. kinH /. $d -> d;
 leadVec[nu_List] := Module[{c8, dot},
   c8 = coeff[nu];
   dot = (nu[[1]] - 1) + (nu[[3]] - 1) + (nu[[5]] - 1);
@@ -56,7 +56,7 @@ Do[
   Do[
     sh = ispBeta[[k, 1]]; bc = ispBeta[[k, 2]];
     nup = nu + sh;
-    If[!KeyExistsQ[hr, j[fam, Sequence @@ nup]], okAll = False; Break[]];
+    If[!KeyExistsQ[hr, "j"[fam, Sequence @@ nup]], okAll = False; Break[]];
     rhs = rhs + pref0*bc*leadVec[nup],
     {k, Length[ispBeta]}];
   If[okAll,

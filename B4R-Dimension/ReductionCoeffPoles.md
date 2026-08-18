@@ -129,7 +129,7 @@ rank 1/2 全部无极点；dot≥1 的所有目标（即使 rank=2）也无极�
 
 ## 6. 主积分维数递推矩阵（raising DRR）
 
-> **⚠ 警告（2026-08-13；2026-08-14 根因修正）**：本节 8×8 CMatrix 由 FIDev
+> **⚠ 警告（2026-08-13；2026-08-14 根因修正）**：本节 8×8 DRRMatrix 由 FIDev
 > `RaisingDRR` 的错位单项式集建成（`SymanzikMonomials` 信任 `Variables`
 > 顺序导致指数向量基错位：圈对 {1,3},{2,4} 被错记为 {1,2},{3,4}；详见
 > `UsageNotes.md` B4 坑 1 与 `B4R-Dimension.md` §3 ⚠ 段；bug 已修复）。
@@ -145,9 +145,9 @@ rank 1/2 全部无极点；dot≥1 的所有目标（即使 rank=2）也无极�
 
 ### 8×8 raising 矩阵
 
-`M_i(d-2) = Σ_j CMatrix[[i,j]] M_j(d)`，符号 `msq, s`。完整因子化结果在 `sr212_3m_drr8.txt`（数据 `sr212_3m_drr8.mx`）。
+`M_i(d-2) = Σ_j DRRMatrix[[i,j]] M_j(d)`，符号 `msq, s`。完整因子化结果在 `sr212_3m_drr8.txt`（数据 `sr212_3m_drr8.mx`）。
 
-结构要点（`d` = 文中的 `FIDev`FIDRR`Private`d`）：
+结构要点（`d` = 文中的 `FIDev`Private`d`）：
 - 行 1（`M[1]=j100`）恒为零：tadpole² 的 raising 移位不产生可约化目标。
 - 行 2–4（bubble·tadpole 子扇区）只耦合自身子扇区，分母含 `(msq-s)^3`、`(d-4)`。
 - 行 5–6（sunrise topsector + 双 ISP）耦合 `M[1], M[5], M[6]`，分母含 `(msq-s)^2`, `(9msq-s)^2`, `msq`。

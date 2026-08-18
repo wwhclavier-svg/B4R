@@ -1,18 +1,18 @@
 (* massless_sunrise_close_v2.wl — 修复后 FIDev: 无质量 sunrise L=2 DRR 闭合重估 *)
 (* 2026-08-14: TODO3 — 旧 2/3 对角残差可能随 SortBy 修复消失, 重跑闭合检查 *)
 Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
+$FIDevRoot = "/mnt/h/work/Projects/FIDev";
 Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
 RegisterAllFamilies[];
 
 num = {m1 -> 0, m2 -> 0, m3 -> 0, m4 -> 0, m5 -> 0, s -> 3/2};
 top = Topology["SR212", num];
 fam = "SR212";
-cleanName[m_j] := j[fam, Sequence @@ Drop[List @@ m, 1]];
+cleanName[m_ /; Head[m] === "j"] := "j"[fam, Sequence @@ Drop[List @@ m, 1]];
 normD = {x_Symbol /; SymbolName[x] === "d" :> d};
 
 corners = Select[Tuples[{0,1},5], Total[#] >= 1 &];
-targets = j[fam, Sequence @@ #] & /@ corners;
+targets = "j"[fam, Sequence @@ #] & /@ corners;
 res = BladeReduce[top, targets, "Numeric" -> num];
 If[!AssociationQ[res] || !KeyExistsQ[res,"Rules"], Print["FAIL masters: ", res]; Quit[]];
 masters = res["Masters"];
@@ -21,11 +21,11 @@ seeds = Rest /@ (List @@ # & /@ masters);
 
 drR = TimeConstrained[DimensionalRecurrence[top, fam, masters, seeds, Direction -> "Raising", Method -> "Blade"], 7200, $Aborted];
 drL = TimeConstrained[DimensionalRecurrence[top, fam, masters, seeds, Direction -> "Lowering", Method -> "Blade"], 7200, $Aborted];
-If[!AssociationQ[drR] || !KeyExistsQ[drR,"CMatrix"], Print["FAIL raising: ", drR]; Quit[]];
-If[!AssociationQ[drL] || !KeyExistsQ[drL,"CMatrix"], Print["FAIL lowering: ", drL]; Quit[]];
+If[!AssociationQ[drR] || !KeyExistsQ[drR,"RaisingDRRMatrix"], Print["FAIL raising: ", drR]; Quit[]];
+If[!AssociationQ[drL] || !KeyExistsQ[drL,"LoweringDRRMatrix"], Print["FAIL lowering: ", drL]; Quit[]];
 
-Cd = drR["CMatrix"] /. normD;
-Ld = drL["CMatrix"] /. normD;
+Cd = drR["RaisingDRRMatrix"] /. normD;
+Ld = drL["LoweringDRRMatrix"] /. normD;
 effR = drR["BladeMasters"]; effL = drL["BladeMasters"];
 Print["Raising C dims: ", Dimensions[Cd], "  masters: ", Length[effR]];
 Print["Lowering L dims: ", Dimensions[Ld], "  masters: ", Length[effL]];

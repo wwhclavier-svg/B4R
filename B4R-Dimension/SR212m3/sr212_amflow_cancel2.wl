@@ -1,7 +1,7 @@
 (* 不等质量 sunrise (SR212): AMFlow 主积分 + 约化拼接, 验证抵消 *)
 Off[General::shdw];
 current = DirectoryName[$InputFileName];
-$AMFlowRoot = AbsoluteFileName[FileNameJoin[{current, "..", "..", "amflow"}]];
+$AMFlowRoot = "/root/.Mathematica/Applications/AMFlow";
 Get[FileNameJoin[{$AMFlowRoot, "AMFlow.m"}]];
 SetReductionOptions["IBPReducer" -> "Blade"];
 

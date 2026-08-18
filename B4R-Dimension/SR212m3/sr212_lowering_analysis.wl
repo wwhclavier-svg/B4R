@@ -3,7 +3,7 @@ Get["Common.wl"];
 Get["sr212_lowering_drr.mx"];
 
 (* 用局部 d *)
-privD = FIDev`FIDRR`Private`d;
+privD = "d";
 LMd = LM /. privD -> d;
 prefLocal = pref[d] /. privD -> d;
 labels = {"j[1,0,1,0,0]","j[1,1,1,0,0]","j[0,1,0,1,1]","j[0,1,-1,1,1]",

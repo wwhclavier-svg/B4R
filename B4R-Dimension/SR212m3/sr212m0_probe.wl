@@ -3,7 +3,7 @@
    ({1,0,1,0,1} sunset + {1,1,1,1,0} 双泡泡), corner 可约化, CM 退化为 1x2 非方。
    按 TB123 先例改用 effMaster 基重建方阵。 *)
 Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
+$FIDevRoot = "/mnt/h/work/Projects/FIDev";
 Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
 
 SetTopology["SR212m0", Association[
@@ -17,12 +17,12 @@ kin = {s -> 3/2};
 top = Topology["SR212m0", kin];
 
 Print["=== [1] Blade 2-master 基 raising DRR ==="];
-masters = {j[fam, 1, 0, 1, 0, 1], j[fam, 1, 1, 1, 1, 0]};
+masters = {"j"[fam, 1, 0, 1, 0, 1], "j"[fam, 1, 1, 1, 1, 0]};
 seeds = {{1, 0, 1, 0, 1}, {1, 1, 1, 1, 0}};
 drR = TimeConstrained[DimensionalRecurrence[top, fam, masters, seeds,
   Direction -> "Raising", Method -> "Blade"], 7200, $Aborted];
-If[!AssociationQ[drR] || !KeyExistsQ[drR, "CMatrix"], Print["raising FAILED: ", drR]; Quit[]];
-CM = drR["CMatrix"] /. normD;
+If[!AssociationQ[drR] || !KeyExistsQ[drR, "RaisingDRRMatrix"], Print["raising FAILED: ", drR]; Quit[]];
+CM = drR["RaisingDRRMatrix"] /. normD;
 effM = drR["BladeMasters"];
 Print["CM dims: ", Dimensions[CM], "  effM: ", Length[effM]];
 Print["C[1,1](d) = ", Together[CM[[1, 1]]]];
@@ -32,8 +32,8 @@ Print["Saved sr212m0_drr_raising.mx"];
 Print["\n=== [2] lowering DRR ==="];
 drL = TimeConstrained[DimensionalRecurrence[top, fam, masters, seeds,
   Direction -> "Lowering", Method -> "Blade"], 7200, $Aborted];
-If[!AssociationQ[drL] || !KeyExistsQ[drL, "CMatrix"], Print["lowering FAILED: ", drL]; Quit[]];
-LM = drL["CMatrix"] /. normD;
+If[!AssociationQ[drL] || !KeyExistsQ[drL, "LoweringDRRMatrix"], Print["lowering FAILED: ", drL]; Quit[]];
+LM = drL["LoweringDRRMatrix"] /. normD;
 effL = drL["BladeMasters"];
 Print["LM dims: ", Dimensions[LM], "  effL: ", Length[effL]];
 Print["L[1,1](d) = ", Together[LM[[1, 1]]]];

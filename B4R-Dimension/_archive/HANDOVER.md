@@ -10,7 +10,7 @@
 
 ## 1. 已完成清单
 
-### 1.1 CMatrix 管道（双引擎 → 精确一致）
+### 1.1 DRRMatrix 管道（双引擎 → 精确一致）
 
 | 引擎 | 状态 | 验证 |
 |------|:---:|------|
@@ -25,7 +25,7 @@
 | 家族 | 格式 | 内容 |
 |------|------|------|
 | VC111 (vacuum) | `vc111_master_laurent.m` (B1 schema) | 4 主积分 × d=2,3,4 Laurent (ε 约定, products 解析精确, sunset 59 位) + 3 正则点 |
-| VC111 | `vc111_laurent_db.m` | CMatrix 前向/后向 ε 级数 (d0=4, 12 阶) + 行列式/谱 |
+| VC111 | `vc111_laurent_db.m` | DRRMatrix 前向/后向 ε 级数 (d0=4, 12 阶) + 行列式/谱 |
 | Sun2LT (t=1) | `sun2lt_master_laurent.m` | 2 主积分 × d=2,3,4 Laurent (⚠ sunrise 行未核实; residues 3π, 9π, -3/2) |
 
 **构建脚本**: `build_laurent_db.wl`, `build_master_laurent_db.wl`, `A3_DREAM_4x4.wl`
@@ -66,13 +66,13 @@
 | `MatchingEngine.wl` | B1-B5 完整匹配引擎 |
 | `BootstrapCoefficient.wl` | 旧版管道框架（待适配修正纲领——B4 主导取代） |
 | `DimBootstrap.wl` | CandidateDimPoles, PoleOrders 等 |
-| `CMatrixDatabase.wl` | CMatrix 数据库包（WIP） |
+| `CMatrixDatabase.wl` | DRRMatrix 数据库包（WIP） |
 
 ### 数据库
 | 文件 | 说明 |
 |------|------|
 | `vc111_master_laurent.m` | VC111 主积分 Laurent DB (B1 schema) |
-| `vc111_laurent_db.m` | VC111 CMatrix ε 级数 DB |
+| `vc111_laurent_db.m` | VC111 DRRMatrix ε 级数 DB |
 | `sun2lt_master_laurent.m` | Sun2LT 主积分 Laurent DB (⚠ sunrise 行未核实) |
 
 ### 验证脚本
@@ -99,7 +99,7 @@
 ### C 轨 (Sun2LT)
 | 文件 | 说明 |
 |------|------|
-| `c1_sun2lt_cmatrix.wl` | Sun2LT CMatrix (2×2) + 解析 product 行验证 |
+| `c1_sun2lt_cmatrix.wl` | Sun2LT DRRMatrix (2×2) + 解析 product 行验证 |
 | `c1_sun2lt_laurent.wl` | Sun2LT Laurent DB 构建 (参数种子 + DREAM) |
 | `c3_s211_blade.wl` | Sun2LT j[2,1,1] Blade 约化 (符号 t) |
 
@@ -115,7 +115,7 @@
 | 文件 | 说明 |
 |------|------|
 | `B4R-Dimension.md` | 修正纲领全文 |
-| `B4R-Dimension-Status.md` | 详细实施计划 + 验证记录 (含 §8 CMatrix 修复记录 + §8.4 Blade/A3 迁移) |
+| `B4R-Dimension-Status.md` | 详细实施计划 + 验证记录 (含 §8 DRRMatrix 修复记录 + §8.4 Blade/A3 迁移) |
 | `status.md` | 本文 (交接文档) |
 
 ---

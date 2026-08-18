@@ -14,7 +14,7 @@ Pstd = GramDet[{l1, l2, p}] /. krep // Expand;
 Print["BaikovLetter 标准 Baikov 多项式 P(x) = ", Pstd];
 
 (* FIDev 的 BaikovPolynomial *)
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
+$FIDevRoot = "/mnt/h/work/Projects/FIDev";
 Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
 SetTopology["SR212m3", Association[
   "Label" -> "2L2P", "Loop" -> {l1, l2}, "Leg" -> {p},

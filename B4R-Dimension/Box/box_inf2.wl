@@ -4,17 +4,17 @@ Get["oneloop_Box_drr.mx"];
 Get["box_rules.mx"];
 If[FileExistsQ["box_rules_drr.mx"],
   Get["box_rules_drr.mx"];
-  rulesFamsB = Select[DeleteDuplicates[Cases[rulesB, j[fn_String, ___] :> fn, Infinity]],
+  rulesFamsB = Select[DeleteDuplicates[Cases[rulesB, "j"[fn_String, ___] :> fn, Infinity]],
     StringMatchQ[#, "FIIBP" ~~ __] &];
-  remapB = {j[fn_String, inds__] /; MemberQ[rulesFamsB, fn] :> j[drrFam, inds]};
+  remapB = {"j"[fn_String, inds__] /; MemberQ[rulesFamsB, fn] :> "j"[drrFam, inds]};
   rulesA = Join[rulesA, Association[# -> (rulesB[#] /. remapB) & /@ Keys[rulesB]]]];
 
 CMd = CM /. normD;
 n = Length[masters];
 drrFam = First[masters][[1]];
-rulesFams = Select[DeleteDuplicates[Cases[rulesA, j[fn_String, ___] :> fn, Infinity]],
+rulesFams = Select[DeleteDuplicates[Cases[rulesA, "j"[fn_String, ___] :> fn, Infinity]],
   StringMatchQ[#, "FIIBP" ~~ __] &];
-remap = {j[fn_String, inds__] /; MemberQ[rulesFams, fn] :> j[drrFam, inds]};
+remap = {"j"[fn_String, inds__] /; MemberQ[rulesFams, fn] :> "j"[drrFam, inds]};
 rulesA = Association[# -> (rulesA[#] /. remap) & /@ Keys[rulesA]];
 
 B1 = D[CMd, d];
@@ -51,14 +51,14 @@ Print["因子 (d - p_i - 1): ", mp + 1];
 Print["\n=================================================================="];
 Print("[C] 领先系数向量 L_nu 的 d^dot 项 (无穷远约化极限) 与 B 的关系");
 Print["=================================================================="];
-leadVec[nu_] := Module[{t = j["BOX", Sequence @@ nu], cv},
+leadVec[nu_] := Module[{t = "j"["BOX", Sequence @@ nu], cv},
   cv = coeffVec[t];
   Table[If[cv[[i]] === 0, 0, Coefficient[cv[[i]], d, Total[nu] - 4]], {i, n}]];
 (* B L_nu 的符号: 递推 B^T L_nu = -Sum nu_a L_{nu+e_a} 已在 box_infinity 验证 *)
 Print["检查: 递推在全部 140 个伙伴齐全目标上成立? "];
 valid = Select[targetsAll,
   (With[{nu = Rest[List @@ #]}, AllTrue[Range[4], KeyExistsQ[rulesA,
-    j["BOX", Sequence @@ (nu + UnitVector[4, #])]] &]]) &];
+    "j"["BOX", Sequence @@ (nu + UnitVector[4, #])]] &]]) &];
 fails = 0;
 Do[t = valid[[k]];
   nu = Rest[List @@ t];

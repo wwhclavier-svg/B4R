@@ -3,8 +3,8 @@ Get["Common.wl"];
 
 
 
-masters = {j[fam,1,0,1,0,0], j[fam,1,1,1,0,0], j[fam,0,1,0,1,1], j[fam,0,1,-1,1,1],
-  j[fam,1,0,1,0,1], j[fam,1,-1,1,-1,1], j[fam,1,1,1,1,0], j[fam,1,1,1,1,1]};
+masters = {"j"[fam,1,0,1,0,0], "j"[fam,1,1,1,0,0], "j"[fam,0,1,0,1,1], "j"[fam,0,1,-1,1,1],
+  "j"[fam,1,0,1,0,1], "j"[fam,1,-1,1,-1,1], "j"[fam,1,1,1,1,0], "j"[fam,1,1,1,1,1]};
 seeds = Rest /@ (List @@ # & /@ masters);
 
 top = Topology["SR212m3"];
@@ -42,8 +42,8 @@ raisingRow[seed_List] := Module[{sector, monos, shiftRules, shifted, redRes, rul
       coeff * (Times @@ MapThread[If[#1 > 0, n[#2], 1] &, {exp, Range[Length[pd]]}]) -> exp],
     {m, monos}];
   shifted = DeleteDuplicates[Table[
-    With[{c = r[[1]] /. n[i_] :> seed[[i]], sv = r[[2]]},
-      j[fam, Sequence @@ (seed + sv)]],
+    With[{c = r[[1]] /. "n"[i_] :> seed[[i]], sv = r[[2]]},
+      "j"[fam, Sequence @@ (seed + sv)]],
     {r, shiftRules}]];
   (* 过滤零扇区 *)
   shifted = Select[shifted, (Flatten[Position[Rest[List @@ #], _?Positive]] =!= {}) &];

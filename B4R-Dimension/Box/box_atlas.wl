@@ -13,15 +13,15 @@ n = Length[masters];
 (* 族名对齐: BladeReduce 每次调用因 Unique["eps"] 产生不同哈希族名;
    全部映射到 DRR 族名 (同一物理族) *)
 drrFam = First[masters][[1]];
-rulesFams = DeleteDuplicates[Cases[rulesA, j[fn_String, ___] :> fn, Infinity]];
+rulesFams = DeleteDuplicates[Cases[rulesA, "j"[fn_String, ___] :> fn, Infinity]];
 rulesFams = Select[rulesFams, StringMatchQ[#, "FIIBP" ~~ __] &];
-remap = {j[fn_String, inds__] /; MemberQ[rulesFams, fn] :> j[drrFam, inds]};
+remap = {"j"[fn_String, inds__] /; MemberQ[rulesFams, fn] :> "j"[drrFam, inds]};
 rulesA = Association[# -> (rulesA[#] /. remap) & /@ Keys[rulesA]];
 If[FileExistsQ["box_rules_drr.mx"],
   Get["box_rules_drr.mx"];
-  rulesFamsB = Select[DeleteDuplicates[Cases[rulesB, j[fn_String, ___] :> fn, Infinity]],
+  rulesFamsB = Select[DeleteDuplicates[Cases[rulesB, "j"[fn_String, ___] :> fn, Infinity]],
     StringMatchQ[#, "FIIBP" ~~ __] &];
-  remapB = {j[fn_String, inds__] /; MemberQ[rulesFamsB, fn] :> j[drrFam, inds]};
+  remapB = {"j"[fn_String, inds__] /; MemberQ[rulesFamsB, fn] :> "j"[drrFam, inds]};
   rulesB2 = Association[# -> (rulesB[#] /. remapB) & /@ Keys[rulesB]];
   rulesA = Join[rulesA, rulesB2]];
 (* 修正 targInfo: nu 需去掉族名串 *)
@@ -148,7 +148,7 @@ Print["\n全部目标系数 d-极点并集: ", anyPole,
 Print["\n================================================================"];
 Print["[6] 显式约化系数示例 (Apart in d; 注意: 全部为 d-多项式)"];
 Print["================================================================"];
-showT[nu_, ncomp_] := Module[{t = j["BOX", Sequence @@ nu], cv, comps},
+showT[nu_, ncomp_] := Module[{t = "j"["BOX", Sequence @@ nu], cv, comps},
   If[!KeyExistsQ[rulesA, t], Print["无规则: ", nu]; Return[]];
   cv = coeffVec[t];
   comps = Select[Range[n], cv[[#]] =!= 0 &];
@@ -209,20 +209,20 @@ Print["\n================================================================"];
 Print["[9] 恒等式逐目标复核: R(d)^T c(nu)(d-2) == Sum_a nu_a c(nu+e_a)(d)"];
 Print["   (U = x1+x2+x3+x4, Poch(nu,e_a) = nu_a; 符号精确验证)"];
 Print["================================================================"];
-checkIdent[nu_] := Module[{t = j["BOX", Sequence @@ nu], lhs, rhs},
+checkIdent[nu_] := Module[{t = "j"["BOX", Sequence @@ nu], lhs, rhs},
   lhs = Transpose[CMd] . (coeffVec[t] /. d -> d - 2);
-  rhs = -Sum[nu[[a]] * coeffVec[j["BOX", Sequence @@ (nu + UnitVector[4, a])]], {a, 4}];
+  rhs = -Sum[nu[[a]] * coeffVec["j"["BOX", Sequence @@ (nu + UnitVector[4, a])]], {a, 4}];
   Simplify[Map[Together, lhs - rhs, {1}]] === ConstantArray[0, n]];
 valid = Select[targetsAll,
   (With[{nu = targInfo[#]["nu"]}, AllTrue[Range[4], KeyExistsQ[rulesA,
-    j["BOX", Sequence @@ (nu + UnitVector[4, #])]] &]]) &];
+    "j"["BOX", Sequence @@ (nu + UnitVector[4, #])]] &]]) &];
 Print["可验证目标数: ", Length[valid], " / ", Length[targetsAll]];
 fails = Select[valid, (! checkIdent[targInfo[#]["nu"]]) &];
 Print["恒等式失败数: ", Length[fails]];
 If[fails =!= {}, Print["失败目标: ", fails]];
 Do[nu = nv;
   Print["ν=", ToString[nu], ": 恒等式成立? ",
-    If[AllTrue[Range[4], KeyExistsQ[rulesA, j["BOX", Sequence @@ (nu + UnitVector[4, #])]] &],
+    If[AllTrue[Range[4], KeyExistsQ[rulesA, "j"["BOX", Sequence @@ (nu + UnitVector[4, #])]] &],
       checkIdent[nu], "(伙伴缺失, 跳过)"]],
   {nv, {{1,1,1,1}, {2,1,1,1}, {2,2,1,1}, {2,2,2,2}, {3,3,1,1}, {3,3,3,1}}}];
 
@@ -236,7 +236,7 @@ Do[d0 = zerosR[[k]];
   viol = 0; tot = 0;
   Do[t = valid[[i]];
     nu = targInfo[t]["nu"];
-    rhs = N[Sum[nu[[a]] * coeffVec[j["BOX", Sequence @@ (nu + UnitVector[4, a])]], {a, 4}] /. d -> d0, 40];
+    rhs = N[Sum[nu[[a]] * coeffVec["j"["BOX", Sequence @@ (nu + UnitVector[4, a])]], {a, 4}] /. d -> d0, 40];
     tot++;
     Do[If[Abs[kerB[[b]] . rhs] > 10^-20, viol++], {b, Length[kerB]}],
     {i, Length[valid]}];

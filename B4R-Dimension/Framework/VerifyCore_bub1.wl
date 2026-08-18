@@ -8,7 +8,7 @@
      j12(d) = -Γ(3-d/2) ∫₀¹ (1-x) [x(1+x)/2]^{d/2-3} dx   (权重 (1-x): D2 平方!)
      T(d)   = -Γ(1-d/2) *)
 Off[General::shdw];
-$FIDevRoot = AbsoluteFileName[FileNameJoin[{DirectoryName[$InputFileName], "..", "..", "FIDev"}]];
+$FIDevRoot = "/mnt/h/work/Projects/FIDev";
 Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
 Get[FileNameJoin[{DirectoryName[$InputFileName], "MatchingEngine.wl"}]];
 
@@ -46,11 +46,11 @@ Print["  j11@2 lead = ", N[leadJ112, 8], "   j11@4 lead = ", N[leadJ114, 8]];
 
 Print["==== 2. Laurent DB ===="];
 db = B4R`MatchingEngine`NewLaurentDB["bub1", {m -> 1, s -> 1/2},
-      {j["bub1", 1, 1], j["bub1", 1, 0]}];
-db = B4R`MatchingEngine`LaurentDBAddPole[db, 4, j["bub1", 1, 1], 1, {1.0}];
-db = B4R`MatchingEngine`LaurentDBAddPole[db, 4, j["bub1", 1, 0], 1, {1.0}];
-db = B4R`MatchingEngine`LaurentDBAddPole[db, 2, j["bub1", 1, 1], 1, {leadJ112}];
-db = B4R`MatchingEngine`LaurentDBAddPole[db, 2, j["bub1", 1, 0], 1, {-1.0}];
+      {"j"["bub1", 1, 1], "j"["bub1", 1, 0]}];
+db = B4R`MatchingEngine`LaurentDBAddPole[db, 4, "j"["bub1", 1, 1], 1, {1.0}];
+db = B4R`MatchingEngine`LaurentDBAddPole[db, 4, "j"["bub1", 1, 0], 1, {1.0}];
+db = B4R`MatchingEngine`LaurentDBAddPole[db, 2, "j"["bub1", 1, 1], 1, {leadJ112}];
+db = B4R`MatchingEngine`LaurentDBAddPole[db, 2, "j"["bub1", 1, 0], 1, {-1.0}];
 Do[db = B4R`MatchingEngine`LaurentDBAddPoint[db, d0, {N[j11[d0]], N[T1[d0]]}], {d0, {5, 7, 9, 11, 13, 15}}];
 Print["  DB built (d*=2,4 leading coeffs + points 5,7,9,11)"];
 

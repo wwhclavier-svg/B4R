@@ -6,8 +6,8 @@ Get["Common.wl"];
 
 
 (* 8-master 完整基 *)
-masters = {j[fam,1,0,1,0,0], j[fam,1,1,1,0,0], j[fam,0,1,0,1,1], j[fam,0,1,-1,1,1],
-  j[fam,1,0,1,0,1], j[fam,1,-1,1,-1,1], j[fam,1,1,1,1,0], j[fam,1,1,1,1,1]};
+masters = {"j"[fam,1,0,1,0,0], "j"[fam,1,1,1,0,0], "j"[fam,0,1,0,1,1], "j"[fam,0,1,-1,1,1],
+  "j"[fam,1,0,1,0,1], "j"[fam,1,-1,1,-1,1], "j"[fam,1,1,1,1,0], "j"[fam,1,1,1,1,1]};
 seeds = Rest /@ (List @@ # & /@ masters);
 
 (* 1. FIRep Baikov 表示 *)
@@ -35,8 +35,8 @@ Print["\n=== Lowering DRR (d -> d+2) ==="];
 dr = TimeConstrained[DimensionalRecurrence[Topology["SR212m3"], fam, masters, seeds,
   Direction -> "Lowering", Method -> "Blade"], 7200, $Aborted];
 If[dr === $Aborted, Print["TIMEOUT"]; Quit[]];
-If[!AssociationQ[dr] || !KeyExistsQ[dr, "CMatrix"], Print["FAIL: ", dr]; Quit[]];
-LM = dr["CMatrix"];
+If[!AssociationQ[dr] || !KeyExistsQ[dr, "LoweringDRRMatrix"], Print["FAIL: ", dr]; Quit[]];
+LM = dr["LoweringDRRMatrix"];
 effM = dr["BladeMasters"];
 pref = dr["Prefactor"];
 Print["CMatrix (L) dims: ", Dimensions[LM]];

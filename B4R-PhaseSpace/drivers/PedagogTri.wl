@@ -4,12 +4,12 @@
    2) j[1,1,1] reduction coefficients (cached BLReduce): pole structure vs
       candidate set {0} -- s1=8 is a Landau-only point (Joint case)
 *)
-Get["/home/ykm/work-knowledge/Projects/FIDev/FIDev.wl"];
-Get["/home/ykm/work-knowledge/Projects/B4R/B4R-PhaseSpace/src/BootstrapPhaseSpace.wl"];
+Get["/mnt/h/work/Projects/FIDev/FIDev.wl"];
+Get["/mnt/h/work/Projects/B4R/B4R-PhaseSpace/src/BootstrapPhaseSpace.wl"];
 Remove["Global`*"];
 
 (* --- cached Blade DE for Tri: {masters, invs, diffeq} --- *)
-masters = {j[Tri, 1, 1, 0], j[Tri, 1, 0, 1]};
+masters = {"j"[Tri, 1, 1, 0], "j"[Tri, 1, 0, 1]};
 Asym[s1_, d_] := {{(d - 4)/(2 s1), 0}, {0, 0}};
 
 Print["================================================================"];

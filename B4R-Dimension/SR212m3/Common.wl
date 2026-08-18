@@ -4,7 +4,7 @@ normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
 fam = "SR212m3";
 kinH = {msq -> 1, s -> 3/2};
 numericRules = {msq -> 1, s -> 3/2};
-cleanName[m_j] := j[fam, Sequence @@ Drop[List @@ m, 1]];
+cleanName[m_ /; Head[m] === "j"] := "j"[fam, Sequence @@ Drop[List @@ m, 1]];
 SetTopology["SR212m3", Association[
   "Label" -> "2L2P", "Loop" -> {l1, l2}, "Leg" -> {p},
   "Propagators" -> {l1^2 - msq, (l1 + p)^2, l2^2 - msq, (l2 + p)^2, (l1 + l2 + p)^2 - msq},

@@ -57,30 +57,30 @@ coeffInfo[c_] := Module[{tc, den, num, dPoles, dZeros, kinFac},
   {dPoles, dZeros, kinFac}
 ];
 
-cleanName[m_j] := j["SR212m3", Sequence @@ Drop[List @@ m, 1]];
+cleanName[m_ /; Head[m] === "j"] := "j"["SR212m3", Sequence @@ Drop[List @@ m, 1]];
 
 top = Topology["SR212m3", numericRules];
 
 targets = {
   (* rank 1 ISP *)
-  j["SR212m3", 1, -1, 1, 0, 1],
-  j["SR212m3", 1, 0, 1, -1, 1],
+  "j"["SR212m3", 1, -1, 1, 0, 1],
+  "j"["SR212m3", 1, 0, 1, -1, 1],
   (* rank 2 ISP *)
-  j["SR212m3", 1, -1, 1, -1, 1],
-  j["SR212m3", 1, -2, 1, 0, 1],
-  j["SR212m3", 1, 0, 1, -2, 1],
+  "j"["SR212m3", 1, -1, 1, -1, 1],
+  "j"["SR212m3", 1, -2, 1, 0, 1],
+  "j"["SR212m3", 1, 0, 1, -2, 1],
   (* dot on sunrise prop + rank 1 ISP *)
-  j["SR212m3", 2, -1, 1, 0, 1],
-  j["SR212m3", 2, 0, 1, -1, 1],
-  j["SR212m3", 1, -1, 2, 0, 1],
-  j["SR212m3", 1, 0, 2, -1, 1],
-  j["SR212m3", 1, -1, 1, 0, 2],
-  j["SR212m3", 1, 0, 1, -1, 2],
+  "j"["SR212m3", 2, -1, 1, 0, 1],
+  "j"["SR212m3", 2, 0, 1, -1, 1],
+  "j"["SR212m3", 1, -1, 2, 0, 1],
+  "j"["SR212m3", 1, 0, 2, -1, 1],
+  "j"["SR212m3", 1, -1, 1, 0, 2],
+  "j"["SR212m3", 1, 0, 1, -1, 2],
   (* dot + rank 2 ISP *)
-  j["SR212m3", 2, -1, 1, -1, 1],
-  j["SR212m3", 2, -2, 1, 0, 1],
-  j["SR212m3", 1, -1, 2, -1, 1],
-  j["SR212m3", 1, -2, 2, 0, 1]
+  "j"["SR212m3", 2, -1, 1, -1, 1],
+  "j"["SR212m3", 2, -2, 1, 0, 1],
+  "j"["SR212m3", 1, -1, 2, -1, 1],
+  "j"["SR212m3", 1, -2, 2, 0, 1]
 };
 
 Print["SR212m3 (3-massive sunrise) ISP targets: ", Length[targets]];

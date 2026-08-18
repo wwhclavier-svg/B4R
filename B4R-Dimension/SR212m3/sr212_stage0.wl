@@ -12,7 +12,7 @@ kin = {msq -> 1, s -> 3/2};
 pm = preferredMasters;   (* {j100, j101, j-1-11} *)
 rulesJ = rulesJ;
 
-coeff3[nu_List] := Module[{tgt = j[fam, Sequence @@ nu], pos, expr},
+coeff3[nu_List] := Module[{tgt = "j"[fam, Sequence @@ nu], pos, expr},
   pos = First[FirstPosition[pm, tgt, {0}]];
   If[pos > 0, Return[UnitVector[3, pos]]];
   If[!KeyExistsQ[rulesJ, tgt], Return[$Missing[nu]]];
@@ -55,7 +55,7 @@ resCore = testNu /@ coreTests;
 Do[Print["  ", r["nu"], ": ", r["status"]], {r, resCore}];
 (* 覆盖报告: 目标中伙伴全在 rulesJ 的个数 *)
 allT = Keys[rulesJ];
-coveredQ[nu0_] := AllTrue[uTerms[nu0], MemberQ[allT, j[fam, Sequence @@ #[[2]]]] &];
+coveredQ[nu0_] := AllTrue[uTerms[nu0], MemberQ[allT, "j"[fam, Sequence @@ #[[2]]]] &];
 covCnt = Count[(Rest[List @@ #] & /@ Select[allT, FreeQ[#, msq] &]), nu_ /; coveredQ[nu]];
 Print["\n[coverage] 伙伴全覆盖的目标数: ", covCnt, " / ",
   Length[Select[allT, FreeQ[#, msq] &]]];

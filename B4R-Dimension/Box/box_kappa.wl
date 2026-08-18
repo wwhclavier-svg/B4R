@@ -9,18 +9,18 @@ Get["oneloop_Box_drr.mx"];
 Get["box_rules.mx"];
 If[FileExistsQ["box_rules_drr.mx"],
   Get["box_rules_drr.mx"];
-  rulesFamsB = Select[DeleteDuplicates[Cases[rulesB, j[fn_String, ___] :> fn, Infinity]],
+  rulesFamsB = Select[DeleteDuplicates[Cases[rulesB, "j"[fn_String, ___] :> fn, Infinity]],
     StringMatchQ[#, "FIIBP" ~~ __] &];
-  remapB = {j[fn_String, inds__] /; MemberQ[rulesFamsB, fn] :> j[drrFam, inds]};
+  remapB = {"j"[fn_String, inds__] /; MemberQ[rulesFamsB, fn] :> "j"[drrFam, inds]};
   rulesA = Join[rulesA, Association[# -> (rulesB[#] /. remapB) & /@ Keys[rulesB]]]];
 
 CMd = CM /. normD;
 LMd = LM /. normD;
 n = Length[masters];
 drrFam = First[masters][[1]];
-rulesFams = Select[DeleteDuplicates[Cases[rulesA, j[fn_String, ___] :> fn, Infinity]],
+rulesFams = Select[DeleteDuplicates[Cases[rulesA, "j"[fn_String, ___] :> fn, Infinity]],
   StringMatchQ[#, "FIIBP" ~~ __] &];
-remap = {j[fn_String, inds__] /; MemberQ[rulesFams, fn] :> j[drrFam, inds]};
+remap = {"j"[fn_String, inds__] /; MemberQ[rulesFams, fn] :> "j"[drrFam, inds]};
 rulesA = Association[# -> (rulesA[#] /. remap) & /@ Keys[rulesA]];
 
 B1 = D[CMd, d];
@@ -29,7 +29,7 @@ Print["B = R'(d) (kappa^{-1} 系数矩阵),  A = R(0) (kappa^0 系数矩阵),  R
   Simplify[(CMd /. d -> 1/kappa) - (B1/kappa + A0)] === ConstantArray[0, {n, n}]];
 
 (* p(nu,m): c(nu)(1/kappa-2) 的 kappa^m 系数; 由多项式系数 c(nu,k) 构造 *)
-polyCoeffs[nu_] := Module[{t = j["BOX", Sequence @@ nu], cv, deg},
+polyCoeffs[nu_] := Module[{t = "j"["BOX", Sequence @@ nu], cv, deg},
   cv = coeffVec[t];
   deg = Max[Table[If[cv[[i]] === 0, 0, Exponent[cv[[i]], d]], {i, n}]];
   Table[If[cv[[i]] === 0, ConstantArray[0, deg + 1],
@@ -59,7 +59,7 @@ Print["    pL 来自 c(nu)(1/kappa-2), pR 来自 c(nu+e_a)(1/kappa);  s = -(dot+
 Print["=================================================================="];
 valid = Select[targetsAll,
   (With[{nu = Rest[List @@ #]}, AllTrue[Range[4], KeyExistsQ[rulesA,
-    j["BOX", Sequence @@ (nu + UnitVector[4, #])]] &]]) &];
+    "j"["BOX", Sequence @@ (nu + UnitVector[4, #])]] &]]) &];
 Print["可验证目标: ", Length[valid]];
 fails = 0; tests = 0;
 Do[t = valid[[k]];
@@ -111,7 +111,7 @@ fails2 = 0;
 Do[t = valid[[k]];
   nu = Rest[List @@ t];
   lhs = coeffVec[t];
-  rhs = Transpose[LMd] . (-Sum[nu[[a]] * (coeffVec[j["BOX", Sequence @@ (nu + UnitVector[4, a])]] /. d -> d + 2), {a, 4}]);
+  rhs = Transpose[LMd] . (-Sum[nu[[a]] * (coeffVec["j"["BOX", Sequence @@ (nu + UnitVector[4, a])]] /. d -> d + 2), {a, 4}]);
   If[Simplify[Map[Together, lhs - rhs, {1}]] =!= ConstantArray[0, n],
     fails2++; If[fails2 <= 5, Print["  失败: ", t]]],
   {k, Length[valid]}];

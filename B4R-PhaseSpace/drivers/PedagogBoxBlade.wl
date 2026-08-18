@@ -4,8 +4,8 @@
    3) eps -> (4-$d)/2, run bootstrap pipeline at d=4 and d=6
    4) BLReduce cross-check of concrete targets (pole structure vs bounds)
 *)
-Get["/home/ykm/work-knowledge/Projects/blade/Blade.wl"];
-Get["/home/ykm/work-knowledge/Projects/B4R/B4R-PhaseSpace/src/BootstrapPhaseSpace.wl"];
+Get["/root/blade/Blade.wl"];
+Get["/mnt/h/work/Projects/B4R/B4R-PhaseSpace/src/BootstrapPhaseSpace.wl"];
 Print["[setup] Blade + BootstrapPhaseSpace loaded"];
 
 pd = {k1^2, (k1 - p1)^2, (k1 - p1 - p2)^2, (k1 + p4)^2};

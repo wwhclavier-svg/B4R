@@ -68,10 +68,11 @@ laurent/kr/semi 缺 `R15.mx` 时程序报错并提示改用 clean 模式（FIDev
 - FIDev 语义：`R: M_i(d−2)=Σ R_ij(d) M_j(d)`（raising 降维）；`L: M_i(d+2)=Σ L_ij(d) M_j(d)`（lowering 升维）。
 - Tarasov lowering（Baikov 展开）与 raising 给出**同方向**对偶方程（高 dot 决定低 dot）；
   唯一可用的 lowering 形式 = raising + closure 重排
-  `c_ν(d) = Σ_α U_α kc_α(ν) c_{ν+α}(d+2)·L(d)`，递推沿 d→d+2 传播，须在奇异点由极点链截断。
+  `c_ν(d) = Σ_α U_α (ν)^α c_{ν+α}(d+2)·L(d)`，递推沿 d→d+2 传播，须在奇异点由极点链截断。
+  （$(ν)^α = ∏_a (ν_a)^{α_a}$，$\alpha_a∈\{0,1\}$ 时与 Theory.md 的 $(\nu+\alpha-1)_\alpha$ 一致）
 - **纯 lowering 递推不终止**（负 ISP 指标无限下降）——实证"只有 raising 或 lowering 都并不保证回到主积分"。
 - FIDev `TarasovShift` lowering 系数（纯运动学、无指标因子）与 raising（含 ∏n_i^{α_i}）不对称，
-  不能直接用于构造对偶方程逐项系数；**CMatrix 本身正确**（closure 通过），程序直接用 CMatrix。
+  不能直接用于构造对偶方程逐项系数；**DRRMatrix 本身正确**（closure 通过），程序直接用 DRRMatrix。
 
 ## 已知限制
 
@@ -85,7 +86,7 @@ laurent/kr/semi 缺 `R15.mx` 时程序报错并提示改用 clean 模式（FIDev
 ## 踩坑记录
 
 - **采样点必须避开伙伴积分的极点**（数值版不一致的根因）：对偶方程
-  `c_ν(d-2)·R(d) = Σ U_α kc c_{ν+α}(d)` 的 RHS 逐项数值化时，若采样点落在某伙伴
+  `c_ν(d-2)·R(d) = Σ U_α (ν)^α c_{ν+α}(d)` 的 RHS 逐项数值化时，若采样点落在某伙伴
   `ν+α` 的候选极点 `P(ν+α)` 上（如 corner 的 dot≥2 伙伴在 d=7,9,11… 有
   `Sset+2k` 平移极点），`numBackend[nuP, sd] = 1/0 → ∞` 污染整行方程，表现为
   系统无解（rank(A)=nv 但 rank([A|b])=nv+1）。符号版（半自举）无此问题——恒等式

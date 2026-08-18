@@ -2,29 +2,29 @@
 Get["Common.wl"];
 
 
-masters = {j[fam,1,0,1,0,0], j[fam,1,1,1,0,0], j[fam,0,1,0,1,1], j[fam,0,1,-1,1,1],
-  j[fam,1,0,1,0,1], j[fam,1,-1,1,-1,1], j[fam,1,1,1,1,0], j[fam,1,1,1,1,1]};
+masters = {"j"[fam,1,0,1,0,0], "j"[fam,1,1,1,0,0], "j"[fam,0,1,0,1,1], "j"[fam,0,1,-1,1,1],
+  "j"[fam,1,0,1,0,1], "j"[fam,1,-1,1,-1,1], "j"[fam,1,1,1,1,0], "j"[fam,1,1,1,1,1]};
 seeds = Rest /@ (List @@ # & /@ masters);
 top = Topology["SR212m3"];
-fields = FIDev`FIDRR`Private`ExtractDRRFields[top];
+fields = FIDev`Private`ExtractDRRFields[top];
 {pdlist, loopmom, extmom, spsRep} = fields;
 momCon = Cases[spsRep, (x_Symbol -> y_) /; FreeQ[{pdlist, loopmom, extmom}, x]];
 repl = Select[spsRep, !MemberQ[momCon, #] &];
-shift = FIDev`FIDRR`Private`TarasovShift[pdlist, loopmom, extmom, spsRep, Direction -> "Raising"];
+shift = FIDev`Private`TarasovShift[pdlist, loopmom, extmom, spsRep, Direction -> "Raising"];
 {prefactor, shiftRules} = shift;
 shiftRelations = Table[
   Module[{seedVec = seeds[[i]]},
-    Table[With[{coeff = rule[[1]] /. n[i_] :> seedVec[[i]], shiftVec = rule[[2]]},
-      {coeff, j[fam, Sequence @@ (seedVec + shiftVec)]}], {rule, shiftRules}]],
+    Table[With[{coeff = rule[[1]] /. "n"[i_] :> seedVec[[i]], shiftVec = rule[[2]]},
+      {coeff, "j"[fam, Sequence @@ (seedVec + shiftVec)]}], {rule, shiftRules}]],
   {i, Length[masters]}];
 allShifted = Union[Flatten[shiftRelations[[All, All, 2]]]];
-allShifted = FIDev`FIDRR`Private`LaportaSort[allShifted];
+allShifted = FIDev`Private`LaportaSort[allShifted];
 sectorZeroQ[idx_] := sectorZeroQ[idx] = Module[{sector = Flatten[Position[idx, _?Positive]]},
-  sector === {} || FIDev`FIRep`ZeroSectorQ[sector, pdlist, extmom, loopmom, spsRep]];
+  sector === {} || FIDev`ZeroSectorQ[sector, pdlist, extmom, loopmom, spsRep]];
 goodShifted = Select[allShifted, !sectorZeroQ[Rest[List @@ #]] &];
 bladeFamSym = Symbol["DRR" <> fam <> "B" <> IntegerString[
-  Hash[{pdlist, loopmom, extmom, repl, momCon, Table[1, 5], FIDev`FIDRR`Private`epsBlade}, "MD5"], 36]];
-Quiet[Blade`BLFamilyDefine[bladeFamSym, 4 - 2*FIDev`FIDRR`Private`epsBlade,
+  Hash[{pdlist, loopmom, extmom, repl, momCon, Table[1, 5], FIDev`Private`epsBlade}, "MD5"], 36]];
+Quiet[Blade`BLFamilyDefine[bladeFamSym, 4 - 2*FIDev`Private`epsBlade,
   pdlist, loopmom, extmom, momCon, repl, Table[1, 5], {}]];
 blMasters = Blade`BL[bladeFamSym, Rest[List @@ #]] & /@ masters;
 blTargets = Blade`BL[bladeFamSym, Rest[List @@ #]] & /@ goodShifted;

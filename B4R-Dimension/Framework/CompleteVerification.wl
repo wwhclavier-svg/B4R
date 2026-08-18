@@ -1,7 +1,7 @@
 (* CompleteVerification.wl — final run with Kira ISP fix integrated *)
 Off[General::shdw];
 testDir=DirectoryName[$InputFileName];
-$FIDevRoot=AbsoluteFileName[FileNameJoin[{testDir,"..","..","FIDev"}]];
+$FIDevRoot="/mnt/h/work/Projects/FIDev";
 Get[FileNameJoin[{$FIDevRoot,"FIDev.wl"}]];
 
 pass=0;fail=0;
@@ -19,7 +19,7 @@ SetTopology["Sun2LT",<|
     "Propagators"->{l1^2-m^2,l2^2-m^2,-m^2+(l1+l2-p1)^2},
     "MomCons"->{p2->-p1},"Replacements"->{p1^2->t},"Top"->{1,1,1}|>];
 top3=Topology["Sun2LT"];
-res3=KiraReduce[top3,{j["Sun2LT",1,1,1],j["Sun2LT",2,1,1],j["Sun2LT",1,1,0]},
+res3=KiraReduce[top3,{"j"["Sun2LT",1,1,1],"j"["Sun2LT",2,1,1],"j"["Sun2LT",1,1,0]},
     "RM"->2,"SM"->0,"IntegralFile"->"cv3a",
     "WorkingDir"->"/root/kira_projects/TestK-CV","Cache"->False,Verbose->False];
 check["2L sunrise (ISP 3→5 padding) KiraReduce OK",
@@ -36,7 +36,7 @@ topos={"bubEqual","triEqual","Box","VC111","SR212"};
 expected={{2,4},{2,4},{2,4},{2,3,4},{2,3,4}};
 Do[
     top=Topology[topos[[i]]];P=Length[PDList[top]];
-    ints=Table[j[topos[[i]],Sequence@@If[MemberQ[sec,k],1,0]&/@Range[P]],
+    ints=Table["j"[topos[[i]],Sequence@@If[MemberQ[sec,k],1,0]&/@Range[P]],
         {sec,Subsets[Range[P],{1,P}]}];
     cand=CandidateDimPoles[top,ints,$d,12];
     check["P covers "<>ToString[expected[[i]]]<>" in "<>topos[[i]],SubsetQ[cand,expected[[i]]]];
@@ -45,7 +45,7 @@ Do[
 (* ---- §1 + §7: bubEqual blind test ---- *)
 Print["\n--- §1 + §7: bubEqual ---\n"];
 top=Topology["bubEqual"];
-res=KiraReduce[top,{j["bubEqual",1,2],j["bubEqual",1,0],j["bubEqual",0,1],j["bubEqual",1,1]},
+res=KiraReduce[top,{"j"["bubEqual",1,2],"j"["bubEqual",1,0],"j"["bubEqual",0,1],"j"["bubEqual",1,1]},
     "RM"->2,"SM"->0,"IntegralFile"->"cv1b",Verbose->False];
 m=res["Masters"];nm=Length[m];
 trule=Select[res["Rules"],Rest[List@@#[[1]]]=={1,2}&,1][[1]];
@@ -62,7 +62,7 @@ check["Blind test: 6 held-out d",blindOK];
 (* ---- §1 + §7: VC111 blind test ---- *)
 Print["\n--- §1 + §7: VC111 ---\n"];
 top2=Topology["VC111"];
-res2=KiraReduce[top2,{j["VC111",2,1,1],j["VC111",1,1,1],j["VC111",1,0,0]},
+res2=KiraReduce[top2,{"j"["VC111",2,1,1],"j"["VC111",1,1,1],"j"["VC111",1,0,0]},
     "RM"->3,"SM"->0,"IntegralFile"->"cv2b",Verbose->False];
 m2=res2["Masters"];nm2=Length[m2];
 trule2=Select[res2["Rules"],Rest[List@@#[[1]]]=={2,1,1}&,1][[1]];
@@ -78,12 +78,12 @@ check["Blind test: 6 held-out d",blindOK2];
 
 (* ---- §3 + §5: DRR CMatrix + Laurent ---- *)
 Print["\n--- §3 + §5: DRR ---\n"];
-mDRR={j["bubEqual",1,1],j["bubEqual",1,0],j["bubEqual",0,1]};
+mDRR={"j"["bubEqual",1,1],"j"["bubEqual",1,0],"j"["bubEqual",0,1]};
 drr=DimensionalRecurrence[top,"bubEqual",mDRR,Rest[List@@#]&/@mDRR,
     Direction->"Lowering",Method->"Native"];
-check["DRR CMatrix exists",drr["CMatrix"]=!=$Failed];
-If[drr["CMatrix"]=!=$Failed,
-    pref=drr["Prefactor"];cmRaw=drr["CMatrix"];
+check["DRR CMatrix exists",drr["LoweringDRRMatrix"]=!=$Failed];
+If[drr["LoweringDRRMatrix"]=!=$Failed,
+    pref=drr["Prefactor"];cmRaw=drr["LoweringDRRMatrix"];
     detFn[dd_]:=Abs[Det[pref[dd]*(cmRaw/.d->dd/.{m1->1,s->1})//N]];
     check["DRR degeneracy at d=2",detFn[2]<10^-8];
     check["DRR degeneracy at d=4",detFn[4]<10^-8];

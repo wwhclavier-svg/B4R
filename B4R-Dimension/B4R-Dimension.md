@@ -408,7 +408,7 @@ analyticity；Bitoun–Bogner 等的 IBP D-模；Abramov–Bronstein 关于线�
    允许），但 rank≤3 未实现、rank≥5 才出现 $-2/3$（原"选择定则"实为 rank 阈值）。
    正确 $R_3$ 下 rank-5 残量 $\parallel \ker R_3(4/3)^T$ 已确认（`check_absorb2.wl`）。
    待解释：为何 $4/3$ 方向的激活要到 rank 5 才开启，及其与 $4/3$ 处
-   $\{M_1, M_5, M_6\}$ 间隐藏主积分关系（CMatrix nullspace）的联系。
+   $\{M_1, M_5, M_6\}$ 间隐藏主积分关系（DRRMatrix nullspace）的联系。
 5. **FIDev raising 单项式错位 bug ✓（2026-08-14 已修复）**：初判为
    `SymanzikMonomials`/`FPRepresentation` 对含 ISP 的族算错 $U$——
    **复核后修正**：$U$ 本身正确（与 $\det M$、AMFlow `EvaluateUF` 一致），
@@ -802,10 +802,10 @@ $$
 |---|------|---------|------|
 | §A.2.3 | 候选极点集 $\mathcal P$ 纯组合 | `CandidateDimPoles` 5 拓扑 9/9 系统检验 | ✓ |
 | §A.3 | ansatz 参数确为有限个 | bubEqual, VC111, Sun2LT 上 c_i 为 d 的有理函数 | ✓ |
-| §A.2.2 | DRR 提供维数移位约束 | TarasovShift → LoweringDRR → CMatrix 全程通 | ✓ |
+| §A.2.2 | DRR 提供维数移位约束 | TarasovShift → LoweringDRR → DRRMatrix 全程通 | ✓ |
 | §A.4.1 | 阶数匹配产生有效约束 | bubEqual: T 在 d=4 正则 → c_i 在 d=4 正则（Kira 独立确认） | ✓ |
 | §A.4.3 | 少量数值点 + 约束 → 预测未见 d | bubEqual 盲测试：d=5,9 采样 → 预测 d=4,6,8,12,20,50，误差 $<10^{-10}$ | ✓ |
-| - | "模的内禀性质" = DRR 导出的主积分 Laurent 约束 | CMatrix 在例外 d 退化 → nullspace 给出 M_i 间线性关系 | ✓ |
+| - | "模的内禀性质" = DRR 导出的主积分 Laurent 约束 | DRRMatrix 在例外 d 退化 → nullspace 给出 M_i 间线性关系 | ✓ |
 
 ### 待实现
 

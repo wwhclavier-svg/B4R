@@ -53,21 +53,21 @@ Print["### [B] tri0: det R3 / det L3, 高 dot 极点 {6,8,10} 检验 ###"];
 (* tri0 = FIDev 预注册家族 (TRI 拓扑, 质量 m1=m2=m3=0), 运动学 M1,M2,M3 *)
 topN = Topology["tri0", {M1 -> 1, M2 -> 2, M3 -> 0}];
 kin0 = {M1 -> 1, M2 -> 2, M3 -> 0, m1 -> 0, m2 -> 0, m3 -> 0};
-m3 = {j["tri0", 1, 1, 1], j["tri0", 1, 1, 0], j["tri0", 1, 0, 1]};
+m3 = {"j"["tri0", 1, 1, 1], "j"["tri0", 1, 1, 0], "j"["tri0", 1, 0, 1]};
 seeds3 = Rest /@ (List @@ # & /@ m3);
 t0 = AbsoluteTime[];
 drR = TimeConstrained[DimensionalRecurrence[Topology["tri0"], "tri0", m3, seeds3,
       Direction -> "Raising", Method -> "Blade"], 2400, $Aborted];
-If[drR === $Aborted || !AssociationQ[drR] || !KeyExistsQ[drR, "CMatrix"],
+If[drR === $Aborted || !AssociationQ[drR] || !KeyExistsQ[drR, "RaisingDRRMatrix"],
   Print["  tri0 raising FAILED"]; Quit[]];
-CM3 = drR["CMatrix"] /. normD;
+CM3 = drR["RaisingDRRMatrix"] /. normD;
 Print["  tri0 raising dims: ", Dimensions[CM3], "  (elapsed ", Round[AbsoluteTime[] - t0], " s)"];
 t0 = AbsoluteTime[];
 drL = TimeConstrained[DimensionalRecurrence[Topology["tri0"], "tri0", m3, seeds3,
       Direction -> "Lowering", Method -> "Blade"], 2400, $Aborted];
-If[drL === $Aborted || !AssociationQ[drL] || !KeyExistsQ[drL, "CMatrix"],
+If[drL === $Aborted || !AssociationQ[drL] || !KeyExistsQ[drL, "LoweringDRRMatrix"],
   Print["  tri0 lowering FAILED"]; Quit[]];
-LM3 = drL["CMatrix"] /. normD;
+LM3 = drL["LoweringDRRMatrix"] /. normD;
 Print["  tri0 lowering dims: ", Dimensions[LM3], "  (elapsed ", Round[AbsoluteTime[] - t0], " s)"];
 DumpSave["tri0_drr_v2.mx", {CM3, LM3, m3, drR, drL}];
 

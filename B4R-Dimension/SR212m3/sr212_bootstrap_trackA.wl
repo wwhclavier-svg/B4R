@@ -19,7 +19,7 @@ R3 = R3; dZeros = dZeros; rulesJ = rulesJ;
 If[!AssociationQ[rulesJ] || !MatrixQ[R3] || Length[R3] != 3,
   Print["[setup] stage0 data missing/bad"]; Quit[]];
 
-coeff3[nu_List] := Module[{tgt = j[fam, Sequence @@ nu], pos, expr},
+coeff3[nu_List] := Module[{tgt = "j"[fam, Sequence @@ nu], pos, expr},
   pos = First[FirstPosition[pm, tgt, {0}]];
   If[pos > 0, Return[UnitVector[3, pos]]];
   If[!KeyExistsQ[rulesJ, tgt], Return[$Missing[nu]]];

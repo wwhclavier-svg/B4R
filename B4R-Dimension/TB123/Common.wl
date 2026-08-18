@@ -3,7 +3,7 @@ Get["../Common/B4RCommon.wl"];
 normD = {x_Symbol /; SymbolName[x] === "d" || SymbolName[x] === "$d" :> d};
 kinNum = {s -> 3, s1 -> 2, s2 -> 4};
 fam = "TB123";
-jT = j[fam, Sequence @@ #] &;
+jT = "j"[fam, Sequence @@ #] &;
 depth[nu_] := Max[Total[Max[#, 0] & /@ nu], 1];
 rulesF[nu_] := First[Select[rules, Rest[List @@ #[[1]]] === nu &]][[2]];
 coeffVec[nu_] := Table[Coefficient[rulesF[nu], effR[[i]]], {i, Length[effR]}];

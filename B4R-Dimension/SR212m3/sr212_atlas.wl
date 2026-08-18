@@ -96,7 +96,7 @@ Print["[5] 约化系数示例 (Laurent 主部之和)"];
 Print["================================================================"];
 Get["sr212_3m_highrank.mx"];   (* {rulesA, masters, targets, effM} *)
 rulesA2 = rulesA;
-c8[nu_List] := Module[{tgt = j[fam, Sequence @@ nu], pos, expr},
+c8[nu_List] := Module[{tgt = "j"[fam, Sequence @@ nu], pos, expr},
   pos = First[FirstPosition[masters, tgt, {0}]];
   If[pos > 0, Return[UnitVector[8, pos]]];
   expr = rulesA2[tgt];

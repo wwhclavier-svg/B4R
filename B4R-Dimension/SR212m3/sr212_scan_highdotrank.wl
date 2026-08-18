@@ -5,8 +5,8 @@ Get["Common.wl"];
 
 
 
-masters = {j[fam,1,0,1,0,0], j[fam,1,1,1,0,0], j[fam,0,1,0,1,1], j[fam,0,1,-1,1,1],
-  j[fam,1,0,1,0,1], j[fam,1,-1,1,-1,1], j[fam,1,1,1,1,0], j[fam,1,1,1,1,1]};
+masters = {"j"[fam,1,0,1,0,0], "j"[fam,1,1,1,0,0], "j"[fam,0,1,0,1,1], "j"[fam,0,1,-1,1,1],
+  "j"[fam,1,0,1,0,1], "j"[fam,1,-1,1,-1,1], "j"[fam,1,1,1,1,0], "j"[fam,1,1,1,1,1]};
 
 
 
@@ -14,14 +14,14 @@ masters = {j[fam,1,0,1,0,0], j[fam,1,1,1,0,0], j[fam,0,1,0,1,1], j[fam,0,1,-1,1,
 targets = {};
 (* dot=3: (n1-1)+(n3-1)+(n5-1)=3 *)
 Do[
-  Do[AppendTo[targets, j[fam, 4, -a, 1, -(r - a), 1]], {a, 0, r}];
-  Do[AppendTo[targets, j[fam, 3, -a, 2, -(r - a), 1]], {a, 0, r}];
-  Do[AppendTo[targets, j[fam, 2, -a, 2, -(r - a), 2]], {a, 0, r}],
+  Do[AppendTo[targets, "j"[fam, 4, -a, 1, -(r - a), 1]], {a, 0, r}];
+  Do[AppendTo[targets, "j"[fam, 3, -a, 2, -(r - a), 1]], {a, 0, r}];
+  Do[AppendTo[targets, "j"[fam, 2, -a, 2, -(r - a), 2]], {a, 0, r}],
   {r, 3, 6}];
 (* dot=4 *)
 Do[
-  Do[AppendTo[targets, j[fam, 5, -a, 1, -(r - a), 1]], {a, 0, r}];
-  Do[AppendTo[targets, j[fam, 3, -a, 2, -(r - a), 2]], {a, 0, r}],
+  Do[AppendTo[targets, "j"[fam, 5, -a, 1, -(r - a), 1]], {a, 0, r}];
+  Do[AppendTo[targets, "j"[fam, 3, -a, 2, -(r - a), 2]], {a, 0, r}],
   {r, 3, 5}];
 targets = DeleteDuplicates[targets];
 Print["Targets: ", Length[targets]];

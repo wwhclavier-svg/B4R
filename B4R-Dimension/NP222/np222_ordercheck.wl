@@ -5,12 +5,12 @@ Get["Common.wl"];
 top = Topology["NP222", kin];
 
 
-res = TimeConstrained[BladeReduce[top, j[fam, Sequence @@ #] & /@ corners, "Numeric" -> kin], 1800, $Aborted];
+res = TimeConstrained[BladeReduce[top, "j"[fam, Sequence @@ #] & /@ corners, "Numeric" -> kin], 1800, $Aborted];
 masters = res["Masters"];
 seeds = Rest /@ (List @@ # & /@ masters);
 drR = TimeConstrained[DimensionalRecurrence[top, fam, masters, seeds, Direction -> "Raising", Method -> "Blade"], 7200, $Aborted];
 If[drR === $Aborted || !AssociationQ[drR], Print["raising FAILED"]; Quit[]];
-CM = drR["CMatrix"]; effM = drR["BladeMasters"];
+CM = drR["RaisingDRRMatrix"]; effM = drR["BladeMasters"];
 Print["dims: ", Dimensions[CM], "  effM: ", Length[effM]];
 (* 保存 checkpoint *)
 DumpSave["np222_drr_raising_v5.mx", {CM, masters, effM, drR}];
@@ -20,7 +20,7 @@ Print["saved v5"];
 
 ai = drR["AllShiftedIntegrals"];
 coeffM = drR["CoefficientMatrix"];
-epsR = {FIDev`FIDRR`Private`epsBlade -> (4 - d)/2};
+epsR = {FIDev`Private`epsBlade -> (4 - d)/2};
 val[a_, j_] := N[coeffM[[a, j]] /. kin /. epsR /. d -> 5];
 bad = {};
 good = 0;

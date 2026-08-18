@@ -20,7 +20,7 @@
   Deps: FIDev (FIDRR Blade backend), Blade; DimBootstrap.wl (CandidateDimPoles)
 *)
 Off[General::shdw];
-$FIDevRoot = AbsoluteFileName[FileNameJoin[{DirectoryName[$InputFileName], "..", "..", "FIDev"}]];
+$FIDevRoot = "/mnt/h/work/Projects/FIDev";
 Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
 Get[FileNameJoin[{DirectoryName[$InputFileName], "DimBootstrap.wl"}]];
 
@@ -30,7 +30,7 @@ ck[t_, c_] := If[TrueQ[c], pass++; Print["  PASS: ", t], fail++; Print["  FAIL: 
 (* denominator zeros of CMatrix elements (recurrence singularities),
    numerator zeros (reduction-coefficient zeros).
    NOTE: BladeDRR returns CMatrix in terms of the fully-qualified symbol
-   FIDev`FIDRR`Private`d; normalize any symbol named "d" to the global d. *)
+   "d"; normalize any symbol named "d" to the global d. *)
 normD[expr_] := expr /. x_Symbol /; SymbolName[x] === "d" :> d;
 
 DRRPoleData[cm_] := Module[{cmN, nums, dens, nz, dz},
@@ -49,9 +49,9 @@ analyze[top_, fam_, masters_, seeds_, poleInts_, dMax_] := Module[
   Print["\n========== ", fam, " =========="];
   Print["  masters: ", masters];
   dr = DimensionalRecurrence[top, fam, masters, seeds, Method -> "Blade"];
-  If[!AssociationQ[dr] || !KeyExistsQ[dr, "CMatrix"],
+  If[!AssociationQ[dr] || !KeyExistsQ[dr, "LoweringDRRMatrix"],
     Print["  !! DimensionalRecurrence[Blade] failed -- cannot verify."]; Return[$Failed]];
-  cm = dr["CMatrix"];
+  cm = dr["LoweringDRRMatrix"];
   Print["  CMatrix dims: ", Dimensions[cm]];
   Print["  CMatrix (normalized d) = "];
   Do[Print["    ", Together[normD[cm[[i]]]]], {i, Length[cm]}];
@@ -97,15 +97,15 @@ analyze[top_, fam_, masters_, seeds_, poleInts_, dMax_] := Module[
 
 (* ===== bubEqual: 1L bubble m1=m2=1, s=1 ===== *)
 topB = Topology["bubEqual", {m1 -> 1, s -> 1}];
-analyze[topB, "bubEqual", {j["bubEqual", 1, 1], j["bubEqual", 1, 0]},
-  {{1, 1}, {1, 0}}, {j["bubEqual", 1, 1], j["bubEqual", 1, 0], j["bubEqual", 1, 2]}, 6];
+analyze[topB, "bubEqual", {"j"["bubEqual", 1, 1], "j"["bubEqual", 1, 0]},
+  {{1, 1}, {1, 0}}, {"j"["bubEqual", 1, 1], "j"["bubEqual", 1, 0], "j"["bubEqual", 1, 2]}, 6];
 
 (* ===== VC111: 2L vacuum sunrise (unequal masses m = 1,2,3) ===== *)
 topV = Topology["VC111", {m1 -> 1, m2 -> 2, m3 -> 3}];
-analyze[topV, "VC111", {j["VC111", 1, 1, 1], j["VC111", 1, 1, 0],
-   j["VC111", 1, 0, 1], j["VC111", 0, 1, 1]},
+analyze[topV, "VC111", {"j"["VC111", 1, 1, 1], "j"["VC111", 1, 1, 0],
+   "j"["VC111", 1, 0, 1], "j"["VC111", 0, 1, 1]},
   {{1, 1, 1}, {1, 1, 0}, {1, 0, 1}, {0, 1, 1}},
-  {j["VC111", 1, 1, 1], j["VC111", 1, 1, 0], j["VC111", 1, 0, 1], j["VC111", 0, 1, 1]}, 6];
+  {"j"["VC111", 1, 1, 1], "j"["VC111", 1, 1, 0], "j"["VC111", 1, 0, 1], "j"["VC111", 0, 1, 1]}, 6];
 
 (* ===== tri0: massless triangle, degenerate kinematics s3=0 ((p1+p2)^2 = 0) =====
    TRI family: propagators {l^2, (l+p1)^2, (l+p1+p2)^2}, Replacements
@@ -114,9 +114,9 @@ analyze[topV, "VC111", {j["VC111", 1, 1, 1], j["VC111", 1, 1, 0],
    PhaseSpace track found: with msq=0, s3=0 the tadpole and the (p1+p2)^2=0-leg
    bubble are scaleless; top triangle reducible, 2-master basis. *)
 topT = Topology["tri0", {M1 -> 1, M2 -> 1, M3 -> 0}];
-analyze[topT, "tri0deg", {j["tri0", 1, 1, 1], j["tri0", 1, 1, 0], j["tri0", 1, 0, 1]},
+analyze[topT, "tri0deg", {"j"["tri0", 1, 1, 1], "j"["tri0", 1, 1, 0], "j"["tri0", 1, 0, 1]},
   {{1, 1, 1}, {1, 1, 0}, {1, 0, 1}},
-  {j["tri0", 1, 1, 1], j["tri0", 1, 1, 0], j["tri0", 1, 0, 1], j["tri0", 1, 2, 1]}, 6];
+  {"j"["tri0", 1, 1, 1], "j"["tri0", 1, 1, 0], "j"["tri0", 1, 0, 1], "j"["tri0", 1, 2, 1]}, 6];
 
 Print["\n===== summary: ", pass, " PASS, ", fail, " FAIL ====="];
 If[fail > 0, Exit[1], Exit[0]];

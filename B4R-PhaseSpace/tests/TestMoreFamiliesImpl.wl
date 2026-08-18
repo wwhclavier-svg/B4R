@@ -9,7 +9,7 @@ SymbolicReduce[ibpEqs_List, targets_List, masters_List] := Module[{
     mat, rhs, rref, nr, pivots, pivotsDesc,
     exprMap, pivotCol, k, expr, subExpr
 },
-    nonMasters = Complement[Union[Cases[ibpEqs, _j, Infinity], targets], masters];
+    nonMasters = Complement[Union[Cases[ibpEqs, "j"[___], Infinity], targets], masters];
     allInts = Join[nonMasters, masters];
     nn = Length[nonMasters]; nm = Length[masters]; ntotal = nn + nm;
     If[nn == 0, Return[Table[t -> t, {t, targets}]]];
@@ -81,9 +81,9 @@ NonNegIntQ[x_] := IntegerQ[x] && x >= 0;
 TrueDerBubble[integral_, var_, m1sq_, m2sq_] := Module[{f, idx},
     f = integral[[1]]; idx = Rest[List @@ integral];
     Expand[idx[[2]]/(2 var) (
-        j[f, Sequence @@ (idx + {-1, 1})] -
-        j[f, Sequence @@ idx] +
-        (m1sq - m2sq - var) j[f, Sequence @@ (idx + {0, 1})]
+        "j"[f, Sequence @@ (idx + {-1, 1})] -
+        "j"[f, Sequence @@ idx] +
+        (m1sq - m2sq - var) "j"[f, Sequence @@ (idx + {0, 1})]
     )]
 ];
 
@@ -91,9 +91,9 @@ TrueDerBubble[integral_, var_, m1sq_, m2sq_] := Module[{f, idx},
 TrueDerTri[integral_, var_] := Module[{f, idx},
     f = integral[[1]]; idx = Rest[List @@ integral];
     Expand[idx[[2]]/(2 var) (
-        j[f, Sequence @@ (idx + {-1, 1, 0})] -
-        j[f, Sequence @@ idx] -
-        var j[f, Sequence @@ (idx + {0, 1, 0})]
+        "j"[f, Sequence @@ (idx + {-1, 1, 0})] -
+        "j"[f, Sequence @@ idx] -
+        var "j"[f, Sequence @@ (idx + {0, 1, 0})]
     )]
 ];
 
@@ -126,7 +126,7 @@ AnalyzeFamily[fam_String, top_, var_Symbol, targetsAll_List, dVals_List,
     ibp = UnwrapIBP[ibp];
     If[ibpRules =!= {}, ibp = ibp /. ibpRules;
         Print["[ibp] symmetrization rules applied: ", ibpRules]];
-    allF = LaportaSort@Union@Cases[ibp, _j, Infinity];
+    allF = LaportaSort@Union@Cases[ibp, "j"[___], Infinity];
     Print["[ibp] ", Length[ibp], " equations, ", Length[allF], " distinct integrals"];
 
     (* ---- Step 0b: masters (有限域计数 + canonical 基) ---- *)
@@ -142,8 +142,8 @@ AnalyzeFamily[fam_String, top_, var_Symbol, targetsAll_List, dVals_List,
        将 targets/配置基重写到实际族名 *)
     If[Length[mastersAll] > 0,
         famName = mastersAll[[1, 1]];
-        targetsAll = targetsAll /. j[_, ii__] :> j[famName, ii];
-        If[ListQ[basisCfg], basisCfg = basisCfg /. j[_, ii__] :> j[famName, ii]];
+        targetsAll = targetsAll /. "j"[_, ii__] :> "j"[famName, ii];
+        If[ListQ[basisCfg], basisCfg = basisCfg /. "j"[_, ii__] :> "j"[famName, ii]];
     ];
 
     (* 导数算子: naive (FIDev 朴素公式, 非物理 d/ds) vs true (p·∂_p/(2s)) *)
@@ -167,7 +167,7 @@ AnalyzeFamily[fam_String, top_, var_Symbol, targetsAll_List, dVals_List,
                 Pick[basis, derivAll, 0]]];
         assembled = <||>;
         Do[
-            sh = Union@Cases[derivAll[[ii]], _j, Infinity];
+            sh = Union@Cases[derivAll[[ii]], "j"[___], Infinity];
             rr = TimeConstrained[SymbolicReduce[ibp, sh, basis], 300, $Aborted];
             If[rr === $Aborted,
                 Print["[warn] SymbolicReduce timeout at basis element ", basis[[ii]],
@@ -179,7 +179,7 @@ AnalyzeFamily[fam_String, top_, var_Symbol, targetsAll_List, dVals_List,
             ibp = ibp /. $d -> dVals[[-1]];
             Do[
                 dv = derivAll[[ii]] /. $d -> dVals[[-1]];
-                sh = Union@Cases[dv, _j, Infinity];
+                sh = Union@Cases[dv, "j"[___], Infinity];
                 rr = SymbolicReduce[ibp, sh, basis];
                 assembled[basis[[ii]]] = Expand[(dv /. rr) /. ibpRules];
             , {ii, Length[basis]}];
@@ -202,7 +202,7 @@ AnalyzeFamily[fam_String, top_, var_Symbol, targetsAll_List, dVals_List,
                 iter++;
                 m = First[pending]; pending = Rest[pending];
                 dv = derFun[m];
-                sh = Union@Cases[dv, _j, Infinity];
+                sh = Union@Cases[dv, "j"[___], Infinity];
                 rr = TimeConstrained[SymbolicReduce[ibp, sh, mastersAll], 300, $Aborted];
                 If[rr === $Aborted,
                     Print["[warn] SymbolicReduce timeout at master ", m,
@@ -210,7 +210,7 @@ AnalyzeFamily[fam_String, top_, var_Symbol, targetsAll_List, dVals_List,
                     symbolicOK = False; Break[]];
                 expr = Expand[(dv /. rr) /. ibpRules];
                 assembled[m] = expr;
-                newMs = Intersection[Union@Cases[expr, _j, Infinity], mastersAll];
+                newMs = Intersection[Union@Cases[expr, "j"[___], Infinity], mastersAll];
                 Do[If[!MemberQ[basis, nm] && !KeyExistsQ[assembled, nm],
                     AppendTo[basis, nm]; AppendTo[pending, nm]], {nm, newMs}];
                 basis = LaportaSort[basis];
@@ -226,11 +226,11 @@ AnalyzeFamily[fam_String, top_, var_Symbol, targetsAll_List, dVals_List,
                     iter++;
                     m = First[pending]; pending = Rest[pending];
                     dv = derFun[m] /. $d -> dVals[[-1]];
-                    sh = Union@Cases[dv, _j, Infinity];
+                    sh = Union@Cases[dv, "j"[___], Infinity];
                     rr = SymbolicReduce[ibp, sh, mastersAll];
                     expr = Expand[(dv /. rr) /. ibpRules];
                     assembled[m] = expr;
-                    newMs = Intersection[Union@Cases[expr, _j, Infinity], mastersAll];
+                    newMs = Intersection[Union@Cases[expr, "j"[___], Infinity], mastersAll];
                     Do[If[!MemberQ[basis, nm] && !KeyExistsQ[assembled, nm],
                         AppendTo[basis, nm]; AppendTo[pending, nm]], {nm, newMs}];
                     basis = LaportaSort[basis];
@@ -376,7 +376,7 @@ AnalyzeAtD[fam_, A_, basis_, ibp_, mastersAll_, targetsAll_, var_, dVal_,
     (* ---- IBP 交叉验证 ---- *)
     Print["--- IBP cross-check at d=", dVal, " ---"];
     targets = Select[targetsAll,
-        MemberQ[Union@Cases[ibp, _j, Infinity], #] && !MemberQ[basis, #] &];
+        MemberQ[Union@Cases[ibp, "j"[___], Infinity], #] && !MemberQ[basis, #] &];
     targets = Take[targets, UpTo[4]];
     If[targets === {}, Print["  (no non-master targets available)"]; Return[]];
 
@@ -385,7 +385,7 @@ AnalyzeAtD[fam_, A_, basis_, ibp_, mastersAll_, targetsAll_, var_, dVal_,
 
     Do[
         Module[{expr0 = t /. redT, leaks, ctab = <||>},
-            leaks = Complement[Union@Cases[expr0, _j, Infinity], basis];
+            leaks = Complement[Union@Cases[expr0, "j"[___], Infinity], basis];
             If[leaks =!= {},
                 Print["  target ", t, ": NOT covered by seed depth (leaks ", leaks,
                     ") — skip"]; Continue[]];
@@ -446,46 +446,46 @@ AnalyzeAtD[fam_, A_, basis_, ibp_, mastersAll_, targetsAll_, var_, dVal_,
 (* ============================================================ *)
 (* 族配置与主循环                                                  *)
 (* ============================================================ *)
-famIndex[f_String] := j[f, ##] &;
+famIndex[f_String] := "j"[f, ##] &;
 
 configs = <|
     "bub1" -> <|
         "top" -> Topology["bub1", {m -> 1}],
         "var" -> s, "depth" -> 3,
-        "basis" -> {j["bub1", 1, 1], j["bub1", 1, 2]},
-        "targets" -> {j["bub1", 2, 1], j["bub1", 1, 3], j["bub1", 2, 2], j["bub1", 3, 1]},
+        "basis" -> {"j"["bub1", 1, 1], "j"["bub1", 1, 2]},
+        "targets" -> {"j"["bub1", 2, 1], "j"["bub1", 1, 3], "j"["bub1", 2, 2], "j"["bub1", 3, 1]},
         "dvals" -> {4, 6}|>,
     "bub10" -> <|
         "top" -> Topology["bub10", {msq -> 1}],
         "var" -> s, "depth" -> 3,
         "derivMode" -> "true", "masses" -> {1, 0},
         (* D2 无质量: j[0, n≥1] 是无质量蝌蚪, 维数正规化下为 0 *)
-        "ibpRules" -> {HoldPattern[j[f_, 0, n_ /; n >= 1]] :> 0},
+        "ibpRules" -> {HoldPattern["j"[f_, 0, n_ /; n >= 1]] :> 0},
         (* s=1 = (m1+m2)² 阈值: d=6 主积分基解析 (D-module spurious) 但为
            族 Landau 奇点 — Joint 情形, 齐次界不适用 *)
         "landau" -> {1},
-        "basis" -> {j["bub10", 1, 1], j["bub10", 1, 2]},
-        "targets" -> {j["bub10", 2, 1], j["bub10", 1, 3], j["bub10", 2, 2], j["bub10", 3, 1]},
+        "basis" -> {"j"["bub10", 1, 1], "j"["bub10", 1, 2]},
+        "targets" -> {"j"["bub10", 2, 1], "j"["bub10", 1, 3], "j"["bub10", 2, 2], "j"["bub10", 3, 1]},
         "dvals" -> {4, 6}|>,
     "bub11" -> <|
         "top" -> Topology["bub11", {msq -> 1}],
         "var" -> s, "depth" -> 4,
-        "ibpRules" -> {HoldPattern[j[f_, 0, 1]] :> j[f, 1, 0]},
+        "ibpRules" -> {HoldPattern["j"[f_, 0, 1]] :> "j"[f, 1, 0]},
         "derivMode" -> "true", "masses" -> {1, 1},
-        "basis" -> {j["bub11", 1, 1], j["bub11", 1, 2]},
-        "targets" -> {j["bub11", 2, 1], j["bub11", 1, 3], j["bub11", 2, 2], j["bub11", 3, 1]},
+        "basis" -> {"j"["bub11", 1, 1], "j"["bub11", 1, 2]},
+        "targets" -> {"j"["bub11", 2, 1], "j"["bub11", 1, 3], "j"["bub11", 2, 2], "j"["bub11", 3, 1]},
         "dvals" -> {4, 6}|>,
     "Tri" -> <|
         "top" -> Topology["Tri", {msq -> 0, s2 -> 8, s3 -> 0}],
         "var" -> s1, "depth" -> 4,
-        "basis" -> {j["Tri", 1, 1, 0], j["Tri", 1, 0, 1], j["Tri", 1, 1, 1]},
-        "targets" -> {j["Tri", 1, 1, 2], j["Tri", 1, 2, 1], j["Tri", 2, 1, 1], j["Tri", 1, 1, 3]},
+        "basis" -> {"j"["Tri", 1, 1, 0], "j"["Tri", 1, 0, 1], "j"["Tri", 1, 1, 1]},
+        "targets" -> {"j"["Tri", 1, 1, 2], "j"["Tri", 1, 2, 1], "j"["Tri", 2, 1, 1], "j"["Tri", 1, 1, 3]},
         "dvals" -> {4}|>,
     "bub00" -> <|
         "top" -> Topology["bub00"],
         "var" -> s, "depth" -> 2,
-        "basis" -> {j["bub00", 1, 1]},
-        "targets" -> {j["bub00", 1, 2], j["bub00", 1, 3], j["bub00", 2, 1]},
+        "basis" -> {"j"["bub00", 1, 1]},
+        "targets" -> {"j"["bub00", 1, 2], "j"["bub00", 1, 3], "j"["bub00", 2, 1]},
         "dvals" -> {4, 6}|>
 |>;
 

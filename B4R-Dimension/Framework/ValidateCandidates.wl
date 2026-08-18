@@ -1,6 +1,6 @@
 (* ValidateCandidates.wl — inline all DimBootstrap functions (proven to work in Proto9b/ValidateDim2) *)
 testDir = DirectoryName[$InputFileName];
-$FIDevRoot = AbsoluteFileName[FileNameJoin[{testDir, "..", "..", "FIDev"}]];
+$FIDevRoot = "/mnt/h/work/Projects/FIDev";
 Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
 
 (* ====== INLINED DimBootstrap core functions (validated 7/7) ====== *)
@@ -10,7 +10,7 @@ SymbolicReduceD[ibpEqs_List, targets_List, masters_List] := Module[{
     atom, atomToInt, intToAtom, ibpAtom,
     mat, rhs, rref, nr, pivots, pivotsDesc,
     exprMap, pivotCol, k, expr, subExpr
-}, nonMasters = Complement[Union[Cases[ibpEqs, _j, Infinity], targets], masters];
+}, nonMasters = Complement[Union[Cases[ibpEqs, "j"[___], Infinity], targets], masters];
     allInts = Join[nonMasters, masters];
     nn=Length[nonMasters]; nm=Length[masters]; ntotal=nn+nm;
     If[nn==0, Return[Table[t->t, {t, targets}]]];
@@ -64,11 +64,11 @@ CandidateDimPoles[top_, ints_List, dvar_Symbol, dMax_] := Module[{
 
 SectorBaseIntegrals[top_, ibpEqs_List] := Module[{
     pdList=PDList[top], allInts, fam, P, secs, idx
-}, allInts=Union[Cases[ibpEqs,_j,Infinity]];
+}, allInts=Union[Cases[ibpEqs,"j"[___],Infinity]];
     fam=allInts[[1,1]]; P=Length[pdList];
     idx[x_]:=Rest[List@@x];
     secs=DeleteDuplicates[With[{ii=idx[#]},Select[Range[P],ii[[#]]>0&]]&/@allInts];
-    Sort[Table[j[fam,Sequence@@Table[If[MemberQ[s,k],1,0],{k,P}]],{s,secs}]]];
+    Sort[Table["j"[fam,Sequence@@Table[If[MemberQ[s,k],1,0],{k,P}]],{s,secs}]]];
 
 (* ==================== TESTS ==================== *)
 pass = 0; fail = 0;
@@ -79,9 +79,9 @@ Print["=== T1: triEqual ==="];
 top = Topology["triEqual"];
 Print["  PD: ", PDList[top], " L=", Length[LoopMom[top]]];
 
-ints = {j["triEqual",1,0,0], j["triEqual",0,1,0], j["triEqual",0,0,1],
-        j["triEqual",1,1,0], j["triEqual",1,0,1], j["triEqual",0,1,1],
-        j["triEqual",1,1,1], j["triEqual",2,0,0], j["triEqual",0,2,0], j["triEqual",0,0,2]};
+ints = {"j"["triEqual",1,0,0], "j"["triEqual",0,1,0], "j"["triEqual",0,0,1],
+        "j"["triEqual",1,1,0], "j"["triEqual",1,0,1], "j"["triEqual",0,1,1],
+        "j"["triEqual",1,1,1], "j"["triEqual",2,0,0], "j"["triEqual",0,2,0], "j"["triEqual",0,0,2]};
 c = CandidateDimPoles[top, ints, $d, 12];
 Print["  Candidates: ", c];
 check["triEqual: d=2", MemberQ[c,2]];
@@ -96,11 +96,11 @@ Print["  Subgraph LS:"];
 Do[ls=LoopCountSubset[sub, PDList[top], LoopMom[top]];
     If[ls>=1,Print["    sub ",sub,": L_S=",ls]], {sub,Subsets[Range[4],{2,4}]}];
 
-ints = {j["BOX",1,0,0,0], j["BOX",0,1,0,0], j["BOX",0,0,1,0], j["BOX",0,0,0,1],
-        j["BOX",1,1,0,0], j["BOX",1,0,1,0], j["BOX",1,0,0,1], j["BOX",0,1,1,0],
-        j["BOX",0,1,0,1], j["BOX",0,0,1,1], j["BOX",1,1,1,0], j["BOX",1,1,0,1],
-        j["BOX",1,0,1,1], j["BOX",0,1,1,1], j["BOX",1,1,1,1],
-        j["BOX",2,0,0,0], j["BOX",0,2,0,0], j["BOX",0,0,2,0], j["BOX",0,0,0,2]};
+ints = {"j"["BOX",1,0,0,0], "j"["BOX",0,1,0,0], "j"["BOX",0,0,1,0], "j"["BOX",0,0,0,1],
+        "j"["BOX",1,1,0,0], "j"["BOX",1,0,1,0], "j"["BOX",1,0,0,1], "j"["BOX",0,1,1,0],
+        "j"["BOX",0,1,0,1], "j"["BOX",0,0,1,1], "j"["BOX",1,1,1,0], "j"["BOX",1,1,0,1],
+        "j"["BOX",1,0,1,1], "j"["BOX",0,1,1,1], "j"["BOX",1,1,1,1],
+        "j"["BOX",2,0,0,0], "j"["BOX",0,2,0,0], "j"["BOX",0,0,2,0], "j"["BOX",0,0,0,2]};
 c = CandidateDimPoles[top, ints, $d, 12];
 Print["  Candidates: ", c];
 check["Box: d=2", MemberQ[c,2]];
@@ -117,15 +117,15 @@ Do[ls=LoopCountSubset[sub, PDList[top], LoopMom[top]];
 
 (* SR212 has 5 props; build sector integrals accordingly *)
 ints = {
-    j["SR212",1,0,0,0,0], j["SR212",0,1,0,0,0], j["SR212",0,0,1,0,0],
-    j["SR212",0,0,0,1,0], j["SR212",0,0,0,0,1],
-    j["SR212",1,1,0,0,0], j["SR212",1,0,1,0,0], j["SR212",1,0,0,1,0],
-    j["SR212",1,0,0,0,1], j["SR212",0,1,1,0,0], j["SR212",0,1,0,1,0],
-    j["SR212",0,1,0,0,1], j["SR212",0,0,1,1,0], j["SR212",0,0,1,0,1],
-    j["SR212",0,0,0,1,1],
-    j["SR212",1,1,1,0,0], j["SR212",1,1,0,1,0], j["SR212",1,1,0,0,1],
-    j["SR212",1,1,1,1,1],
-    j["SR212",2,0,0,0,0], j["SR212",0,2,0,0,0], j["SR212",0,0,2,0,0]
+    "j"["SR212",1,0,0,0,0], "j"["SR212",0,1,0,0,0], "j"["SR212",0,0,1,0,0],
+    "j"["SR212",0,0,0,1,0], "j"["SR212",0,0,0,0,1],
+    "j"["SR212",1,1,0,0,0], "j"["SR212",1,0,1,0,0], "j"["SR212",1,0,0,1,0],
+    "j"["SR212",1,0,0,0,1], "j"["SR212",0,1,1,0,0], "j"["SR212",0,1,0,1,0],
+    "j"["SR212",0,1,0,0,1], "j"["SR212",0,0,1,1,0], "j"["SR212",0,0,1,0,1],
+    "j"["SR212",0,0,0,1,1],
+    "j"["SR212",1,1,1,0,0], "j"["SR212",1,1,0,1,0], "j"["SR212",1,1,0,0,1],
+    "j"["SR212",1,1,1,1,1],
+    "j"["SR212",2,0,0,0,0], "j"["SR212",0,2,0,0,0], "j"["SR212",0,0,2,0,0]
 };
 c = CandidateDimPoles[top, ints, $d, 12];
 Print["  Candidates: ", c];

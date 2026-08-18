@@ -3,19 +3,19 @@ Get["Common.wl"];
 
 
 
-cleanName[m_j] := j["SR212m3", Sequence @@ Drop[List @@ m, 1]];
+cleanName[m_ /; Head[m] === "j"] := "j"["SR212m3", Sequence @@ Drop[List @@ m, 1]];
 dvar = $d;
 
 targets = {
-  j["SR212m3", 1, -3, 1, 0, 1],
-  j["SR212m3", 1, -2, 1, -1, 1],
-  j["SR212m3", 2, -1, 1, 0, 1],
-  j["SR212m3", 3, -1, 1, 0, 1]
+  "j"["SR212m3", 1, -3, 1, 0, 1],
+  "j"["SR212m3", 1, -2, 1, -1, 1],
+  "j"["SR212m3", 2, -1, 1, 0, 1],
+  "j"["SR212m3", 3, -1, 1, 0, 1]
 };
 preferredMasters = {
-  j["SR212m3", 1, 0, 1, 0, 0],
-  j["SR212m3", 1, 0, 1, 0, 1],
-  j["SR212m3", 1, -1, 1, -1, 1]
+  "j"["SR212m3", 1, 0, 1, 0, 0],
+  "j"["SR212m3", 1, 0, 1, 0, 1],
+  "j"["SR212m3", 1, -1, 1, -1, 1]
 };
 
 numRoots[poly_, var_] := Module[{fl, roots, fac, sol, root},

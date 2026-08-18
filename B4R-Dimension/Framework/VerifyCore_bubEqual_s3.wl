@@ -3,7 +3,7 @@
    c1=(d-3)/(4m1-s), cT=(2-d)/((4m1-s)s), cT2=(-4m1+2s+2m1 d-s d)/(2m1(4m1-s)s)
    s=3,m1=1: c1=d-3, cT=(2-d)/3, cT2=(2-d)/6 -> CT = cT+cT2 = (2-d)/2 *)
 Off[General::shdw];
-$FIDevRoot = AbsoluteFileName[FileNameJoin[{DirectoryName[$InputFileName], "..", "..", "FIDev"}]];
+$FIDevRoot = "/mnt/h/work/Projects/FIDev";
 Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
 Get[FileNameJoin[{DirectoryName[$InputFileName], "MatchingEngine.wl"}]];
 
@@ -41,11 +41,11 @@ tad2c = {N[Coefficient[Series[-Gamma[e], {e, 0, 2}], e, -1]],
 Print["  j11@4: ", j11c4, "  j11@2: ", j11c2];
 
 db = B4R`MatchingEngine`NewLaurentDB["bubEqual", {m1 -> 1, s -> 3},
-      {j["bubEqual", 1, 1], j["bubEqual", 1, 0]}];
-db = B4R`MatchingEngine`LaurentDBAddPole[db, 4, j["bubEqual", 1, 1], 1, j11c4];
-db = B4R`MatchingEngine`LaurentDBAddPole[db, 4, j["bubEqual", 1, 0], 1, tad4c];
-db = B4R`MatchingEngine`LaurentDBAddPole[db, 2, j["bubEqual", 1, 1], 0, j11c2];
-db = B4R`MatchingEngine`LaurentDBAddPole[db, 2, j["bubEqual", 1, 0], 1, tad2c];
+      {"j"["bubEqual", 1, 1], "j"["bubEqual", 1, 0]}];
+db = B4R`MatchingEngine`LaurentDBAddPole[db, 4, "j"["bubEqual", 1, 1], 1, j11c4];
+db = B4R`MatchingEngine`LaurentDBAddPole[db, 4, "j"["bubEqual", 1, 0], 1, tad4c];
+db = B4R`MatchingEngine`LaurentDBAddPole[db, 2, "j"["bubEqual", 1, 1], 0, j11c2];
+db = B4R`MatchingEngine`LaurentDBAddPole[db, 2, "j"["bubEqual", 1, 0], 1, tad2c];
 Do[db = B4R`MatchingEngine`LaurentDBAddPoint[db, d0, {N[j11[d0]], N[tad[d0]]}], {d0, {5, 7, 9, 11}}];
 
 Print["==== 2. Ansatz + B4 ===="];

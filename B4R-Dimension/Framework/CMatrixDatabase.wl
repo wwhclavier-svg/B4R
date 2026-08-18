@@ -24,7 +24,7 @@ CMatrixCoefficient[familyName_String, massRules_List, top_:Automatic] := Module[
 
     (* Load FIDev for Tarasov *)
     If[!ValueQ[Global`FIDevRoot],
-        Global`FIDevRoot = "/root/FIDev";
+        Global`FIDevRoot = "/mnt/h/work/Projects/FIDev";
         Get[FileNameJoin[{Global`FIDevRoot, "FIDev.wl"}]];
     ];
 
@@ -108,7 +108,7 @@ CMatrixCoefficient[familyName_String, massRules_List, top_:Automatic] := Module[
 (* === 2. Tarasov prefactor === *)
 TarasovPrefactor[familyName_String, top_:Automatic] := Module[{},
     If[!ValueQ[Global`FIDevRoot],
-        Global`FIDevRoot = "/root/FIDev";
+        Global`FIDevRoot = "/mnt/h/work/Projects/FIDev";
         Get[FileNameJoin[{Global`FIDevRoot, "FIDev.wl"}]];
     ];
     If[top === Automatic, top = Topology[familyName]];

@@ -15,7 +15,7 @@ BootstrapCoefficient[top_, target_, opts : OptionsPattern[]] := Module[{
     (* Step 1: Candidate poles from all sector base integrals *)
     pd = PDList[top]; P = Length[pd]; famName = ToString[target[[1]]];
     sectorBases = Flatten[Table[
-        j[target[[1]], Sequence @@ If[MemberQ[sec, k], 1, 0] & /@ Range[P]],
+        "j"[target[[1]], Sequence @@ If[MemberQ[sec, k], 1, 0] & /@ Range[P]],
         {sec, Subsets[Range[P], {1, P}]}]];
     candidatePoles = CandidateDimPoles[top,
         Join[{target}, sectorBases], $d, dMax];
@@ -67,11 +67,11 @@ BootstrapCoefficient[top_, target_, opts : OptionsPattern[]] := Module[{
         drrResult = DimensionalRecurrence[top, famName, sectorBases,
             Rest[List @@ #] & /@ sectorBases,
             Direction -> "Lowering", Method -> "Native"];
-        cMatrix = If[drrResult["CMatrix"] =!= $Failed,
-            With[{p = First[Select[Union[Cases[drrResult["CMatrix"], _Symbol, Infinity]],
-                Context[#] === "FIDev`FIDRR`Private`" &, 1]]},
-                If[Head[p] === Symbol, Together[drrResult["CMatrix"] /. p -> $d],
-                    drrResult["CMatrix"]]],
+        cMatrix = If[drrResult["LoweringDRRMatrix"] =!= $Failed,
+            With[{p = First[Select[Union[Cases[drrResult["LoweringDRRMatrix"], _Symbol, Infinity]],
+                Context[#] === "FIDev`Private`" &, 1]]},
+                If[Head[p] === Symbol, Together[drrResult["LoweringDRRMatrix"] /. p -> $d],
+                    drrResult["LoweringDRRMatrix"]]],
             $Failed];
         prefactor = drrResult["Prefactor"];
     ,
@@ -87,7 +87,7 @@ BootstrapCoefficient[top_, target_, opts : OptionsPattern[]] := Module[{
         "Coefficients" -> ciSym,
         "Structure" -> structure,
         "DRR" -> If[doDRR && MatrixQ[cMatrix],
-            <|"CMatrix" -> cMatrix, "Prefactor" -> prefactor|>, "disabled"]
+            <|"LoweringDRRMatrix" -> cMatrix, "Prefactor" -> prefactor|>, "disabled"]
     |>
 ];
 
@@ -109,8 +109,8 @@ BootstrapReport[result_Association] := Module[{s, cm, nz},
         , {i, Length[result["Structure"]]}];
     ];
 
-    If[AssociationQ[result["DRR"]] && MatrixQ[result["DRR"]["CMatrix"]],
-        cm = result["DRR"]["CMatrix"];
+    If[AssociationQ[result["DRR"]] && MatrixQ[result["DRR"]["LoweringDRRMatrix"]],
+        cm = result["DRR"]["LoweringDRRMatrix"];
         nz = Count[Flatten[cm /. {$d -> 3, m1 -> 1, s -> 1, msq -> 1} // N // Chop],
             x_ /; Abs[x] > 10^-12];
         Print["§5 DRR: CMatrix ", Dimensions[cm], " with ", nz, " non-zero"];

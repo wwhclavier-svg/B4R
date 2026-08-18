@@ -1,11 +1,11 @@
 Get["Common.wl"];
 
 
-pm = {j["SR212m3",1,0,1,0,0], j["SR212m3",1,0,1,0,1], j["SR212m3",1,-1,1,-1,1]};
+pm = {"j"["SR212m3",1,0,1,0,0], "j"["SR212m3",1,0,1,0,1], "j"["SR212m3",1,-1,1,-1,1]};
 Get["../SR212m3/sr212_3m_extra_rules.mx"];
 Get["../SR212m3/sr212_3m_isp_rules_v3.mx"]; rules3 = rulesA; Clear[rulesA, mast, targets];
 Get["../SR212m3/sr212_3m_isp_rules_v4.mx"]; rules4 = rulesA; Clear[rulesA, mast, targets];
-coeff3[nu_List] := Module[{tgt = j["SR212m3", Sequence @@ nu], pos, expr},
+coeff3[nu_List] := Module[{tgt = "j"["SR212m3", Sequence @@ nu], pos, expr},
   pos = First[FirstPosition[pm, tgt, {0}]];
   If[pos > 0, Return[UnitVector[3, pos]]];
   Which[KeyExistsQ[rules3, tgt], expr = rules3[tgt],

@@ -6,7 +6,7 @@ Get["Common.wl"];
 Get["sr212m3_drr8_v2.mx"];
 Get["sr212_3m_highrank.mx"];
 rulesA2 = rulesA;
-c8[nu_List] := Module[{tgt = j[fam, Sequence @@ nu], pos, expr},
+c8[nu_List] := Module[{tgt = "j"[fam, Sequence @@ nu], pos, expr},
   pos = First[FirstPosition[masters, tgt, {0}]];
   If[pos > 0, Return[UnitVector[8, pos]]];
   expr = rulesA2[tgt];

@@ -6,7 +6,7 @@ dotTargets[top_, fam_, P_, maxDot_] := Module[{all, dot, nus},
   Do[
     nus = ConstantArray[1, P];
     parts = Flatten[Permutations /@ IntegerPartitions[dot, {P}, Range[0, dot]], 1];
-    Do[If[Max[parts[[k]]] <= dot, AppendTo[all, j[fam, Sequence @@ (nus + parts[[k]])]]],
+    Do[If[Max[parts[[k]]] <= dot, AppendTo[all, "j"[fam, Sequence @@ (nus + parts[[k]])]]],
       {k, Length[parts]}],
     {dot, 1, maxDot}];
   DeleteDuplicates[LaportaSort[all]]
@@ -38,10 +38,10 @@ scan[top_, fam_, masters_, maxDot_, title_] := Module[{targets, res, rulesA, cou
 
 (* A: tri0 数值, dot 1-5 *)
 scan[Topology["tri0", {M1 -> 1, M2 -> 2, M3 -> 0}], "tri0",
-  {j["tri0", 1, 1, 1], j["tri0", 1, 1, 0], j["tri0", 1, 0, 1]}, 5,
+  {"j"["tri0", 1, 1, 1], "j"["tri0", 1, 1, 0], "j"["tri0", 1, 0, 1]}, 5,
   "tri0 数值 (M1=1,M2=2,M3=0), dot 1-5"];
 
 (* B: tri0 符号运动学, dot 1-2 *)
 scan[Topology["tri0"], "tri0S",
-  {j["tri0", 1, 1, 1], j["tri0", 1, 1, 0], j["tri0", 1, 0, 1]}, 2,
+  {"j"["tri0", 1, 1, 1], "j"["tri0", 1, 1, 0], "j"["tri0", 1, 0, 1]}, 2,
   "tri0 符号运动学, dot 1-2"];

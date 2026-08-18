@@ -7,13 +7,13 @@ Get["box_rules_drr.mx"];
 CMd = CM /. normD;
 n = Length[masters];
 drrFam = First[masters][[1]];
-rulesFams = Select[DeleteDuplicates[Cases[rulesA, j[fn_String, ___] :> fn, Infinity]],
+rulesFams = Select[DeleteDuplicates[Cases[rulesA, "j"[fn_String, ___] :> fn, Infinity]],
   StringMatchQ[#, "FIIBP" ~~ __] &];
-remap = {j[fn_String, inds__] /; MemberQ[rulesFams, fn] :> j[drrFam, inds]};
+remap = {"j"[fn_String, inds__] /; MemberQ[rulesFams, fn] :> "j"[drrFam, inds]};
 rulesA = Association[# -> (rulesA[#] /. remap) & /@ Keys[rulesA]];
-rulesFamsB = Select[DeleteDuplicates[Cases[rulesB, j[fn_String, ___] :> fn, Infinity]],
+rulesFamsB = Select[DeleteDuplicates[Cases[rulesB, "j"[fn_String, ___] :> fn, Infinity]],
   StringMatchQ[#, "FIIBP" ~~ __] &];
-remapB = {j[fn_String, inds__] /; MemberQ[rulesFamsB, fn] :> j[drrFam, inds]};
+remapB = {"j"[fn_String, inds__] /; MemberQ[rulesFamsB, fn] :> "j"[drrFam, inds]};
 rulesB2 = Association[# -> (rulesB[#] /. remapB) & /@ Keys[rulesB]];
 rulesAll = Join[rulesA, rulesB2];
 coeffVec[t_] := Table[Coefficient[rulesAll[t], m] /. normD, {m, masters}];
@@ -44,13 +44,13 @@ Print["  行验证: ", n - badRows, " / ", n, " 通过"];
 (* === B. Tarasov 恒等式 (对全部正指标目标, 伙伴齐全时): 
       J(nu,d-2) = pref * Sum_a nu_a J(nu+e_a,d),  pref = -1 === *)
 Print["\n[B] 恒等式: C(d)^T c(nu)(d-2) == pref * Sum_a nu_a c(nu+e_a)(d)  (pref=-1)"];
-checkIdent[nu_] := Module[{t = j["BOX", Sequence @@ nu], lhs, rhs},
+checkIdent[nu_] := Module[{t = "j"["BOX", Sequence @@ nu], lhs, rhs},
   lhs = Transpose[CMd] . (coeffVec[t] /. d -> d - 2);
-  rhs = pref * Sum[nu[[a]] * coeffVec[j["BOX", Sequence @@ (nu + UnitVector[4, a])]], {a, 4}];
+  rhs = pref * Sum[nu[[a]] * coeffVec["j"["BOX", Sequence @@ (nu + UnitVector[4, a])]], {a, 4}];
   Simplify[Map[Together, lhs - rhs, {1}]] === ConstantArray[0, n]];
 valid = Select[targetsAll,
   (With[{nu = targInfo[#]["nu"]}, AllTrue[Range[4], KeyExistsQ[rulesAll,
-    j["BOX", Sequence @@ (nu + UnitVector[4, #])]] &]]) &];
+    "j"["BOX", Sequence @@ (nu + UnitVector[4, #])]] &]]) &];
 fails = Select[valid, (! checkIdent[targInfo[#]["nu"]]) &];
 Print["  可验证目标: ", Length[valid], "  失败: ", Length[fails]];
 If[fails =!= {}, Print["  失败示例: ", Take[fails, 5]]];
@@ -63,7 +63,7 @@ Do[d0 = zerosR[[k]];
   viol = 0; tot = 0;
   Do[t = valid[[i]];
     nu = targInfo[t]["nu"];
-    rhs = N[pref * Sum[nu[[a]] * coeffVec[j["BOX", Sequence @@ (nu + UnitVector[4, a])]],
+    rhs = N[pref * Sum[nu[[a]] * coeffVec["j"["BOX", Sequence @@ (nu + UnitVector[4, a])]],
       {a, 4}] /. d -> d0, 40];
     tot++;
     Do[If[Abs[kerB[[b]] . rhs] > 10^-18, viol++], {b, Length[kerB]}],

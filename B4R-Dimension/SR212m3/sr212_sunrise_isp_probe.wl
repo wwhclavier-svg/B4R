@@ -4,11 +4,11 @@ Get["Common.wl"];
 top = Topology["SR212", {s -> 1}];
 (* sunrise subsector: props {1,3,5}; ISPs relative to it: positions 2,4 *)
 targets = {
-  j["SR212", 1, -1, 1, 0, 1],
-  j["SR212", 1, 0, 1, -1, 1],
-  j["SR212", 1, -1, 1, -1, 1],
-  j["SR212", 2, -1, 1, 0, 1],
-  j["SR212", 1, -2, 1, 0, 1]
+  "j"["SR212", 1, -1, 1, 0, 1],
+  "j"["SR212", 1, 0, 1, -1, 1],
+  "j"["SR212", 1, -1, 1, -1, 1],
+  "j"["SR212", 2, -1, 1, 0, 1],
+  "j"["SR212", 1, -2, 1, 0, 1]
 };
 
 res = TimeConstrained[BladeReduce[top, targets], 1800, $Aborted];

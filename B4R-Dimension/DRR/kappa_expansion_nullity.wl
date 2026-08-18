@@ -32,7 +32,7 @@ Print["### 增长向量 r 与 R_k 的作用 (R_k^T . r) ###"];
 Get["../SR212m3/sr212_3m_highdotrank.mx"];
 hr = rulesA; Clear[rulesA, mast, effM];
 nu0 = {4, 0, 1, -3, 1};
-c8 = Table[Together[Coefficient[hr[j[fam, Sequence @@ nu0]], m]], {m, masters}] /. kinH /. $d -> d;
+c8 = Table[Together[Coefficient[hr["j"[fam, Sequence @@ nu0]], m]], {m, masters}] /. kinH /. $d -> d;
 r = Table[Limit[c8[[i]]/d^3, d -> Infinity], {i, 8}];
 Print["  r = ", ToString[N[r, 8], InputForm]];
 Do[

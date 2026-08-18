@@ -1,7 +1,7 @@
 # B4R-Dimension 状态归档（2026-08-10/11：matching 线验证 + 三轨计划）
 
 > **归档说明（2026-08-15）**：本文件是 `B4R-Dimension-Status.md` 的 §1–§10 归档——
-> CMatrix 根因修复（§8）、核心纲领重验证（§9–§10）、修正纲领摘要、文件清单（§1）、
+> DRRMatrix 根因修复（§8）、核心纲领重验证（§9–§10）、修正纲领摘要、文件清单（§1）、
 > 已验证主张（§2–§3）、三轨实施计划（§4–§7）。
 > **当前状态见 `B4R-Dimension-Status.md`（§11 起，差分模路线）。**
 > matching 线纲领已验证定稿（`B4R-Dimension.md`）；三轨计划中 A 轨完成、
@@ -9,9 +9,9 @@
 
 ---
 
-## 8. CMatrix 根因修复（2026-08-11，tadpole 对账）
+## 8. DRRMatrix 根因修复（2026-08-11，tadpole 对账）
 
-**起因**：`verify_cmatrix.wl` 发现 CMatrix 连 tadpole 行都对不上解析比率（差两个数量级）。排查确认 CMatrix 管道有**五处叠加的 bug**，已全部修复并验证。
+**起因**：`verify_cmatrix.wl` 发现 DRRMatrix 连 tadpole 行都对不上解析比率（差两个数量级）。排查确认 DRRMatrix 管道有**五处叠加的 bug**，已全部修复并验证。
 
 ### 8.1 Bug 清单与修复
 
@@ -29,22 +29,22 @@
 
 - **Kira 直接确认单圈 tadpole 扇区 j[1,0,0] → 0**（scaleless，IBP 可证：`∂_{l2}·l2/D1` 给出 `d·j[1,0,0]=0`）。
 - **VC111 真主积分基 = 4 个**：`{j[0,1,1], j[1,0,1], j[1,1,0]}`（tadpole 乘积 T_i·T_j）+ `j[1,1,1]`（sunset）。旧 "Kira 7 masters" 含 3 个零 tadpole；旧 "our 4 masters"（j[1,1,1] + 3 tadpoles）同样错误。
-- **4×4 方阵 CMatrix 直接可得**（seeds = 4 真 masters，Kira masters 自动对齐），**不再需要 ForceMasters/后处理投影**（L1 解阻）。
+- **4×4 方阵 DRRMatrix 直接可得**（seeds = 4 真 masters，Kira masters 自动对齐），**不再需要 ForceMasters/后处理投影**（L1 解阻）。
 - **product 行 ≡ 4 m_i m_j/d²**（精确符号成立；π^{-d/2}/loop 归一化下 `M(d+2) = C(d)·M(d)`）。
 - **sunset 行** = {m1+m2-m3, m1-m2+m3, -m1+m2+m3, Δ}/((d-1)d)，Δ = Källén 函数。参数积分数值验证：两个 d 点（-1/2, -3/2）反解系数得 α=1, β=3，25 位精度吻合（`diag_sunset4.wl`）。
-- det C(d) = -192/((d-1)d⁷)（m=1）：**在 d=2,3,4 正则非零**。旧版 "CMatrix 在例外 d 退化" 的观测来自错误矩阵，需重新评估。**⚠ 2026-08-14 复核（修复后代码，`vc111_detL_analysis.wl`）：等质量 m1=m2=m3 下 4-master 基简并（3 个 product 全等 T²，det C ≡ 0），本 det 记录不可复现；不等质量（m1=1,m2=2,m3=3）下 det C = (d-3)(d-2)⁷/18432（多项式，无 d-极点），det L = 18432/[(d-1)d⁷] 无零点，闭合 C(d+2)L(d)=I 符号精确成立。§8.2 等质量验证需复核。**
+- det C(d) = -192/((d-1)d⁷)（m=1）：**在 d=2,3,4 正则非零**。旧版 "DRRMatrix 在例外 d 退化" 的观测来自错误矩阵，需重新评估。**⚠ 2026-08-14 复核（修复后代码，`vc111_detL_analysis.wl`）：等质量 m1=m2=m3 下 4-master 基简并（3 个 product 全等 T²，det C ≡ 0），本 det 记录不可复现；不等质量（m1=1,m2=2,m3=3）下 det C = (d-3)(d-2)⁷/18432（多项式，无 d-极点），det L = 18432/[(d-1)d⁷] 无零点，闭合 C(d+2)L(d)=I 符号精确成立。§8.2 等质量验证需复核。**
 
 ### 8.3 对既有结论的影响
 
-- **A2b/A2c 的 "4×7 非方阵" / "7×7 CMatrix" 结论作废**——两者都是上述 bug 的产物。
-- **A5 DREAM 提取的零留数结果源于错误 CMatrix**，需用修复后的 4×4 重跑 A3+。
-- 旧验证中 "TarasovShift→CMatrix 全程通" 只在 identity-fallback（Kira 空规则）模式下自洽，不构成正确性证据。
+- **A2b/A2c 的 "4×7 非方阵" / "7×7 DRRMatrix" 结论作废**——两者都是上述 bug 的产物。
+- **A5 DREAM 提取的零留数结果源于错误 DRRMatrix**，需用修复后的 4×4 重跑 A3+。
+- 旧验证中 "TarasovShift→DRRMatrix 全程通" 只在 identity-fallback（Kira 空规则）模式下自洽，不构成正确性证据。
 - 诊断脚本：`diag_tad.wl`（Kira 对 tadpole 扇区的判定）、`diag_tad4.wl`（product 行精确对账）、`diag_tad6.wl`（4×4 方阵 + det）、`diag_sunset4.wl`（sunset 行数值对账）。
 
 ### 8.4 Blade 迁移完成 + A3 DREAM 初步打通（2026-08-11 晚）
 
 - **DRR-Blade 管线取代 DRR-Kira**：`DimensionalRecurrence[..., Method->"Blade"]` 已实现并与 Kira 引擎**逐元精确一致**（符号质量，VC111 4×4）。并行会话初版的 "常数 R + d 无关 IBP" 结论被解析反证推翻（详见 B4R-Dimension/status.md 的教训记录）；修正要点：符号维数 4-2ε、保留负指标、去 Expand（保护 ZeroSectorQ）、内容寻址 $BLWorkingDirectory、Method 派发的全限定名。
-- **A3 DREAM 初步打通**：4×4 CMatrix → `CreateMasters`（约定 **M(ν+1)=mat(ν)M(ν)，直接传 cm(2ν) 不求逆**——FindCertificate 实证）；products 60 位精确复现；d=2,3,4 Laurent 级数已产出，product 系数与 Γ 解析展开逐位一致；sunset 种子点 d=-1/2 交叉验证 10⁻¹⁹。遗留：sunset 留数的文献对比、d=1 递推奇点处 DREAM 求值异常（见 status.md P2）。
+- **A3 DREAM 初步打通**：4×4 DRRMatrix → `CreateMasters`（约定 **M(ν+1)=mat(ν)M(ν)，直接传 cm(2ν) 不求逆**——FindCertificate 实证）；products 60 位精确复现；d=2,3,4 Laurent 级数已产出，product 系数与 Γ 解析展开逐位一致；sunset 种子点 d=-1/2 交叉验证 10⁻¹⁹。遗留：sunset 留数的文献对比、d=1 递推奇点处 DREAM 求值异常（见 status.md P2）。
 - Laurent 数据库 `vc111_laurent_db.m` 已用正确矩阵重建（前向/后向 ε 级数，d0=4，12 阶；后向对角恰为 (d/2)² 多项式，与解析预期吻合）。
 
 ---
@@ -96,7 +96,7 @@
   A3 DREAM 输入（4×4）当前无法重建。
 - **DREAM 安装不可验证**（`/root/.Mathematica` 权限不足；`/home/ykm` 下无 DREAM）。
 - **FIDev 修复未提交 git**（FIDRR/FIIBPKira/FIDE 修改 + BladeDRR 新增，见 FIDev 仓库）。
-- **CompleteVerification.wl 过期**：最后两项断言"CMatrix 在 d=2,4 退化"与 §8.2 修正结论
+- **CompleteVerification.wl 过期**：最后两项断言"DRRMatrix 在 d=2,4 退化"与 §8.2 修正结论
   （det 正则非零）矛盾；且硬编码 /root 路径，ykm 用户不可执行。
 
 ---
@@ -173,7 +173,7 @@ B4R-Dimension/
     ValidateDim.wl           — 组件级: LoopCount, PoleOrders, SectorBase
     ValidateCandidates.wl    — 跨拓扑 CandidateDimPoles (5 拓扑, 9/9)
     LaurentVerify.wl         — matching 约束推导 + 盲测试 + DRR
-    TestDRRLaurent.wl        — DRRLaurent 跨族验证 (7 测试, 解析 tadpole + CMatrix)
+    TestDRRLaurent.wl        — DRRLaurent 跨族验证 (7 测试, 解析 tadpole + DRRMatrix)
     A2_DREAM_VC111.wl        — DREAM + FIDev 集成验证 (7/7 零误差)
   Kira
     TestKiraFix.wl           — ISP 补齐 (3→5 PD) 端到端验证
@@ -190,7 +190,7 @@ B4R-Dimension/
 | 文件 | 关键组件 |
 |------|---------|
 | `FIDev/FIDRR/FIDRR.wl` | TarasovShift (Lowering/Raising), DimensionalRecurrence (Native+Kira 双引擎), DRRSolve ($n=1$ Gamma 闭式 + $n>1$ 骨架), ReduceIntegrals, SubgraphDivergence, CandidatePoleSet |
-| `FIDev/FIDRR/DRRLaurent.wl` | DRRLaurent — 1L 解析 tadpole + CMatrix → 多项式拟合 Laurent 系数 (7 族测试) |
+| `FIDev/FIDRR/DRRLaurent.wl` | DRRLaurent — 1L 解析 tadpole + DRRMatrix → 多项式拟合 Laurent 系数 (7 族测试) |
 | `FIDev/FIIBP/FIIBPKira.wl` | ISP 补齐 (2L 3→5 PD + 指标补零/剥回), `extractMastersFromRules` |
 | `FIDev/FIDE/FIDE.wl` | `Method->"Kira"/"Native"` 选项 |
 | `B4R-Dimension/DimBootstrap.wl` | CandidateDimPoles, SymbolicReduceD, PoleOrders, VerifyDimBootstrap |
@@ -211,13 +211,13 @@ B4R-Dimension/
 
 | 主张 | 验证方式 | 证据 |
 |------|---------|------|
-| TarasovShift + IBP@d±2 → CMatrix 全程通 | 升降算符合成 ≈ 恒等（数值验证） | `CompleteVerification.wl`, `LaurentVerify.wl` |
-| CMatrix 于例外 $d$ 退化 (det=0 at d=2,3,4 for VC111) | nullspace 给出 $M_i$ 间线性关系 | `CompleteVerification.wl` |
-| $M(d+2) = \mathrm{pref}(d)\cdot C(d)\cdot M(d)$ 关联 $d$ 与 $d+2$ 的 Laurent 展开 | CMatrix 行约化 → 递推关系 | `CompleteVerification.wl` |
-| DRRLaurent: 1L 解析 tadpole + CMatrix → Laurent 系数拟合 | 7 族测试通过 (bub0/bub1/bub10/bub11/bubEqual/triEqual/VC111)，tadpole 留数误差 $<10^{-3}$ | `TestDRRLaurent.wl` |
-| **A2: DREAM + FIDev 集成** | CMatrix(ν) = [pref(2ν)·C11(2ν)]⁻¹ → CreateMasters → mSetSolution → mEvaluate，**7/7 测试点零误差**匹配解析齐次解 | `A2_DREAM_VC111.wl` |
-| **A2b CMatrix 根因诊断** | Kira: 4×7 非方（CMatrix 列 = Kira master ≠ 我们的 master）；Native: 随机质数运动学破坏代数消去 → rank-1 退化 | `DebugCMatrix.wl` |
-| **A2c 7×7 方阵 CMatrix** | Kira 7-master 基自洽：7×7 方阵，块下三角，det→0 于 d=3,4（例外维数），主积分集在 Tarasov 下**幂等** | `Test7x7CMatrix.wl` |
+| TarasovShift + IBP@d±2 → DRRMatrix 全程通 | 升降算符合成 ≈ 恒等（数值验证） | `CompleteVerification.wl`, `LaurentVerify.wl` |
+| DRRMatrix 于例外 $d$ 退化 (det=0 at d=2,3,4 for VC111) | nullspace 给出 $M_i$ 间线性关系 | `CompleteVerification.wl` |
+| $M(d+2) = \mathrm{pref}(d)\cdot C(d)\cdot M(d)$ 关联 $d$ 与 $d+2$ 的 Laurent 展开 | DRRMatrix 行约化 → 递推关系 | `CompleteVerification.wl` |
+| DRRLaurent: 1L 解析 tadpole + DRRMatrix → Laurent 系数拟合 | 7 族测试通过 (bub0/bub1/bub10/bub11/bubEqual/triEqual/VC111)，tadpole 留数误差 $<10^{-3}$ | `TestDRRLaurent.wl` |
+| **A2: DREAM + FIDev 集成** | DRRMatrix(ν) = [pref(2ν)·C11(2ν)]⁻¹ → CreateMasters → mSetSolution → mEvaluate，**7/7 测试点零误差**匹配解析齐次解 | `A2_DREAM_VC111.wl` |
+| **A2b DRRMatrix 根因诊断** | Kira: 4×7 非方（DRRMatrix 列 = Kira master ≠ 我们的 master）；Native: 随机质数运动学破坏代数消去 → rank-1 退化 | `DebugDRRMatrix.wl` |
+| **A2c 7×7 方阵 DRRMatrix** | Kira 7-master 基自洽：7×7 方阵，块下三角，det→0 于 d=3,4（例外维数），主积分集在 Tarasov 下**幂等** | `Test7x7DRRMatrix.wl` |
 
 ### 方法核心：matching（§4.1 + §4.3）
 
@@ -317,7 +317,7 @@ A5 验证 VC111+Sun2LT                 │   B6 合成数据测试
 | 版本 | DREAM v2.0r (2018-09-23)，依赖 Objects` v1.31 |
 | 加载测试 | `Get["DREAM\`"]` 成功，63 个导出符号 |
 | 核心 API | `CreateMaster`, `CreateMasters`, `mEvaluate`, `mGetSolution`, `mSetDim`, `mSendRequests`, `FindSingularities`, `Asymptotics*`, `ConvergenceAccelerate`, `SummingFactor` |
-| 与 CMatrix 对接方式 | `CreateMasters[nameprefix, mat, var]` 接受矩阵递推 $M(\nu) = \mathrm{mat}(\nu)\cdot M(\nu+1)$，处理块对角分解、高阶递推、极点求和构造。我们的 CMatrix 通过 $M(d) = \mathrm{pref}(d)\cdot C(d)\cdot M(d+2)$ 乘 prefactor 后，做变量替换 $\nu=d/2$ 即可直接输入 |
+| 与 DRRMatrix 对接方式 | `CreateMasters[nameprefix, mat, var]` 接受矩阵递推 $M(\nu) = \mathrm{mat}(\nu)\cdot M(\nu+1)$，处理块对角分解、高阶递推、极点求和构造。我们的 DRRMatrix 通过 $M(d) = \mathrm{pref}(d)\cdot C(d)\cdot M(d+2)$ 乘 prefactor 后，做变量替换 $\nu=d/2$ 即可直接输入 |
 | 文档 | `/root/.Mathematica/Applications/DREAM/DREAM.nb` (Guide notebook) |
 | 估计 | 已完成 |
 
@@ -334,7 +334,7 @@ A5 验证 VC111+Sun2LT                 │   B6 合成数据测试
 
 1×1 齐次 DRR 全链路验证通过。
 
-- `mat(ν) = ν²(2ν-1)²/2` (from CMatrix + prefactor)
+- `mat(ν) = ν²(2ν-1)²/2` (from DRRMatrix + prefactor)
 - `homo(ν) = 2^ν·Γ(ν-½)²·Γ(ν)²`
 - 归一化种子通过 DRR backward iteration 从大 $d$ 获取
 - DREAM `mSetSolution` + `mEvaluate` **7/7 测试点 (ν=1.2~3.5) 零误差**匹配解析解
@@ -344,21 +344,21 @@ A5 验证 VC111+Sun2LT                 │   B6 合成数据测试
 - `mEvaluate` 维数须含展开变量（`ν-ε`），纯数字报错 `BadArgument`
 - 齐次解极点：$d=0,-2,-4,\ldots$ (Γ(ν)) 和 $d=1,-1,-3,\ldots$ (Γ(ν-½))——**不在** d=2,3,4
 
-**结论**：sunrise 的物理极点 d=2,3,4 来自 tadpole 耦合（CMatrix 非对角元），需 4×4 方阵系统。
+**结论**：sunrise 的物理极点 d=2,3,4 来自 tadpole 耦合（DRRMatrix 非对角元），需 4×4 方阵系统。
 
-#### A2b. CMatrix 根因诊断 ✅ (DebugCMatrix.wl)
+#### A2b. DRRMatrix 根因诊断 ✅ (DebugDRRMatrix.wl)
 
 **Kira 方法 — 4×7 非方阵**：
 
 | 项目 | 详情 |
 |------|------|
-| CMatrix 尺寸 | $4_{\text{our seeds}} \times 7_{\text{Kira masters}}$ |
+| DRRMatrix 尺寸 | $4_{\text{our seeds}} \times 7_{\text{Kira masters}}$ |
 | Kira 7 masters | {j[0,0,1], j[0,1,0], j[1,0,0], **j[0,1,1], j[1,0,1], j[1,1,0]**, j[1,1,1]} |
 | 我们的 4 masters 对应列 | col 1,2,3,7 |
 | 多余 3 列 | 子扇区积分 j[0,1,1], j[1,0,1], j[1,1,0]——Kira 的独立 master |
-| CMatrix 结构 | 扇区行：全 7 列非零；蝌蚪行：仅对角元非零 |
+| DRRMatrix 结构 | 扇区行：全 7 列非零；蝌蚪行：仅对角元非零 |
 
-**符号 Kira CMatrix 关键条目**（以 $\nu=d/2$，$m_1=m_2=m_3=1$）：
+**符号 Kira DRRMatrix 关键条目**（以 $\nu=d/2$，$m_1=m_2=m_3=1$）：
 
 $$\begin{aligned}
 C_{\text{sec},\,\text{sec}} &= C_{1,7} = \frac{-m_1^2+2m_1m_2-m_2^2+2m_1m_3+2m_2m_3-m_3^2}{(d-1)d} \\
@@ -374,15 +374,15 @@ C_{\text{tad}_i,\,\text{tad}_i} &= C_{i+1,i} = \frac{-(m_1-m_2-m_3)^2+4m_2m_3}{(
 
 #### A2c. 基础管线设计（子目标，当前焦点）
 
-**目标**：从任意 `Topology` + 主积分基 → 方阵 CMatrix → DREAM-compatible 矩阵 → Laurent 数据库。
+**目标**：从任意 `Topology` + 主积分基 → 方阵 DRRMatrix → DREAM-compatible 矩阵 → Laurent 数据库。
 
 需要三个层面的修复和新开发：
 
 | 层 | 组件 | 功能 | 状态 |
 |----|------|------|------|
 | **L0** | `FamilyInfo[top]` | 统一返回拓扑的 $L,P,E$, 传播子, 质量/运动学符号, $\mathcal P$, 扇区底积分等 | 待实现 |
-| **L1** | `DimensionalRecurrence[..., ForceMasters→True]` | 强制输出列 = 输入主积分基的方阵 CMatrix | **待修复** |
-| **L2** | `DRRToDREAM[cm, pref, masters, ν]` | CMatrix + prefactor → DREAM `CreateMasters` 矩阵 | 1×1 已验证 |
+| **L1** | `DimensionalRecurrence[..., ForceMasters→True]` | 强制输出列 = 输入主积分基的方阵 DRRMatrix | **待修复** |
+| **L2** | `DRRToDREAM[cm, pref, masters, ν]` | DRRMatrix + prefactor → DREAM `CreateMasters` 矩阵 | 1×1 已验证 |
 | **L3** | `LaurentDatabase[dreamMasters, nu0, seed]` | 从 DREAM 对象提取所有例外维数处的 Laurent 展开 | 待实现 |
 
 **L0 `FamilyInfo` 规格**：
@@ -420,7 +420,7 @@ VC111 有 **7 个独立主积分**（Tarasov 移位下的闭集）：
 | Bubble | 6 | j[1,1,0] | 2 | 对角+蝌蚪 | 需 DRR |
 | Sector | 7 | j[1,1,1] | 3 | 全耦合 | 需 DRR |
 
-**7×7 CMatrix 结构**：
+**7×7 DRRMatrix 结构**：
 
 ```
       ┌─────────────┬──────────────────┬─────┐
@@ -432,7 +432,7 @@ C(ν)= │ C_bub←tad    │ C_bub←bub (对角) │  0  │   ← 泡泡耦�
       └─────────────┴──────────────────┴─────┘
 ```
 
-det[pref·C] 在 d=2,3,4 处分别为 2187, 5×10⁻⁴, 3×10⁻⁸ —— 确认 d=3,4 是例外维数（CMatrix 接近奇异）。
+det[pref·C] 在 d=2,3,4 处分别为 2187, 5×10⁻⁴, 3×10⁻⁸ —— 确认 d=3,4 是例外维数（DRRMatrix 接近奇异）。
 
 **方案 B**：投影到 4-master 基（保留当前选择）
 
@@ -449,7 +449,7 @@ det[pref·C] 在 d=2,3,4 处分别为 2187, 5×10⁻⁴, 3×10⁻⁸ —— 确�
 
 #### A3. 矢量 DREAM — 解阻后（依赖 L1 ForceMasters）
 
-输入：修复后的 4×4 方阵 CMatrix  
+输入：修复后的 4×4 方阵 DRRMatrix  
 输出：`CreateMasters["J", mat, ν]` + `mSetSolution` + `mRangeEvaluate` → Laurent 数据库
 
 **估计**：0.5d（依赖 L1 完成）。
@@ -459,7 +459,7 @@ det[pref·C] 在 d=2,3,4 处分别为 2187, 5×10⁻⁴, 3×10⁻⁸ —— 确�
 输入：$\vec M(d)$ 在 $\{d_0, d_0-2, \ldots, d_0-2K\}$ 的值  
 输出：各 $d_* \in \mathcal P$ 附近的 Laurent 展开系数 $\{a^{(i)}_{d_*\!,\,k}\}$
 
-- 自动检测"安全距离"：$|d-d_*|$ 足够大使得 CMatrix 条件数可接受
+- 自动检测"安全距离"：$|d-d_*|$ 足够大使得 DRRMatrix 条件数可接受
 - 多点多项式/有理拟合提取系数
 - 交叉验证：用不同拟合阶数和采样范围确认稳定性
 
@@ -584,7 +584,7 @@ $$c_S(3,t)\,s_{-1}(t) + r(t)\,P(3) = 0, \qquad -\tfrac32 c_S(4,t) + c_P(4,t) = \
 | **P0** | B | B2 Ansatz 构造器 | 0.5d | 无 — 可立刻开始 |
 | **P0** | A | A1 理解 DREAM 算法 | ✅ 完成 (v3-v6) | — |
 | **P0** | 基础 | L0 FamilyInfo | 0.5d | 所有后续工具的统一入口 |
-| **P0** | 基础 | L1 ForceMasters (方案 A: 后处理投影) | 1d | A3, 所有拓扑的方阵 CMatrix |
+| **P0** | 基础 | L1 ForceMasters (方案 A: 后处理投影) | 1d | A3, 所有拓扑的方阵 DRRMatrix |
 | **P0** | 基础 | L1b ISP 补齐修复 (子扇区积分 IBP) | 0.5d | L1 后处理投影的前提 |
 | **P1** | A | A3 矢量 DREAM | 0.5d | A4, A5 |
 | **P1** | A | A4 Laurent 拟合器 | 1d | A5 |
@@ -597,14 +597,14 @@ $$c_S(3,t)\,s_{-1}(t) + r(t)\,P(3) = 0, \qquad -\tfrac32 c_S(4,t) + c_P(4,t) = \
 **若单人串行**：~9–11d（含 A1 文献阅读）。**若 A/B 并行**：~5–7d（A 约 4–5d，B 约 4–5d）。
 
 **最大的单点风险**：
-1. ~~**A3（矢量 DREAM）被阻**~~ — **已解阻 (2026-08-11)**：4×7/退化 CMatrix 均为 §8 所述 bug 的产物；修复后 4×4 方阵 CMatrix 直接可得
-2. ~~**DREAM 只能处理 1×1 齐次 DRR**~~ — 待用修复后的 4×4 CMatrix 重试 A3
+1. ~~**A3（矢量 DREAM）被阻**~~ — **已解阻 (2026-08-11)**：4×7/退化 DRRMatrix 均为 §8 所述 bug 的产物；修复后 4×4 方阵 DRRMatrix 直接可得
+2. ~~**DREAM 只能处理 1×1 齐次 DRR**~~ — 待用修复后的 4×4 DRRMatrix 重试 A3
 
 **新发现（A2 执行中）**：
 - DREAM `mSetSolution` 要求完整齐次解函数（调用 `FindCertificate` 验证），裸数字会被拒绝
 - DREAM `mEvaluate` 要求 `ν-ε` 形式指定维数（含展开变量），纯数字报错
 - 1×1 齐次 DRR `mat(ν)=ν²(2ν-1)²/2` 产生齐次解 `2^ν·Γ(ν-½)²·Γ(ν)²`——该解在 d=2,3,4 处**正则**（极点在 d=0,1），说明 sunrise 的物理极点来自 tadpole 耦合项，不在齐次部分中
-- Kira CMatrix (Method→"Kira") 结构：4×7 矩阵，Kira 主积分顺序为 {j[0,0,1], j[0,1,0], j[1,0,0], j[0,1,1], j[1,0,1], ...}，其中 j[1,1,1]（扇区积分）不在前列
+- Kira DRRMatrix (Method→"Kira") 结构：4×7 矩阵，Kira 主积分顺序为 {j[0,0,1], j[0,1,0], j[1,0,0], j[0,1,1], j[1,0,1], ...}，其中 j[1,1,1]（扇区积分）不在前列
 
 **缓解策略**：A2 完成后先用手工 VC111（标量情形）跑通全流程获取信心，再攻克 A3；B 轨 $n=1$ 开发完全不依赖 A。
 
@@ -612,7 +612,7 @@ $$c_S(3,t)\,s_{-1}(t) + r(t)\,P(3) = 0, \qquad -\tfrac32 c_S(4,t) + c_P(4,t) = \
 
 ## 6. 可立刻开始的行动
 
-1. **A3 重跑** — 用修复后的 4×4 方阵 CMatrix（seeds = 4 真 masters：3 products + sunset，见 §8.2）接 DREAM `CreateMasters`，提取 VC111 Laurent 数据库
+1. **A3 重跑** — 用修复后的 4×4 方阵 DRRMatrix（seeds = 4 真 masters：3 products + sunset，见 §8.2）接 DREAM `CreateMasters`，提取 VC111 Laurent 数据库
 2. **B1** — 定义 Laurent 数据库 schema + 用现有 DRRLaurent 填充 bubEqual/VC111 数据
 3. **B2** — 写 ansatz 构造器（纯符号操作）
 
@@ -627,6 +627,6 @@ $$c_S(3,t)\,s_{-1}(t) + r(t)\,P(3) = 0, \qquad -\tfrac32 c_S(4,t) + c_P(4,t) = \
 3. **matching 三层次**（§4.1→§4.2→§4.3）提供了清晰的困难度递进。
 4. **三轨并行结构**：Laurent 数据库建立（A）和 matching 引擎开发（B）解耦——B 轨用现有 $n=1$ 数据即可独立推进，不依赖 DREAM。
 
-当前瓶颈（2026-08-11 更新）：CMatrix 管道已修复（§8），4×4 方阵可用；下一步是用修复后的矩阵重跑 A3 矢量 DREAM。$n=1$ 的 DRRLaurent 管道完整可用（7 族测试通过）。
+当前瓶颈（2026-08-11 更新）：DRRMatrix 管道已修复（§8），4×4 方阵可用；下一步是用修复后的矩阵重跑 A3 矢量 DREAM。$n=1$ 的 DRRLaurent 管道完整可用（7 族测试通过）。
 
 **验证现状**：所有现有端到端验证均属于平凡情形（$c_i$ 不含 $d$-极点），此时 §4.1 阶数匹配已排除所有极点参数，无需触及 §4.2 的主积分 Laurent 系数。非平凡留数情形（sunrise $c_P$ 在 $d=3$ 的单极点）的端到端验证依赖轨道 A 和 B 的交汇（C1–C2）。

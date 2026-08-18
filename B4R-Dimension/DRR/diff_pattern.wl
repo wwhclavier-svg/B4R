@@ -13,10 +13,10 @@ norm = {x_Symbol /; SymbolName[x] === "d" :> d};
 R = (CM /. norm); Clear[CM];
 R[[1]] = UnitVector[8, 1] (d-2)^2/(4 msq^2);
 R = R /. kin;
-m8 = {j["SR212m3",1,0,1,0,0], j["SR212m3",1,1,1,0,0], j["SR212m3",0,1,0,1,1], j["SR212m3",0,1,-1,1,1],
-      j["SR212m3",1,0,1,0,1], j["SR212m3",1,-1,1,-1,1], j["SR212m3",1,1,1,1,0], j["SR212m3",1,1,1,1,1]};
+m8 = {"j"["SR212m3",1,0,1,0,0], "j"["SR212m3",1,1,1,0,0], "j"["SR212m3",0,1,0,1,1], "j"["SR212m3",0,1,-1,1,1],
+      "j"["SR212m3",1,0,1,0,1], "j"["SR212m3",1,-1,1,-1,1], "j"["SR212m3",1,1,1,1,0], "j"["SR212m3",1,1,1,1,1]};
 posOf[m_] := First[FirstPosition[m8, m, 0]];
-coeffVec[nu_List] := Module[{tgt = j["SR212m3", Sequence @@ nu], expr, v = ConstantArray[0, 8], src},
+coeffVec[nu_List] := Module[{tgt = "j"["SR212m3", Sequence @@ nu], expr, v = ConstantArray[0, 8], src},
   Which[KeyExistsQ[rules3, tgt], src = {rules3, mast3},
         KeyExistsQ[rules4, tgt], src = {rules4, mast4},
         True, Return[$Missing[nu]]];
@@ -26,7 +26,7 @@ coeffVec[nu_List] := Module[{tgt = j["SR212m3", Sequence @@ nu], expr, v = Const
 ];
 {prefR, rulesR} = RaisingDRR[top];
 analyze[nu0_] := Module[{nSub, terms, c0, sumC, va, ratios},
-  nSub = Table[Symbol["FIDev`FIDRR`Private`n"][i] -> nu0[[i]], {i, 5}];
+  nSub = Table["n"[i] -> nu0[[i]], {i, 5}];
   terms = Table[kc = (mon[[1]] /. nSub) /. kin;
     If[kc =!= 0, {kc, nu0 + mon[[2]]}, Nothing], {mon, rulesR}];
   c0 = coeffVec[nu0];

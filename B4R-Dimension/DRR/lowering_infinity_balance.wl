@@ -10,13 +10,13 @@ SetTopology["SR212m3", Association[
 ]];
 
 
-masters = {j[fam,1,0,1,0,0], j[fam,1,1,1,0,0], j[fam,0,1,0,1,1], j[fam,0,1,-1,1,1],
-  j[fam,1,0,1,0,1], j[fam,1,-1,1,-1,1], j[fam,1,1,1,1,0], j[fam,1,1,1,1,1]};
+masters = {"j"[fam,1,0,1,0,0], "j"[fam,1,1,1,0,0], "j"[fam,0,1,0,1,1], "j"[fam,0,1,-1,1,1],
+  "j"[fam,1,0,1,0,1], "j"[fam,1,-1,1,-1,1], "j"[fam,1,1,1,1,0], "j"[fam,1,1,1,1,1]};
 
 (* --- [A] LoweringDRR 的 Baikov 结构: prefactor 与 shiftRules (b_beta) --- *)
 Print["### [A] Baikov structure from LoweringDRR ###"];
 pd = {l1^2 - msq, (l1 + p)^2, l2^2 - msq, (l2 + p)^2, (l1 + l2 + p)^2 - msq};
-{pref, shiftRules} = FIDev`FIDRR`LoweringDRR[pd, {l1, l2}, {p}, {p^2 -> s}];
+{pref, shiftRules} = FIDev`LoweringDRR[pd, {l1, l2}, {p}, {p^2 -> s}];
 Print["  prefactor(d) = ", pref[d]];
 Print["  pref0 = lim d^2 pref(d) = ", Limit[d^2*pref[d], d -> Infinity]];
 Print["  # shiftRules = ", Length[shiftRules]];
@@ -34,7 +34,7 @@ lmk = LM /. kinH;
 L0num = N[(lmk /. d -> 10.0^9)*10.0^18, 30];
 
 leadVec[nu_List] := Module[{c8, dot},
-  c8 = Table[Together[Coefficient[hr[j[fam, Sequence @@ nu]], m]], {m, masters}] /. kinH /. $d -> d;
+  c8 = Table[Together[Coefficient[hr["j"[fam, Sequence @@ nu]], m]], {m, masters}] /. kinH /. $d -> d;
   dot = (nu[[1]] - 1) + (nu[[3]] - 1) + (nu[[5]] - 1);
   Table[Limit[c8[[i]]/d^dot, d -> Infinity], {i, 8}]
 ];
@@ -46,11 +46,11 @@ Print["  r (target {4,0,1,-3,1}, dot=3) = ", ToString[N[r, 6], InputForm]];
 Print["  beta terms with degree-preserving lowering (ISP-only {2,4}):"];
 Do[
   sh = shiftRules[[k, 2]];
-  cc = shiftRules[[k, 1]] /. FIDev`FIDRR`Private`n[i_] :> nu0[[i]];
+  cc = shiftRules[[k, 1]] /. "n"[i_] :> nu0[[i]];
   cc = cc /. kinH;
   nup = nu0 - sh;
   Print["    beta=", sh, "  b_beta(nu0) = ", Together[cc],
-    "   partner ", nup, "  in rules? ", KeyExistsQ[hr, j[fam, Sequence @@ nup]]],
+    "   partner ", nup, "  in rules? ", KeyExistsQ[hr, "j"[fam, Sequence @@ nup]]],
   {k, Length[shiftRules]}];
 
 Print["DONE"];

@@ -17,12 +17,12 @@ numRoots[poly_, var_] := Module[{fl, roots, fac, sol, root},
 
 top = Topology["NP222", kin];
 
-cleanName[m_j] := j[fam, Sequence @@ Drop[List @@ m, 1]];
+cleanName[m_ /; Head[m] === "j"] := "j"[fam, Sequence @@ Drop[List @@ m, 1]];
 
 (* ── 1. masters 发现 (corner 约化) ── *)
 Print["### [1] master discovery ###"];
 
-targs = j[fam, Sequence @@ #] & /@ corners;
+targs = "j"[fam, Sequence @@ #] & /@ corners;
 t0 = AbsoluteTime[];
 res = TimeConstrained[BladeReduce[top, targs, "Numeric" -> kin], 7200, $Aborted];
 If[res === $Aborted || !AssociationQ[res] || !KeyExistsQ[res, "Rules"],
@@ -36,15 +36,15 @@ seeds = Rest /@ (List @@ # & /@ masters);
 Print["### [2] DRR (raising + lowering) ###"];
 t0 = AbsoluteTime[];
 drR = TimeConstrained[DimensionalRecurrence[top, fam, masters, seeds, Direction -> "Raising", Method -> "Blade"], 7200, $Aborted];
-If[drR === $Aborted || !AssociationQ[drR] || !KeyExistsQ[drR, "CMatrix"], Print["raising FAILED"]; Quit[]];
-CM = drR["CMatrix"] /. normD;
+If[drR === $Aborted || !AssociationQ[drR] || !KeyExistsQ[drR, "RaisingDRRMatrix"], Print["raising FAILED"]; Quit[]];
+CM = drR["RaisingDRRMatrix"] /. normD;
 Print["  raising dims: ", Dimensions[CM], "  (elapsed ", Round[AbsoluteTime[] - t0], " s)"];
 DumpSave["np222_drr_raising.mx", {CM, masters, drR}];
 Print["  checkpoint saved np222_drr_raising.mx"];
 t0 = AbsoluteTime[];
 drL = TimeConstrained[DimensionalRecurrence[top, fam, masters, seeds, Direction -> "Lowering", Method -> "Blade"], 7200, $Aborted];
-If[drL === $Aborted || !AssociationQ[drL] || !KeyExistsQ[drL, "CMatrix"], Print["lowering FAILED"]; Quit[]];
-LM = drL["CMatrix"] /. normD;
+If[drL === $Aborted || !AssociationQ[drL] || !KeyExistsQ[drL, "LoweringDRRMatrix"], Print["lowering FAILED"]; Quit[]];
+LM = drL["LoweringDRRMatrix"] /. normD;
 Print["  lowering dims: ", Dimensions[LM], "  (elapsed ", Round[AbsoluteTime[] - t0], " s)"];
 DumpSave["np222_drr.mx", {CM, LM, masters, drR, drL}];
 
@@ -100,9 +100,9 @@ numRoots2[poly_, var_] := Module[{fl, roots, fac, sol, root},
   Sort[DeleteDuplicates[roots]]];
 (* 选代表性目标: topsector 的 dot-1/2 与若干子扇区 *)
 tg6 = {
-  j[fam, 2, 1, 1, 1, 1, 1, 1], j[fam, 1, 2, 1, 1, 1, 1, 1], j[fam, 1, 1, 1, 1, 1, 1, 2],
-  j[fam, 3, 1, 1, 1, 1, 1, 1], j[fam, 2, 1, 2, 1, 1, 1, 1],
-  j[fam, 2, 1, 1, 1, 1, 1, 0], j[fam, 2, 1, 0, 1, 1, 1, 1], j[fam, 0, 1, 1, 1, 1, 1, 2]};
+  "j"[fam, 2, 1, 1, 1, 1, 1, 1], "j"[fam, 1, 2, 1, 1, 1, 1, 1], "j"[fam, 1, 1, 1, 1, 1, 1, 2],
+  "j"[fam, 3, 1, 1, 1, 1, 1, 1], "j"[fam, 2, 1, 2, 1, 1, 1, 1],
+  "j"[fam, 2, 1, 1, 1, 1, 1, 0], "j"[fam, 2, 1, 0, 1, 1, 1, 1], "j"[fam, 0, 1, 1, 1, 1, 1, 2]};
 res6 = TimeConstrained[BladeReduce[top, tg6, masters, "Numeric" -> kin], 5400, $Aborted];
 If[res6 === $Aborted || !AssociationQ[res6] || !KeyExistsQ[res6, "Rules"],
   Print["  [6] reduction FAILED"],

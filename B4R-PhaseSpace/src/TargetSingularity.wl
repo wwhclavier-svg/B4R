@@ -135,9 +135,9 @@ TargetSingularity[pd_List, sprule_List, svar_Symbol, s0_, nu_List,
     ,
         (* FIRep backend: construct {U, F} for any loop order from pd + loopmom + extmom *)
         If[loopmom =!= {} && extmom =!= {},
-            Quiet[Needs["FIDev`FIRep`"]];
-            If[Length[DownValues[FIDev`FIRep`Private`SymanzikPolynomials]] > 0,
-                firepRes = FIDev`FIRep`Private`SymanzikPolynomials[
+            (* FIDev` 单上下文, 由 FIDev.wl 统一加载 *)
+            If[Length[DownValues[FIDev`Private`SymanzikPolynomials]] > 0,
+                firepRes = FIDev`Private`SymanzikPolynomials[
                     pd, loopmom, extmom, sprule];
                 {U, F} = {firepRes[[1]], firepRes[[2]]} /. zMapRules /.
                     {h_[k_Integer] /; SymbolName[h] === "x" :> z[k]};

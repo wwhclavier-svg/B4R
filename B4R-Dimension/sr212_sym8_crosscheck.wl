@@ -1,6 +1,6 @@
 (* 验证: NeatIBP sym=True 的 8 MI 用 Blade 约化到 Blade 8 masters (基等价) *)
 Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
+$FIDevRoot = "/mnt/h/work/Projects/FIDev";
 Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
 SetTopology["SR212m3", Association[
   "Label" -> "2L2P", "Loop" -> {l1, l2}, "Leg" -> {p},
@@ -15,8 +15,8 @@ neatMI8 = {{1,1,1,1,1},{1,1,1,1,0},{0,1,-1,1,1},{0,1,0,1,1},
 (* Blade 8 masters *)
 bladeM = {{1,0,1,0,0},{1,1,1,0,0},{0,1,0,1,1},{0,1,-1,1,1},
           {1,0,1,0,1},{1,-1,1,-1,1},{1,1,1,1,0},{1,1,1,1,1}};
-targets = Map[j[fam, Sequence @@ #] &, neatMI8];
-m8 = Map[j[fam, Sequence @@ #] &, bladeM];
+targets = Map["j"[fam, Sequence @@ #] &, neatMI8];
+m8 = Map["j"[fam, Sequence @@ #] &, bladeM];
 res = TimeConstrained[BladeReduce[top, targets, m8, "Numeric" -> kin], 3600, $Aborted];
 If[res === $Aborted || !AssociationQ[res], Print["FAILED"]; Quit[]];
 rules = Association[(#[[1]] -> #[[2]]) & /@ res["Rules"]];

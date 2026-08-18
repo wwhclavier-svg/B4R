@@ -8,19 +8,19 @@ SetTopology["BUB1m", Association[
   "MomCons" -> {}, "Replacements" -> {p^2 -> s}, "Top" -> {1, 1}
 ]];
 bubTop = Topology["BUB1m", {msq -> 1, s -> 3/2}];
-bubMasters = {j["BUB1m", 1, 1], j["BUB1m", 1, 0], j["BUB1m", 0, 1]};
-bubTargets = {j["BUB1m", 2, 1], j["BUB1m", 1, 2]};
+bubMasters = {"j"["BUB1m", 1, 1], "j"["BUB1m", 1, 0], "j"["BUB1m", 0, 1]};
+bubTargets = {"j"["BUB1m", 2, 1], "j"["BUB1m", 1, 2]};
 bres = BladeReduce[bubTop, bubTargets, bubMasters, "Numeric" -> {msq -> 1, s -> 3/2}];
 If[!AssociationQ[bres] || !KeyExistsQ[bres,"Rules"], Print["BUBBLE REDUCE FAIL"]; Quit[]];
 brA = Association[bres["Rules"]];
-b21 = Together[brA[j["BUB1m",2,1]] /. {msq->1, s->3/2}];
-b12 = Together[brA[j["BUB1m",1,2]] /. {msq->1, s->3/2}];
+b21 = Together[brA["j"["BUB1m",2,1]] /. {msq->1, s->3/2}];
+b12 = Together[brA["j"["BUB1m",1,2]] /. {msq->1, s->3/2}];
 Print["B[2,1] = ", Factor[b21]];
 Print["B[1,2] = ", Factor[b12]];
-cB11_21 = Together[Coefficient[b21, j["BUB1m",1,1]]];
-cB11_12 = Together[Coefficient[b12, j["BUB1m",1,1]]];
-cTad_21 = Together[Coefficient[b21, j["BUB1m",1,0]] + Coefficient[b21, j["BUB1m",0,1]]];
-cTad_12 = Together[Coefficient[b12, j["BUB1m",1,0]] + Coefficient[b12, j["BUB1m",0,1]]];
+cB11_21 = Together[Coefficient[b21, "j"["BUB1m",1,1]]];
+cB11_12 = Together[Coefficient[b12, "j"["BUB1m",1,1]]];
+cTad_21 = Together[Coefficient[b21, "j"["BUB1m",1,0]] + Coefficient[b21, "j"["BUB1m",0,1]]];
+cTad_12 = Together[Coefficient[b12, "j"["BUB1m",1,0]] + Coefficient[b12, "j"["BUB1m",0,1]]];
 Print["B[2,1]: B11 coeff = ", cB11_21, ", Tad coeff = ", cTad_21];
 Print["B[1,2]: B11 coeff = ", cB11_12, ", Tad coeff = ", cTad_12];
 
@@ -56,7 +56,7 @@ Print["C[7,*] = ", Together[Cd[[7]]]];
 
 (* 读 lowering L *)
 Get["sr212_lowering_drr.mx"];
-Ld = LM /. FIDev`FIDRR`Private`d -> d;
+Ld = LM /. "d" -> d;
 
 (* 互逆检查: C(d+2) L(d) 和 L(d-2) C(d) *)
 P = Together[(Cd /. d -> d + 2) . Ld];

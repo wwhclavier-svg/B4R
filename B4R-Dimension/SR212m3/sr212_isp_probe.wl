@@ -3,9 +3,9 @@ Get["Common.wl"];
 
 top = Topology["SR212", {s -> 1}];
 targets = {
-  j["SR212", 1, 1, 1, -1, 0],
-  j["SR212", 1, 1, 1, 0, -1],
-  j["SR212", 1, 1, 1, -1, -1]
+  "j"["SR212", 1, 1, 1, -1, 0],
+  "j"["SR212", 1, 1, 1, 0, -1],
+  "j"["SR212", 1, 1, 1, -1, -1]
 };
 
 res = TimeConstrained[BladeReduce[top, targets], 1800, $Aborted];

@@ -21,11 +21,11 @@ Blade`BLFamilyDefine[blFam, 4 - 2*eps, pd, {l1, l2}, {p}, {}, {p^2 -> s},
   {1, 0, 1, 0, 1}, kin];
 Print["[setup] Blade family defined: ", blFam];
 
-toBL[j[fam, n__]] := Blade`BL[blFam, {n}];
-toJ[Blade`BL[blFam, idx_]] := j[fam, Sequence @@ idx];
+toBL["j"[fam, n__]] := Blade`BL[blFam, {n}];
+toJ[Blade`BL[blFam, idx_]] := "j"[fam, Sequence @@ idx];
 
 (* ---- 2. 目标集 ---- *)
-preferredMasters = {j[fam, 1, 0, 1, 0, 0], j[fam, 1, 0, 1, 0, 1], j[fam, 1, -1, 1, -1, 1]};
+preferredMasters = {"j"[fam, 1, 0, 1, 0, 0], "j"[fam, 1, 0, 1, 0, 1], "j"[fam, 1, -1, 1, -1, 1]};
 genV3[] := Module[{list = {}, n1, n2, n3, n4, n5, dot, rank},
   Do[
     dot = (n1 - 1) + (n3 - 1) + (n5 - 1);
@@ -33,18 +33,18 @@ genV3[] := Module[{list = {}, n1, n2, n3, n4, n5, dot, rank},
     rank = Abs[n2] + Abs[n4];
     If[rank < 1 || rank > 3, Continue[]];
     If[dot >= 1 && rank > 2, Continue[]];
-    AppendTo[list, j[fam, n1, n2, n3, n4, n5]],
+    AppendTo[list, "j"[fam, n1, n2, n3, n4, n5]],
     {n1, 1, 3}, {n3, 1, 3}, {n5, 1, 3}, {n2, -3, 0}, {n4, -3, 0}];
   DeleteDuplicates[list]];
 v3 = genV3[];
-rank3 = {j[fam, 1, -3, 1, 0, 1], j[fam, 1, 0, 1, -3, 1],
-         j[fam, 1, -2, 1, -1, 1], j[fam, 1, -1, 1, -2, 1]};
+rank3 = {"j"[fam, 1, -3, 1, 0, 1], "j"[fam, 1, 0, 1, -3, 1],
+         "j"[fam, 1, -2, 1, -1, 1], "j"[fam, 1, -1, 1, -2, 1]};
 ushifts = {{1, 0, 1, 0, 0}, {1, 0, 0, 1, 0}, {0, 1, 1, 0, 0}, {0, 1, 0, 1, 0},
            {1, 0, 0, 0, 1}, {0, 1, 0, 0, 1}, {0, 0, 1, 0, 1}, {0, 0, 0, 1, 1}};
 suppOK[sh_, nu_] := And @@ MapThread[If[#1 === 0, True, #2 =!= 0] &, {sh, nu}];
 (* partners: 输入为 j[fam, ...] 表达式; 提取指标列表再移位 *)
-partners[jj_j] := Module[{nu = Drop[List @@ jj, 1], p = {}},
-  Do[If[suppOK[sh, nu], AppendTo[p, j[fam, Sequence @@ (nu + sh)]], Nothing], {sh, ushifts}];
+partners[jj_ /; Head[jj] === "j"] := Module[{nu = Drop[List @@ jj, 1], p = {}},
+  Do[If[suppOK[sh, nu], AppendTo[p, "j"[fam, Sequence @@ (nu + sh)]], Nothing], {sh, ushifts}];
   p];
 targets = DeleteDuplicates[Flatten[
   {v3, preferredMasters, rank3,
@@ -53,7 +53,7 @@ Print["[targets] total: ", Length[targets], "  (v3: ", Length[v3], ", rank3: ", 
       ", partners: ", Length[DeleteDuplicates[Flatten[partners /@ (preferredMasters ~Join~ rank3)]]], ")"];
 
 (* ---- 3. 不连通 ({1,3}-only) 目标: 解析 tadpole 递推 ---- *)
-discQ[j[fam, n1_, 0, n3_, 0, 0]] := True;
+discQ["j"[fam, n1_, 0, n3_, 0, 0]] := True;
 discQ[_] := False;
 tadProd[n_, m2_] := Product[If[n > 1, (d - 2 k)/(2 k m2), 1], {k, 1, n - 1}];
 analyticRules = Association[];
@@ -61,11 +61,11 @@ Do[
   If[discQ[t],
     With[{n1 = t[[2]], n3 = t[[4]]},
       analyticRules[t] = Together[tadProd[n1, msq] * tadProd[n3, msq] /. kin] *
-        j[fam, 1, 0, 1, 0, 0]]],
+        "j"[fam, 1, 0, 1, 0, 0]]],
   {t, targets}];
 Print["[analytic] disconnected targets handled: ", Length[analyticRules],
       "  e.g. j[2,0,2,0,0] -> ",
-      analyticRules[j[fam, 2, 0, 2, 0, 0]]];
+      analyticRules["j"[fam, 2, 0, 2, 0, 0]]];
 
 (* ---- 4. Blade 约化 (连通、非 master 目标) ---- *)
 (* ⚠ Blade 缓存按物理族(传播子)做键: 相同族的 BLReduce 后续调用返回整张缓存表,
@@ -81,7 +81,7 @@ rulesJ = Association[];
 If[ListQ[res] && Length[res] == Length[redTargets],
   Do[
     tgt = redTargets[[i]];
-    expr = res[[i]] /. Blade`BL[blFam, idx_] :> j[fam, Sequence @@ idx];
+    expr = res[[i]] /. Blade`BL[blFam, idx_] :> "j"[fam, Sequence @@ idx];
     exprD = Together[expr /. eps -> (4 - d)/2] /. {x_Symbol /; SymbolName[x] === "d" :> d};
     rulesJ[tgt] = exprD,
     {i, Length[redTargets]}],
@@ -96,7 +96,7 @@ Do[If[KeyExistsQ[analyticRules, t], rulesJ[t] = analyticRules[t]], {t, Keys[anal
 
 (* 文档真值抽查 (SR212m3.md §3): c_{j100} = 229/4 + 16/d + 9/(3d-2), c_{j101} = 243/8 + 1/(3d-2) *)
 Print["\n== doc-truth spot check =="];
-c1 = Table[Together[Coefficient[rulesJ[j[fam, 1, -3, 1, 0, 1]], m]], {m, preferredMasters}];
+c1 = Table[Together[Coefficient[rulesJ["j"[fam, 1, -3, 1, 0, 1]], m]], {m, preferredMasters}];
 Print["  c[j100]   = ", Factor[c1[[1]]], "   vs 229/4 + 16/d + 9/(3d-2)"];
 Print["  c[j101]   = ", Factor[c1[[2]]], "   vs 243/8 + 1/(3d-2)"];
 Print["  match j100? ", Factor[c1[[1]] - (229/4 + 16/d + 9/(3d-2))] === 0];
@@ -106,11 +106,11 @@ Print["  match j101? ", Factor[c1[[2]] - (243/8 + 1/(3d-2))] === 0];
 blMasters = Blade`BLFamilyInf[blFam]["Masters"];
 Print["[masters] Blade family masters: ", Length[blMasters], " -> ", toJ /@ blMasters];
 otherMasters = DeleteDuplicates[Flatten[
-  Cases[#, j[fam, __], Infinity] & /@ Values[rulesJ]]];
+  Cases[#, "j"[fam, __], Infinity] & /@ Values[rulesJ]]];
 Print["[masters] masters appearing in reductions (union): ",
   Length[otherMasters], " -> ", otherMasters];
 
-coeff3[nu_] := Module[{tgt = j[fam, Sequence @@ nu], expr},
+coeff3[nu_] := Module[{tgt = "j"[fam, Sequence @@ nu], expr},
   If[MemberQ[preferredMasters, tgt], Return[UnitVector[3, FirstPosition[preferredMasters, tgt][[1]]]]];
   If[!KeyExistsQ[rulesJ, tgt], Return[$Missing[nu]]];
   Table[Together[Coefficient[rulesJ[tgt], m]], {m, preferredMasters}]];

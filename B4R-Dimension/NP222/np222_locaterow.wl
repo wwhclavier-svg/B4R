@@ -5,7 +5,7 @@ Get["Common.wl"];
 top = Topology["NP222", kin];
 
 
-res = TimeConstrained[BladeReduce[top, j[fam, Sequence @@ #] & /@ corners, "Numeric" -> kin], 1800, $Aborted];
+res = TimeConstrained[BladeReduce[top, "j"[fam, Sequence @@ #] & /@ corners, "Numeric" -> kin], 1800, $Aborted];
 masters = res["Masters"];
 seeds = Rest /@ (List @@ # & /@ masters);
 drR = TimeConstrained[DimensionalRecurrence[top, fam, masters, seeds, Direction -> "Raising", Method -> "Blade"], 7200, $Aborted];
@@ -14,7 +14,7 @@ ai = drR["AllShiftedIntegrals"];
 coeffM = drR["CoefficientMatrix"];
 effM = drR["BladeMasters"];
 
-epsR = {FIDev`FIDRR`Private`epsBlade -> (4 - d)/2};
+epsR = {FIDev`Private`epsBlade -> (4 - d)/2};
 val[a_, j_] := N[coeffM[[a, j]] /. kin /. epsR /. d -> 5];
 
 (* 对异常行 a=37: 列出它非零列的 effM sectors, 找出哪个目标 sector ⊇ 它们 *)

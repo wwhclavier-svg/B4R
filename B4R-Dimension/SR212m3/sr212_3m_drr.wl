@@ -5,9 +5,9 @@ Get["Common.wl"];
 
 
 masters = {
-  j[fam, 1, 0, 1, 0, 0],
-  j[fam, 1, 0, 1, 0, 1],
-  j[fam, 1, -1, 1, -1, 1]
+  "j"[fam, 1, 0, 1, 0, 0],
+  "j"[fam, 1, 0, 1, 0, 1],
+  "j"[fam, 1, -1, 1, -1, 1]
 };
 seeds = Rest /@ (List @@ # & /@ masters);
 
@@ -22,10 +22,10 @@ dr = TimeConstrained[
   7200, $Aborted];
 
 If[dr === $Aborted, Print["TIMEOUT"]; Quit[]];
-If[!AssociationQ[dr] || !KeyExistsQ[dr, "CMatrix"],
+If[!AssociationQ[dr] || !KeyExistsQ[dr, "RaisingDRRMatrix"],
   Print["DRR failed: ", dr]; Quit[]];
 
-CM = dr["CMatrix"];
+CM = dr["RaisingDRRMatrix"];
 Print["CMatrix dimensions: ", Dimensions[CM]];
 Print["Prefactor[d] = ", dr["Prefactor"][d]];
 Print["BladeMasters: ", cleanName /@ dr["BladeMasters"]];

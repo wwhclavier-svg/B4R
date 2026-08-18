@@ -3,7 +3,7 @@ Get["Common.wl"];
 
 (* lowering L (完整) *)
 Get["sr212_lowering_drr.mx"];
-Ld = (LM /. FIDev`FIDRR`Private`d -> d) /. {msq -> 1, s -> 3/2};
+Ld = (LM /. "d" -> d) /. {msq -> 1, s -> 3/2};
 
 (* raising C: 连通行来自子图 U 计算 (L=2, 号=+1) *)
 Get["sr212_raising_subgraph2.mx"];

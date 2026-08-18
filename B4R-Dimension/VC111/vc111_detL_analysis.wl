@@ -2,7 +2,7 @@
 (* 2026-08-14: 用户假设的反例检验 — det L 有零点的族上, 机制是否活跃 *)
 (* 旧记录: det C(d) = -192/((d-1)d^7) (m=1) — 若成立则 det L(d) = (d+1)(d+2)^7/192 有零点 {-1,-2} *)
 Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
+$FIDevRoot = "/mnt/h/work/Projects/FIDev";
 Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
 RegisterAllFamilies[];
 
@@ -18,23 +18,23 @@ numRoots[poly_, var_] := Module[{fl, roots, fac, sol, root},
 num = {m1 -> 1, m2 -> 2, m3 -> 3};   (* 不等质量: 4-master 基非简并 (等质量 m1=m2=m3 下 3 个 product 简并为 T^2, det C=0) *)
 top = Topology["VC111", num];
 fam = "VC111";
-cleanName[m_j] := j[fam, Sequence @@ Drop[List @@ m, 1]];
+cleanName[m_ /; Head[m] === "j"] := "j"[fam, Sequence @@ Drop[List @@ m, 1]];
 (* 4 真 master 基 (status §8.2): 3 product + sunset *)
-masters = {j[fam,0,1,1], j[fam,1,0,1], j[fam,1,1,0], j[fam,1,1,1]};
+masters = {"j"[fam,0,1,1], "j"[fam,1,0,1], "j"[fam,1,1,0], "j"[fam,1,1,1]};
 seeds = Rest /@ (List @@ # & /@ masters);
 
 t0 = AbsoluteTime[];
 drR = TimeConstrained[DimensionalRecurrence[top, fam, masters, seeds, Direction -> "Raising", Method -> "Blade"], 3600, $Aborted];
-If[drR === $Aborted || !AssociationQ[drR] || !KeyExistsQ[drR, "CMatrix"], Print["raising FAILED"]; Quit[]];
-CM = drR["CMatrix"] /. normD;
+If[drR === $Aborted || !AssociationQ[drR] || !KeyExistsQ[drR, "RaisingDRRMatrix"], Print["raising FAILED"]; Quit[]];
+CM = drR["RaisingDRRMatrix"] /. normD;
 effR = drR["BladeMasters"];
 Print["raising dims: ", Dimensions[CM], "  BladeMasters: ", Length[effR], "  (elapsed ", Round[AbsoluteTime[] - t0], " s)"];
 If[Length[effR] != 4, Print["WARNING: fallback to ", Length[effR], " masters"]];
 
 t0 = AbsoluteTime[];
 drL = TimeConstrained[DimensionalRecurrence[top, fam, masters, seeds, Direction -> "Lowering", Method -> "Blade"], 3600, $Aborted];
-If[drL === $Aborted || !AssociationQ[drL] || !KeyExistsQ[drL, "CMatrix"], Print["lowering FAILED"]; Quit[]];
-LM = drL["CMatrix"] /. normD;
+If[drL === $Aborted || !AssociationQ[drL] || !KeyExistsQ[drL, "LoweringDRRMatrix"], Print["lowering FAILED"]; Quit[]];
+LM = drL["LoweringDRRMatrix"] /. normD;
 Print["lowering dims: ", Dimensions[LM], "  (elapsed ", Round[AbsoluteTime[] - t0], " s)"];
 
 cm = CM /. num; lm = LM /. num;

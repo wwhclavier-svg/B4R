@@ -47,7 +47,7 @@ Do[ks = Select[targetsA, dotOf[#] == dk &];
     Sort[DeleteDuplicates[Flatten[Keys /@ tgtPoles /@ ks]]],
     "  degD 范围 ", Min[tgtDeg /@ ks], "..", Max[tgtDeg /@ ks]],
   {dk, 0, 4}];
-Print["corner 极点: ", tgtPoles[j[fam, 1, 1, 1, 1, 1]]];
+Print["corner 极点: ", tgtPoles["j"[fam, 1, 1, 1, 1, 1]]];
 
 Print["\n================================================================"];
 Print["[2] R 元素极点扫描 + kappa=1/d 分析"];

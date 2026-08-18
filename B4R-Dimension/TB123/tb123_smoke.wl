@@ -9,9 +9,9 @@ Print["Top: ", TopSector[Topology["TB123"]]];
 
 Print["=== Smoke: BladeReduce on corner + dotted targets ==="];
 targets = {
-  j[fam, 1, 1, 1, 1, 1, 1, 0],   (* corner *)
-  j[fam, 2, 1, 1, 1, 1, 1, 0],   (* dot=1 *)
-  j[fam, 1, 1, 1, 1, 1, 1, -1]   (* rank=1 ISP *)
+  "j"[fam, 1, 1, 1, 1, 1, 1, 0],   (* corner *)
+  "j"[fam, 2, 1, 1, 1, 1, 1, 0],   (* dot=1 *)
+  "j"[fam, 1, 1, 1, 1, 1, 1, -1]   (* rank=1 ISP *)
 };
 t0 = AbsoluteTime[];
 res = TimeConstrained[

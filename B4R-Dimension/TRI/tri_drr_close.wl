@@ -1,17 +1,17 @@
 (* TRI (1-loop 3点): 检验 lowering/raising DRR 闭合 *)
 Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
+$FIDevRoot = "/mnt/h/work/Projects/FIDev";
 Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
 RegisterAllFamilies[];
 
 num = {m1 -> 1, m2 -> 2, m3 -> 3, M1 -> 4, M2 -> 5, M3 -> 6};
 top = Topology["TRI", num];
 fam = "TRI";
-cleanName[m_j] := j[fam, Sequence @@ Drop[List @@ m, 1]];
+cleanName[m_ /; Head[m] === "j"] := "j"[fam, Sequence @@ Drop[List @@ m, 1]];
 
 (* 完整主积分基: 约化所有 corner *)
 corners = Select[Tuples[{0,1},3], Total[#] >= 1 &];
-targets = j[fam, Sequence @@ #] & /@ corners;
+targets = "j"[fam, Sequence @@ #] & /@ corners;
 res = BladeReduce[top, targets, "Numeric" -> num];
 If[!AssociationQ[res] || !KeyExistsQ[res,"Rules"], Print["FAIL masters"]; Quit[]];
 masters = res["Masters"];
@@ -21,11 +21,11 @@ seeds = Rest /@ (List @@ # & /@ masters);
 (* raising & lowering *)
 drR = TimeConstrained[DimensionalRecurrence[top, fam, masters, seeds, Direction -> "Raising", Method -> "Blade"], 7200, $Aborted];
 drL = TimeConstrained[DimensionalRecurrence[top, fam, masters, seeds, Direction -> "Lowering", Method -> "Blade"], 7200, $Aborted];
-If[!AssociationQ[drR] || !KeyExistsQ[drR,"CMatrix"], Print["FAIL raising"]; Quit[]];
-If[!AssociationQ[drL] || !KeyExistsQ[drL,"CMatrix"], Print["FAIL lowering"]; Quit[]];
+If[!AssociationQ[drR] || !KeyExistsQ[drR,"RaisingDRRMatrix"], Print["FAIL raising"]; Quit[]];
+If[!AssociationQ[drL] || !KeyExistsQ[drL,"LoweringDRRMatrix"], Print["FAIL lowering"]; Quit[]];
 
-Cd = drR["CMatrix"] /. FIDev`FIDRR`Private`d -> d;
-Ld = drL["CMatrix"] /. FIDev`FIDRR`Private`d -> d;
+Cd = drR["RaisingDRRMatrix"] /. "d" -> d;
+Ld = drL["LoweringDRRMatrix"] /. "d" -> d;
 effR = drR["BladeMasters"]; effL = drL["BladeMasters"];
 Print["Raising C dims: ", Dimensions[Cd], "  masters: ", Length[effR]];
 Print["Lowering L dims: ", Dimensions[Ld], "  masters: ", Length[effL]];

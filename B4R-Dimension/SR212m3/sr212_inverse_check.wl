@@ -3,12 +3,12 @@ Get["Common.wl"];
 
 (* raising C(d): J(d-2) = C(d) J(d) *)
 Get["sr212_3m_drr8.mx"];
-Cd = CM /. FIDev`FIDRR`Private`d -> d;
+Cd = CM /. "d" -> d;
 Print["C dims: ", Dimensions[Cd]];
 
 (* lowering L(d): J(d+2) = L(d) J(d) *)
 Get["sr212_lowering_drr.mx"];
-Ld = LM /. FIDev`FIDRR`Private`d -> d;
+Ld = LM /. "d" -> d;
 Print["L dims: ", Dimensions[Ld]];
 
 (* 组合: C(d+2) L(d) 和 L(d-2) C(d) *)

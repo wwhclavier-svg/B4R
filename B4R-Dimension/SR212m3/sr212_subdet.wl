@@ -5,7 +5,7 @@ idx = {1,3,4,5,6};
 
 (* lowering L *)
 Get["sr212_lowering_drr.mx"];
-Ld = (LM /. FIDev`FIDRR`Private`d -> d) /. {msq -> 1, s -> 3/2};
+Ld = (LM /. "d" -> d) /. {msq -> 1, s -> 3/2};
 Ls = Ld[[idx, idx]];
 detL = Together[Det[Ls]];
 Print["=== Lowering L, submatrix {1,3,4,5,6} ==="];

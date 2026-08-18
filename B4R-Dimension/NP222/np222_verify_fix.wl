@@ -10,15 +10,15 @@ top = Topology["NP222", kin];
 (* masters: 缓存 corner 约化 *)
 
 t0 = AbsoluteTime[];
-res = TimeConstrained[BladeReduce[top, j[fam, Sequence @@ #] & /@ corners, "Numeric" -> kin], 1800, $Aborted];
+res = TimeConstrained[BladeReduce[top, "j"[fam, Sequence @@ #] & /@ corners, "Numeric" -> kin], 1800, $Aborted];
 masters = res["Masters"];
 Print["masters: ", Length[masters], "  (", Round[AbsoluteTime[] - t0], " s)"];
 seeds = Rest /@ (List @@ # & /@ masters);
 
 t0 = AbsoluteTime[];
 drR = TimeConstrained[DimensionalRecurrence[top, fam, masters, seeds, Direction -> "Raising", Method -> "Blade"], 7200, $Aborted];
-If[drR === $Aborted || !AssociationQ[drR] || !KeyExistsQ[drR, "CMatrix"], Print["raising FAILED"]; Quit[]];
-CM = drR["CMatrix"] /. {x_Symbol /; SymbolName[x] === "d" :> d};
+If[drR === $Aborted || !AssociationQ[drR] || !KeyExistsQ[drR, "RaisingDRRMatrix"], Print["raising FAILED"]; Quit[]];
+CM = drR["RaisingDRRMatrix"] /. {x_Symbol /; SymbolName[x] === "d" :> d};
 effM = drR["BladeMasters"];
 Print["raising dims: ", Dimensions[CM], "  effMasters: ", Length[effM], "  (", Round[AbsoluteTime[] - t0], " s)"];
 DumpSave["np222_drr_raising_v2.mx", {CM, masters, effM, drR}];

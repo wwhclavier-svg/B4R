@@ -3,7 +3,7 @@ Get["Common.wl"];
 
 Get["../SR212m3/sr212_3m_isp_rules_v3.mx"]; rules3 = rulesA; mast3 = mast; Clear[rulesA, mast, targets];
 Get["../SR212m3/sr212_3m_isp_rules_v4.mx"]; rules4 = rulesA; mast4 = mast; Clear[rulesA, mast, targets];
-coeff3[nu_List] := Module[{tgt = j["SR212m3", Sequence @@ nu], expr, src},
+coeff3[nu_List] := Module[{tgt = "j"["SR212m3", Sequence @@ nu], expr, src},
   Which[KeyExistsQ[rules3, tgt], src = {rules3, mast3},
         KeyExistsQ[rules4, tgt], src = {rules4, mast4},
         True, Return[$Missing[nu]]];
@@ -22,7 +22,7 @@ Get["../SR212m3/sr212_3m_drr8.mx"];
 norm = {x_Symbol /; SymbolName[x] === "d" :> d};
 R = (CM /. norm); R[[1]] = UnitVector[8, 1] (d-2)^2/(4 msq^2); R = R /. kin;
 c0 = ConstantArray[0, 8];
-expr = rules3[j["SR212m3", 1, -2, 1, 0, 1]];
+expr = rules3["j"["SR212m3", 1, -2, 1, 0, 1]];
 Do[pp = {1, 5, 6}[[i]]; c0[[pp]] = Coefficient[expr, mast3[[i]]], {i, 3}];
 c0 = c0 /. kin /. $d -> d;
 lhs = Together[(c0 /. d -> d - 2) . R][[{1, 5, 6}]];

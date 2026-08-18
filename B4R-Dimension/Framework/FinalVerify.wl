@@ -1,7 +1,7 @@
 (* FinalVerify.wl — essential pipeline checks *)
 Off[General::shdw];
 testDir = DirectoryName[$InputFileName];
-$FIDevRoot = AbsoluteFileName[FileNameJoin[{testDir, "..", "..", "FIDev"}]];
+$FIDevRoot = "/mnt/h/work/Projects/FIDev";
 Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
 Get[FileNameJoin[{testDir, "DimBootstrap.wl"}]];
 Get[FileNameJoin[{testDir, "BootstrapCoefficient.wl"}]];
@@ -11,7 +11,7 @@ check[desc_, cond_] := If[cond, pass++; Print["  PASS: ", desc], fail++; Print["
 
 Print["=== T1: bubEqual BootstrapCoefficient ===\n"];
 top1 = Topology["bubEqual"];
-bs1 = BootstrapCoefficient[top1, j["bubEqual", 1, 2],
+bs1 = BootstrapCoefficient[top1, "j"["bubEqual", 1, 2],
     "RM" -> 2, "SM" -> 0, "DRR" -> True];
 BootstrapReport[bs1];
 
@@ -28,16 +28,16 @@ If[Length[bs1["Coefficients"]] >= 2,
     check["c_2(5) = 2/3",  Abs[c2 - 2/3] < 0.01];
 ];
 
-If[AssociationQ[bs1["DRR"]] && MatrixQ[bs1["DRR"]["CMatrix"]],
-    cm = bs1["DRR"]["CMatrix"];
+If[AssociationQ[bs1["DRR"]] && MatrixQ[bs1["DRR"]["LoweringDRRMatrix"]],
+    cm = bs1["DRR"]["LoweringDRRMatrix"];
     nz = Count[Flatten[cm /. {$d -> 3, m1 -> 1, s -> 1} // N // Chop],
         x_ /; Abs[x] > 10^-12];
-    check["bubEqual CMatrix non-zero", nz > 0];
+    check["bubEqual LoweringDRRMatrix non-zero", nz > 0];
 ];
 
 Print["\n=== T2: VC111 BootstrapCoefficient ===\n"];
 top2 = Topology["VC111"];
-bs2 = BootstrapCoefficient[top2, j["VC111", 2, 1, 1],
+bs2 = BootstrapCoefficient[top2, "j"["VC111", 2, 1, 1],
     "RM" -> 3, "SM" -> 0, "DRR" -> False];
 BootstrapReport[bs2];
 

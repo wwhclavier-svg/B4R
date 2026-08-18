@@ -7,13 +7,13 @@ Print["旧 v2: dims ", Dimensions[CMold], "  effR len ", Length[effRold]];
 (* 用当前 BladeDRR 重跑 raising *)
 
 
-masters = {j[fam,1,0,1,0,0], j[fam,1,1,1,0,0], j[fam,0,1,0,1,1], j[fam,0,1,-1,1,1],
-  j[fam,1,0,1,0,1], j[fam,1,-1,1,-1,1], j[fam,1,1,1,1,0], j[fam,1,1,1,1,1]};
+masters = {"j"[fam,1,0,1,0,0], "j"[fam,1,1,1,0,0], "j"[fam,0,1,0,1,1], "j"[fam,0,1,-1,1,1],
+  "j"[fam,1,0,1,0,1], "j"[fam,1,-1,1,-1,1], "j"[fam,1,1,1,1,0], "j"[fam,1,1,1,1,1]};
 seeds = Rest /@ (List @@ # & /@ masters);
 drR = TimeConstrained[DimensionalRecurrence[Topology["SR212m3"], fam, masters, seeds,
       Direction -> "Raising", Method -> "Blade"], 3600, $Aborted];
 If[drR === $Aborted || !AssociationQ[drR], Print["raising FAILED"]; Quit[]];
-CMnew = drR["CMatrix"];
+CMnew = drR["RaisingDRRMatrix"];
 effMnew = drR["BladeMasters"];
 Print["新 (当前代码): dims ", Dimensions[CMnew], "  effM len ", Length[effMnew]];
 (* 数值比较: 任意上下文符号统一数值化 *)

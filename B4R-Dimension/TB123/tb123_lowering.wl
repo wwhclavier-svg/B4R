@@ -10,8 +10,8 @@ t0 = AbsoluteTime[];
 drL = TimeConstrained[DimensionalRecurrence[top, fam, effR, seeds,
       Direction -> "Lowering", Method -> "Blade"], 3600, $Aborted];
 If[drL === $Aborted, Print["LOWERING TIMEOUT"]; Quit[]];
-If[!AssociationQ[drL] || !KeyExistsQ[drL, "CMatrix"], Print["LOWERING FAILED: ", drL]; Quit[]];
-CMl = drL["CMatrix"] /. normD;
+If[!AssociationQ[drL] || !KeyExistsQ[drL, "LoweringDRRMatrix"], Print["LOWERING FAILED: ", drL]; Quit[]];
+CMl = drL["LoweringDRRMatrix"] /. normD;
 Print["L dims: ", Dimensions[CMl], "  (elapsed ", Round[AbsoluteTime[] - t0], " s)"];
 DumpSave["tb123_lowering.mx", {CMl, effR, drL}];
 Print["saved tb123_lowering.mx"];

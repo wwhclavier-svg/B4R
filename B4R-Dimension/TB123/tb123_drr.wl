@@ -17,8 +17,8 @@ t0 = AbsoluteTime[];
 drR = TimeConstrained[DimensionalRecurrence[top, fam, masters, seeds,
       Direction -> "Raising", Method -> "Blade"], 5400, $Aborted];
 If[drR === $Aborted, Print["RAISING TIMEOUT"]; Quit[]];
-If[!AssociationQ[drR] || !KeyExistsQ[drR, "CMatrix"], Print["RAISING FAILED: ", drR]; Quit[]];
-CM = drR["CMatrix"] /. normD;
+If[!AssociationQ[drR] || !KeyExistsQ[drR, "RaisingDRRMatrix"], Print["RAISING FAILED: ", drR]; Quit[]];
+CM = drR["RaisingDRRMatrix"] /. normD;
 effR = drR["BladeMasters"];
 Print["  dims: ", Dimensions[CM], "  BladeMasters: ", Length[effR],
       "  (elapsed ", Round[AbsoluteTime[] - t0], " s)"];
@@ -30,9 +30,9 @@ If[Dimensions[CM][[1]] != Dimensions[CM][[2]],
   drR2 = TimeConstrained[DimensionalRecurrence[top, fam, effR, seeds2,
         Direction -> "Raising", Method -> "Blade"], 5400, $Aborted];
   If[drR2 === $Aborted, Print["RAISING REBUILD TIMEOUT"]; Quit[]];
-  If[!AssociationQ[drR2] || !KeyExistsQ[drR2, "CMatrix"],
+  If[!AssociationQ[drR2] || !KeyExistsQ[drR2, "RaisingDRRMatrix"],
     Print["REBUILD FAILED: ", drR2]; Quit[]];
-  CM = drR2["CMatrix"] /. normD;
+  CM = drR2["RaisingDRRMatrix"] /. normD;
   effR = drR2["BladeMasters"];
   Print["  rebuilt dims: ", Dimensions[CM], "  BladeMasters: ", Length[effR],
         "  (elapsed ", Round[AbsoluteTime[] - t0], " s)"];

@@ -1,7 +1,7 @@
 (* KiraReliability.wl — multi-topology KiraReduce in correct order *)
 Off[General::shdw];
 testDir=DirectoryName[$InputFileName];
-$FIDevRoot=AbsoluteFileName[FileNameJoin[{testDir,"..","..","FIDev"}]];
+$FIDevRoot="/mnt/h/work/Projects/FIDev";
 Get[FileNameJoin[{$FIDevRoot,"FIDev.wl"}]];
 
 pass=0;fail=0;
@@ -18,7 +18,7 @@ SetTopology["Sun2Lx",<|"Label"->"Sun2Lx","Loop"->{l1,l2},"Leg"->{p1},
     "Propagators"->{l1^2-m^2,l2^2-m^2,-m^2+(l1+l2-p1)^2},
     "MomCons"->{p2->-p1},"Replacements"->{p1^2->t},"Top"->{1,1,1}|>];
 top1=Topology["Sun2Lx"];
-r1=KiraReduce[top1,{j["Sun2Lx",1,1,1],j["Sun2Lx",2,1,1],j["Sun2Lx",1,1,0]},
+r1=KiraReduce[top1,{"j"["Sun2Lx",1,1,1],"j"["Sun2Lx",2,1,1],"j"["Sun2Lx",1,1,0]},
     "RM"->2,"SM"->0,"IntegralFile"->"kr1",
     "WorkingDir"->"/root/kira_projects/KR1","Cache"->False,Verbose->False];
 ck["Sun2Lx KiraReduce",AssociationQ[r1]&&Length[r1["Rules"]]>0];
@@ -29,7 +29,7 @@ Print["\n=== 2. bubEqual (1L, separate session would be ideal) ===\n"];
    polluted Global`, bubEqual's YAML may be corrupted. If it fails,
    the workaround is: run bubEqual in a fresh math process. *)
 top2=Topology["bubEqual"];
-r2=KiraReduce[top2,{j["bubEqual",1,2],j["bubEqual",1,0],j["bubEqual",0,1],j["bubEqual",1,1]},
+r2=KiraReduce[top2,{"j"["bubEqual",1,2],"j"["bubEqual",1,0],"j"["bubEqual",0,1],"j"["bubEqual",1,1]},
     "RM"->2,"SM"->0,"IntegralFile"->"kr2",
     "WorkingDir"->"/root/kira_projects/KR2","Cache"->False,Verbose->False];
 (* Check YAML instead of just pass/fail *)

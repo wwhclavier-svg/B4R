@@ -7,20 +7,22 @@
 (*   semi    — 半自举采样重构, 实际极点参数化 (原 bootstrap_semi)  *)
 (*   clean   — 干净自举, R/L 由 FIDev DimensionalRecurrence 生成  *)
 (*             (原 bootstrap_clean; 缓存优先, 缺缓存内联生成)      *)
+(*   trans   — 传播极点搬运 (2026-08-18): 传播极点主部由链搬运公式 *)
+(*             直接代入, 非自由未知量; 阶数由链预言               *)
 (* 算法说明见 `../对偶差分方程bootstrap-程序.md`;                  *)
 (* 理论背景见 `../B4R-Dimension.md` §2。                          *)
 (*                                                              *)
 (* 用法: wolframscript -script bootstrap_tb123.wl [mode]        *)
-(*       mode ∈ {laurent, kr, semi, clean}, 默认 laurent        *)
+(*       mode ∈ {laurent, kr, semi, clean, trans}, 默认 laurent *)
 (* ============================================================ *)
 
 (* ---------- 0. 模式选择 ---------- *)
 mode = "laurent";
 If[Length[$ScriptCommandLine] >= 2,
   m0 = $ScriptCommandLine[[-1]];
-  If[MemberQ[{"laurent", "kr", "semi", "clean"}, m0], mode = m0,
+  If[MemberQ[{"laurent", "kr", "semi", "clean", "trans"}, m0], mode = m0,
     Print["警告: 未知模式 '", m0, "', 用默认 laurent"]]];
-Print["== 模式: ", mode, "  (laurent/kr/semi/clean)"];
+Print["== 模式: ", mode, "  (laurent/kr/semi/clean/trans)"];
 
 (* ---------- 1. 加载 (共用) ---------- *)
 Get["/root/blade/Blade.wl"];
@@ -59,9 +61,9 @@ Switch[mode,
       t0 = AbsoluteTime[];
       drR = TimeConstrained[DimensionalRecurrence[Topology[fam], fam, masters, seeds,
         Direction -> "Raising", Method -> "Blade"], 5400, $Aborted];
-      If[drR === $Aborted || !AssociationQ[drR] || !KeyExistsQ[drR, "CMatrix"],
+      If[drR === $Aborted || !AssociationQ[drR] || !KeyExistsQ[drR, "RaisingDRRMatrix"],
         Print["RAISING FAILED"]; Quit[]];
-      R22 = drR["CMatrix"] /. {FIDev`FIDRR`Private`d :> dR, d :> dR};
+      R22 = drR["RaisingDRRMatrix"] /. {"d" :> dR, d :> dR};
       Print["  R(d) ", Dimensions[R22], " (elapsed ", Round[AbsoluteTime[] - t0], " s)"];
       DumpSave[RCache, R22]];
     If[FileExistsQ[LCache],
@@ -70,9 +72,9 @@ Switch[mode,
       t0 = AbsoluteTime[];
       drL = TimeConstrained[DimensionalRecurrence[Topology[fam], fam, masters, seeds,
         Direction -> "Lowering", Method -> "Blade"], 5400, $Aborted];
-      If[drL === $Aborted || !AssociationQ[drL] || !KeyExistsQ[drL, "CMatrix"],
+      If[drL === $Aborted || !AssociationQ[drL] || !KeyExistsQ[drL, "LoweringDRRMatrix"],
         Print["LOWERING FAILED"]; Quit[]];
-      L22 = drL["CMatrix"] /. {FIDev`FIDRR`Private`d :> dR, d :> dR};
+      L22 = drL["LoweringDRRMatrix"] /. {"d" :> dR, d :> dR};
       Print["  L(d) ", Dimensions[L22], " (elapsed ", Round[AbsoluteTime[] - t0], " s)"];
       DumpSave[LCache, L22]];
     (* lowering 对偶方程结论 (2026-08-17): closure R(d+2)·L(d)=I 已验证,
@@ -88,7 +90,7 @@ Print["R(d) 尺寸: ", Dimensions[R22]];
 (* ---------- 2. 共用工具 ---------- *)
 R22k = Together /@ (R22 /. kinNum);
 
-(* U 单项式移位项: {kc, ν+α}, kc = ∏_{a:α_a=1} ν_a *)
+(* U 单项式移位项: {(ν)^α, ν+α}, (ν)^α = ∏_a (ν_a)^{α_a} (= (ν+α−1)_α, α_a∈{0,1}, 上升 Pochhammer 记号) *)
 sm = SymanzikMonomials[Topology[fam]];
 uTerms[nu0_] := Module[{out = {}},
   Do[
@@ -99,13 +101,13 @@ uTerms[nu0_] := Module[{out = {}},
   out];
 
 (* Blade 系数向量: 数值化 (代入 kinNum) — laurent/kr/clean 验证用 *)
-coeffBlade[nu_List] := Module[{tgt = FIDev`FIIBP`"j"[fam, Sequence @@ nu], pos},
+coeffBlade[nu_List] := Module[{tgt = FIDev`FIIBP`j[fam, Sequence @@ nu], pos},
   pos = First[FirstPosition[effM22, tgt, {0}]];
   If[pos > 0, Return[UnitVector[nm, pos]]];
   If[!KeyExistsQ[rulesB, tgt], Return[$Missing[nu]]];
   Table[Together[Coefficient[rulesB[tgt], m] /. kinNum], {m, effM22}]];
 (* Blade 系数向量: 符号 (不代入 kinNum) — semi/clean(numBackend) 用 *)
-coeffSym[nu_List] := Module[{tgt = FIDev`FIIBP`"j"[fam, Sequence @@ nu], pos},
+coeffSym[nu_List] := Module[{tgt = FIDev`FIIBP`j[fam, Sequence @@ nu], pos},
   pos = First[FirstPosition[effM22, tgt, {0}]];
   If[pos > 0, Return[UnitVector[nm, pos]]];
   If[!KeyExistsQ[rulesB, tgt], Return[$Missing[nu]]];
@@ -152,7 +154,7 @@ actualPoles[nu_] := Module[{cv = coeffSym[nu], poles, out = {}, kk, p, nminVals}
   out];
 
 (* ---------- 3. 模式 laurent: 核约化 + k_max 递增, Laurent 匹配 ---------- *)
-(* 对偶方程 E(d) = c_ν(d)·R(d+2) − Σ U_α kc c_{ν+α}(d+2) ≡ 0,
+(* 对偶方程 E(d) = c_ν(d)·R(d+2) − Σ U_α (ν)^α c_{ν+α}(d+2) ≡ 0,
    在每候选极点逐阶提取 Laurent 系数; k_max 从 1 递增, 检出真实极点阶数. *)
 bootLaurent[nu_List, partnerData_ : Automatic, degPoly0_: 2, kmaxLimit_: 4] := Module[
   {P, terms, pd, kmaxCur, done, result, knownR, vars, cAns, Eexpr, eqs, sol,
@@ -287,6 +289,177 @@ runKR[] := Module[{testNus, kk},
   testNus = {{1, 1, 1, 1, 1, 1, 0}, {1, 1, 1, 1, 1, 1, -1}};
   Do[bootKR[testNus[[kk]]], {kk, 2}]];
 
+(* ---------- 4.5 模式 trans: 传播极点搬运 (2026-08-18) ---------- *)
+(* 链结构实现:
+   吸收极点 (leadM(p+2) 奇异, kd>0): 主部 ∈ ker[leadM]^T, 核基参数化 (同 laurent);
+   传播极点 (kd=0): 主部由搬运公式
+     PP[c_ν](p) = [Σ_α (ν)^α·PP[c_{ν+α}](p+2)] · R(p+2)^{-1}
+   直接从伙伴 Laurent 代入, 不再作为自由 22 维未知量;
+   极点阶数由链预言: m_p = max_α m_α − q, q = R^{-1} 在 p+2 的零点阶
+   (透传点/L零点 q=1, 正则点 q=0; 无伙伴极点且 q=0 ⟹ 候选为伪极点, 直接删).
+   多个伙伴链的贡献在 α 求和中线性叠加 (并集, 非直和). *)
+bootTransport[nu_, degPoly0_ : 2, kAbsLimit_ : 4] := Module[
+  {P, terms, Rinv, info, class, qOf, mPOf, vOf, kAbsCur, done, result, vars,
+   cAns, Eexpr, eqs, eqsM, bvec, nullSp, sol, kk, p, sp, kb, kd, k, j, i, a0,
+   kc, nuP, cv, riSer, pSer, mPartner, q, mP, n, cf, nv, nvL, t0, rhsBase, bad,
+   pSerCache, leadExp, svec, smat, hList, TList, vList},
+  P = candPoles[nu];
+  terms = uTerms[nu];
+  Rinv = Inverse[R22k];
+  info = {};
+  t0 = AbsoluteTime[];
+  pSerCache = <||>;
+  (* 首非零 Laurent 指数 (向量 dp=1 / 矩阵 dp=2; 全零 → Infinity 跳过) *)
+  leadExp[ser_, dp_] := Min[Select[Flatten[Map[
+    If[Head[#] === SeriesData, #[[4]]/#[[6]], If[# === 0, Infinity, 0]] &, ser, {dp}]],
+    # < Infinity &] /. {} -> {0}];
+  (* 向量/矩阵在 d=sp 处 (d-sp)^k 的系数 *)
+  svec[ser_, k_] := Map[If[Head[#] === SeriesData,
+    With[{cf = #[[3]], nmin = #[[4]], den = #[[6]]},
+      If[IntegerQ[nmin/den] && nmin/den <= k <= #[[5]], cf[[k - nmin/den + 1]], 0]],
+    If[k === 0, #, 0]] &, ser, {1}];
+  smat[ser_, k_] := Map[If[Head[#] === SeriesData,
+    With[{cf = #[[3]], nmin = #[[4]], den = #[[6]]},
+      If[IntegerQ[nmin/den] && nmin/den <= k <= #[[5]], cf[[k - nmin/den + 1]], 0]],
+    If[k === 0, #, 0]] &, ser, {2}];
+  (* 伙伴 Laurent 缓存 (键 {nuP, sp}) *)
+  pSerGet[nuP_, sp_] := If[KeyExistsQ[pSerCache, {nuP, sp}], pSerCache[{nuP, sp}],
+    With[{cv = coeffBlade[nuP]},
+      If[VectorQ[cv] && ! MemberQ[cv, $Missing],
+        pSerCache[{nuP, sp}] = Series[cv, {dR, sp, 6}],
+        $Missing]]];
+  (* --- 极点分类 + 传播极点搬运数据 --- *)
+  Do[
+    p = P[[kk]]; sp = p + 2;
+    kb = absorbKer[sp];
+    kd = If[kb === $Failed, 0, Length[kb]];
+    If[kd > 0,
+      class[p] = "absorb";
+      AppendTo[info, {p, "absorb", kd}],
+      class[p] = "prop";
+      riSer = Series[Rinv, {dR, sp, 6}];
+      q = leadExp[riSer, 2];
+      If[q < 0, Print["  [trans] 警告: sp=", sp, " Rinv 有极点 (应属吸收), 按 q=0"]; q = 0];
+      qOf[p] = q;
+      (* 伙伴在 sp 的极点阶数 (max); 缺失伙伴跳过 (全部缺失才退回自由残量) *)
+      mPartner = 0; nMissing = 0;
+      Do[
+        kc = terms[[a0, 1]]; nuP = terms[[a0, 2]];
+        pSer = pSerGet[nuP, sp];
+        If[pSer === $Missing,
+          nMissing++,
+          mPartner = Max[mPartner, -Min[Select[
+            Flatten[Map[If[Head[#] === SeriesData, #[[4]]/#[[6]], If[# === 0, Infinity, 0]] &, pSer, {1}]],
+            # < 0 &] /. {} -> {0}]]],
+        {a0, Length[terms]}];
+      If[nMissing > 0, Print["  [trans] 提示: 极点 p=", p, " 有 ", nMissing, " 个伙伴无数据 (跳过)"]];
+      If[class[p] === "prop" && nMissing == Length[terms],
+        Print["  [trans] 警告: 极点 p=", p, " 全部伙伴无数据 — 退回自由残量"];
+        class[p] = "prop-free"];
+      If[class[p] === "prop",
+        (* h_j = Σ_α (ν)^α·(伙伴 α 在 sp 的 (d-sp)^j 系数); (ν)^α 加权和可能相消 ⟹
+           实际主部阶数 = 最负非零 h_j 的阶 − q (而非 max 伙伴阶数 − q) *)
+        hAll = Table[Total[Table[
+          If[(pSer = pSerGet[terms[[a0, 2]], sp]) === $Missing, Table[0, {nm}],
+            terms[[a0, 1]]*svec[pSer, j]],
+          {a0, Length[terms]}]], {j, -(mPartner + q), -1}];
+        mEff = Min[Select[Table[
+          If[AnyTrue[hAll[[t]], # =!= 0 &], -(mPartner + q) + t - 1, 0], {t, Length[hAll]}],
+          # < 0 &] /. {} -> {0}];
+        mP = Max[0, -mEff - q];   (* mEff<0 为阶, 取绝对值减 q *)
+        mPOf[p] = mP;
+        If[mP >= 1,
+          hList = hAll[[mPartner - mP + 1 ;;]];
+          TList = Table[smat[riSer, q + u - 1], {u, 1, mP + 1}];
+          (* vList[[t]] = (d-p)^{-(mP-t+1)} 系数: v_k = Σ_j h_j·T_{k-j} *)
+          vList = Table[
+            Sum[hList[[jj]] . TList[[k + mP - jj + 2]], {jj, 1, k + mP + 1}],
+            {k, -mP, -1}];
+          vOf[p] = vList,
+          vOf[p] = {}];
+        AppendTo[info, {p, "prop", q, mPartner, mP}],
+        AppendTo[info, {p, "prop-free", 0, mPartner, "-"}]]],
+    {kk, Length[P]}];
+  Print["  [trans] 极点分类 (p, 类, q, 伙伴阶, m_p): ", TableForm[info]];
+  rhsBase = ConstantArray[0, nm];
+  Do[kc = terms[[a0, 1]]; nuP = terms[[a0, 2]];
+    If[VectorQ[coeffBlade[nuP]] && ! MemberQ[coeffBlade[nuP], $Missing],
+      rhsBase = rhsBase + kc*(coeffBlade[nuP] /. dR -> dR + 2)], {a0, Length[terms]}];
+  (* --- kAbs 递增: 吸收极点阶数试错 --- *)
+  kAbsCur = 1; done = False; result = $Failed;
+  While[! done && kAbsCur <= kAbsLimit,
+    vars = {};
+    cAns = Table[Sum[pc[j, i] dR^j, {j, 0, degPoly0}], {i, nm}];
+    Do[
+      p = P[[kk]];
+      If[class[p] === "absorb",
+        kb = absorbKer[p + 2]; kd = Length[kb];
+        Do[cAns = cAns + (Sum[a2[p, k, j] kb[[j]], {j, kd}])/(dR - p)^k, {k, 1, kAbsCur}];
+        Do[Do[AppendTo[vars, a2[p, k, j]], {j, kd}], {k, 1, kAbsCur}],
+        If[class[p] === "prop",
+          If[mPOf[p] >= 1,
+            Do[cAns = cAns + vOf[p][[-k]]/(dR - p)^k, {k, 1, mPOf[p]}]],
+          (* prop-free: 退回 laurent 式自由残量 *)
+          Do[cAns = cAns + Table[rr3[p, k, i], {i, nm}]/(dR - p)^k, {k, 1, kAbsCur}];
+          Do[Do[AppendTo[vars, rr3[p, k, i]], {i, nm}], {k, 1, kAbsCur}]]],
+      {kk, Length[P]}];
+    Do[Do[AppendTo[vars, pc[j, i]], {i, nm}], {j, 0, degPoly0}];
+    Eexpr = cAns . (R22k /. dR -> dR + 2) - rhsBase;
+    eqs = {};
+    Do[
+      p = P[[kk]];
+      If[class[p] === "absorb" || class[p] === "prop-free",
+        Do[Do[cf = Quiet[SeriesCoefficient[Eexpr[[i]], {dR, p, n}]];
+          If[! FreeQ[cf, _pc | _a2 | _rr3], AppendTo[eqs, Together[cf] == 0]], {i, nm}],
+          {n, -kAbsCur - 1, degPoly0}],
+        (* prop: 负阶为搬运恒等式 (精确抵消), 只匹配正则阶; 常数方程须真 *)
+        Do[Do[cf = Quiet[SeriesCoefficient[Eexpr[[i]], {dR, p, n}]];
+          If[! FreeQ[cf, _pc | _a2 | _rr3], AppendTo[eqs, Together[cf] == 0],
+            If[! Together[cf] === 0,
+              Print["  [trans] 警告: 极点 ", p, " 阶 ", n, " 常数方程不成立 (搬运不一致)"]]],
+          {i, nm}], {n, 0, degPoly0}]],
+      {kk, Length[P]}];
+    nv = Length[vars];
+    nvL = Total[Table[
+      If[class[p] === "absorb", Length[absorbKer[p + 2]]*kAbsCur, 22*kAbsCur], {p, P}]] +
+      (degPoly0 + 1)*nm;
+    Print["  ", ToString[nu], " kAbs=", kAbsCur, " 未知量 ", nv, " (laurent 式 ", nvL,
+      ", 减 ", Round[100 (1 - nv/nvL)], "%)  方程 ", Length[eqs],
+      "  (elapsed ", Round[AbsoluteTime[] - t0], " s)"];
+    {eqsM, bvec} = {CoefficientArrays[eqs[[All, 1]], vars][[2]], -CoefficientArrays[eqs[[All, 1]], vars][[1]]};
+    nullSp = NullSpace[eqsM];
+    If[Length[nullSp] == 0,
+      sol = Quiet[LinearSolve[eqsM, bvec]];
+      If[VectorQ[sol],
+        result = cAns /. Association[Thread[vars -> sol]];
+        done = True,
+        kAbsCur++],
+      kAbsCur++];
+    If[! done, Print["  ", ToString[nu], " kAbs=", kAbsCur - 1, " 解空间 ", Length[nullSp], " 升 kAbs"]];
+  ];
+  If[VectorQ[result],
+    (* 校验: 传播极点主部精确抵消 (搬运公式闭包) *)
+    bad = Select[P, (class[#] === "prop" && mPOf[#] >= 1 &&
+      ! AllTrue[Flatten[Table[Quiet[SeriesCoefficient[
+        (result . (R22k /. dR -> dR + 2) - rhsBase)[[i]], {dR, #, -1}]], {i, nm}]], #2 === 0 &]) &];
+    If[Length[bad] > 0, Print["  [trans] 警告: 传播极点主部未精确抵消: ", bad]]];
+  {result, kAbsCur}
+];
+
+runTransport[] := Module[{testNus, tNames, str, kk, cRec, kUsed, cTrue, ok},
+  testNus = {{1, 1, 1, 1, 1, 1, 0}, {2, 1, 1, 1, 1, 1, 0}, {1, 1, 1, 1, 1, 1, -1}};
+  tNames = {"corner", "dot1", "rank1"};
+  str = "== trans 验证 (传播极点搬运, 精确有理数) ==\n";
+  Do[
+    {cRec, kUsed} = bootTransport[testNus[[kk]]];
+    cTrue = coeffBlade[testNus[[kk]]];
+    ok = VectorQ[cRec] && AllTrue[Flatten[Together[cRec - cTrue]], # === 0 &];
+    str = str <> tNames[[kk]] <> " " <> ToString[testNus[[kk]]] <> ": kAbs=" <>
+      ToString[kUsed] <> " 重构==Blade? " <> ToString[ok] <> "\n";
+    Print[tNames[[kk]], " kAbs=", kUsed, " 重构==Blade? ", ok],
+    {kk, 3}];
+  Print[str]];
+
 (* ---------- 5. 模式 semi: 半自举采样重构 (实际极点参数化) ---------- *)
 (* 极点取自 rules22x 实际极点 + 阶数 (非候选极点); 精确重建 (正规方程/LeastSquares). *)
 runSemi[] := Module[
@@ -321,7 +494,7 @@ runSemi[] := Module[
   samp0 = Table[17/5 + k*3/5, {k, 0, 20}] // Rationalize;
   samp = Select[samp0, !MemberQ[badD, #] && !MemberQ[badD, # - 2] &];
   Print["采样点数: ", Length[samp]];
-  (* 方程: c_ν(d-2)·R(d) = Σ U_α kc c_{ν+α}(d), 采样 *)
+  (* 方程: c_ν(d-2)·R(d) = Σ U_α (ν)^α c_{ν+α}(d), 采样 *)
   Print["构建方程..."];
   t0 = AbsoluteTime[];
   eqs = {};
@@ -331,7 +504,7 @@ runSemi[] := Module[
     terms = uTerms[nu];
     rhs = ConstantArray[0, nm];
     Do[kc = terms[[a, 1]]; nuP = terms[[a, 2]];
-      If[KeyExistsQ[rulesB, FIDev`FIIBP`"j"[fam, Sequence @@ nuP]],
+      If[KeyExistsQ[rulesB, FIDev`FIIBP`j[fam, Sequence @@ nuP]],
         rhs = rhs + kc*(coeffSym[nuP] /. kinNum)],
       {a, Length[terms]}];
     Do[
@@ -374,7 +547,7 @@ numBackend[nu_List, d0_] := Module[{c = coeffSym[nu]},
   c /. kinNum /. dR -> d0];
 (* 验证用真值 (运动学数值化, d 保持符号) *)
 coeffTrue[nu_List] := Table[
-  Together[Coefficient[rulesB[FIDev`FIIBP`"j"[fam, Sequence @@ nu]], m] /. kinNum], {m, effM22}];
+  Together[Coefficient[rulesB[FIDev`FIIBP`j[fam, Sequence @@ nu]], m] /. kinNum], {m, effM22}];
 
 bootNumeric[nu_, degPoly0_: 2, kmax0_: 2, nSamp0_: 60] := Module[
   {P, terms, vars, cAns, sampPts, eqs, sol, kb, nv, nullSp, cRec, ok,
@@ -402,7 +575,7 @@ bootNumeric[nu_, degPoly0_: 2, kmax0_: 2, nSamp0_: 60] := Module[
   cand = 11/3;
   While[Length[sampPts] < nSamp0, cand += 2/3;
     If[FreeQ[allP, cand], AppendTo[sampPts, cand]]; If[cand > 80, Break[]]];
-  (* 对偶方程: c_ν(d-2)·R(d) = Σ U_α kc c_{ν+α}(d), 采样 *)
+  (* 对偶方程: c_ν(d-2)·R(d) = Σ U_α (ν)^α c_{ν+α}(d), 采样 *)
   eqs = {};
   Do[
     sd = sampPts[[si]];
@@ -437,11 +610,12 @@ runClean[] := Module[{testNus, tNames, kk},
   Do[Print["=== ", tNames[[kk]]]; bootNumeric[testNus[[kk]]], {kk, 3}];
   Print["done"]];
 
-(* ---------- 7. 分发 ---------- *)
+(* ---------- 8. 分发 ---------- *)
 Switch[mode,
   "laurent", runLaurent[],
   "kr", runKR[],
   "semi", runSemi[],
   "clean", runClean[],
-  _, Print["未知模式: ", mode, " (可选 laurent/kr/semi/clean)"]];
+  "trans", runTransport[],
+  _, Print["未知模式: ", mode, " (可选 laurent/kr/semi/clean/trans)"]];
 Print["== 完成 (mode: ", mode, ")"];

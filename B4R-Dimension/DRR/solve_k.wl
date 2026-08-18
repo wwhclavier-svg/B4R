@@ -5,10 +5,10 @@ SetTopology["SR212m3", Association[
   "Propagators" -> {l1^2 - msq, (l1 + p)^2, l2^2 - msq, (l2 + p)^2, (l1 + l2 + p)^2 - msq},
   "MomCons" -> {}, "Replacements" -> {p^2 -> s}, "Top" -> {1, 0, 1, 0, 1}]];
 kin = {msq -> 1, s -> 3/2};
-pm = {j["SR212m3",1,0,1,0,0], j["SR212m3",1,0,1,0,1], j["SR212m3",1,-1,1,-1,1]};
+pm = {"j"["SR212m3",1,0,1,0,0], "j"["SR212m3",1,0,1,0,1], "j"["SR212m3",1,-1,1,-1,1]};
 
-extra = {j["SR212m3",2,0,2,0,0],
-         j["SR212m3",2,0,2,0,1], j["SR212m3",2,0,1,0,2], j["SR212m3",1,0,2,0,2]};
+extra = {"j"["SR212m3",2,0,2,0,0],
+         "j"["SR212m3",2,0,2,0,1], "j"["SR212m3",2,0,1,0,2], "j"["SR212m3",1,0,2,0,2]};
 If[!FileExistsQ["sr212_3m_extra_rules.mx"],
   res = BladeReduce[Topology["SR212m3", kin], extra, pm, "Numeric" -> kin];
   fresh = Association[res["Rules"]];
@@ -18,7 +18,7 @@ Get["../SR212m3/sr212_3m_extra_rules.mx"];   (* defines fresh *)
 Get["../SR212m3/sr212_3m_isp_rules_v3.mx"]; rules3 = rulesA; Clear[rulesA, mast, targets];
 Get["../SR212m3/sr212_3m_isp_rules_v4.mx"]; rules4 = rulesA; Clear[rulesA, mast, targets];
 
-coeff3[nu_List] := Module[{tgt = j["SR212m3", Sequence @@ nu], pos, expr},
+coeff3[nu_List] := Module[{tgt = "j"["SR212m3", Sequence @@ nu], pos, expr},
   pos = FirstPosition[pm, tgt, Missing["nomaster"]];
   If[IntegerQ[pos], Return[UnitVector[3, pos]]];
   Which[KeyExistsQ[rules3, tgt], expr = rules3[tgt],

@@ -22,7 +22,7 @@ SetTopology["SR212m3", Association[
 ]];
 
 
-cleanName[m_j] := j["SR212m3", Sequence @@ Drop[List @@ m, 1]];
+cleanName[m_ /; Head[m] === "j"] := "j"["SR212m3", Sequence @@ Drop[List @@ m, 1]];
 
 (* 目标集:
    A) dot=1..2, rank=3  (上塔伙伴)
@@ -32,9 +32,9 @@ genTargets[] := Module[{list = {}, dot, rank},
     dot = (n1 - 1) + (n3 - 1) + (n5 - 1);
     rank = Abs[n2] + Abs[n4];
     If[rank == 3 && (dot == 1 || dot == 2),
-      AppendTo[list, j["SR212m3", n1, n2, n3, n4, n5]]];
+      AppendTo[list, "j"["SR212m3", n1, n2, n3, n4, n5]]];
     If[dot == 0 && (rank == 4 || rank == 5),
-      AppendTo[list, j["SR212m3", n1, n2, n3, n4, n5]]],
+      AppendTo[list, "j"["SR212m3", n1, n2, n3, n4, n5]]],
     {n1, 1, 3}, {n3, 1, 3}, {n5, 1, 3},
     {n2, -5, 0}, {n4, -5, 0}
   ];
@@ -45,9 +45,9 @@ targets = genTargets[];
 Print["targets: ", Length[targets]];
 
 preferredMasters = {
-  j["SR212m3", 1, 0, 1, 0, 0],
-  j["SR212m3", 1, 0, 1, 0, 1],
-  j["SR212m3", 1, -1, 1, -1, 1]
+  "j"["SR212m3", 1, 0, 1, 0, 0],
+  "j"["SR212m3", 1, 0, 1, 0, 1],
+  "j"["SR212m3", 1, -1, 1, -1, 1]
 };
 
 rootMult[poly_, var_] := Module[{fl, fac, mult, sol, root, out = {}, res = {}, i},

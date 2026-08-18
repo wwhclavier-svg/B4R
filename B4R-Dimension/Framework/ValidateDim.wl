@@ -2,7 +2,7 @@
 (* 目标: 逐一用已知基准验证每个函数 *)
 
 testDir = DirectoryName[$InputFileName];
-$FIDevRoot = AbsoluteFileName[FileNameJoin[{testDir, "..", "..", "FIDev"}]];
+$FIDevRoot = "/mnt/h/work/Projects/FIDev";
 Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
 
 (* ---------- inline: 将 DimBootstrap.wl 的核心函数复制过来 (避免 Get 的文件状态问题) ---------- *)
@@ -14,7 +14,7 @@ SymbolicReduceD[ibpEqs_List, targets_List, masters_List] := Module[{
     exprMap, pivotCol, k, expr, subExpr,
     missingTargets, unresolvable
 },
-    nonMasters = Complement[Union[Cases[ibpEqs, _j, Infinity], targets], masters];
+    nonMasters = Complement[Union[Cases[ibpEqs, "j"[___], Infinity], targets], masters];
     allInts = Join[nonMasters, masters];
     nn = Length[nonMasters]; nm = Length[masters]; ntotal = nn + nm;
     If[nn == 0, Return[Table[t -> t, {t, targets}]]];
@@ -84,12 +84,12 @@ MasterCoeffData[expr_, masters_List, dvar_Symbol] :=
 SectorBaseIntegrals[top_, ibpEqs_List] := Module[{
     pdList = PDList[top], allInts, fam, P, sectors, idx
 },
-    allInts = Union[Cases[ibpEqs, _j, Infinity]];
+    allInts = Union[Cases[ibpEqs, "j"[___], Infinity]];
     fam = TopologyNameOf[top]; P = Length[pdList];
     idx[x_] := Rest[List @@ x];
     sectors = DeleteDuplicates[
         With[{ii = idx[#]}, Select[Range[P], ii[[#]] > 0 &]] & /@ allInts];
-    Sort[Table[j[fam, Sequence @@ Table[If[MemberQ[sec, k], 1, 0], {k, P}]], {sec, sectors}]]];
+    Sort[Table["j"[fam, Sequence @@ Table[If[MemberQ[sec, k], 1, 0], {k, P}]], {sec, sectors}]]];
 
 TopologyNameOf[top_] := top[[1]];
 
@@ -128,7 +128,7 @@ Print["\n=== Test 2: CandidateDimPoles trace ==="];
    → candidates (d≥2, integer) = {2,4,6,8,10,12,...}
    For dMax=10: {2,4,6,8,10,12}
 *)
-candTest = CandidateDimPoles[topBub, {j["bubEqual", 2, 1]}, $d, 10];
+candTest = CandidateDimPoles[topBub, {"j"["bubEqual", 2, 1]}, $d, 10];
 Print["bubEqual j[2,1] candidates (dMax=10): ", candTest];
 Print["  Expected: {2,4,6,8,10,12}"];
 
@@ -140,7 +140,7 @@ Print["  Expected: {2,4,6,8,10,12}"];
    (c) {1,2}: LS=1, NS=1 → d=2(1+k) → d=2,4,6,...
    → {2,4,6,8,10,12}
 *)
-candTest2 = CandidateDimPoles[topBub, {j["bubEqual", 0, 1]}, $d, 10];
+candTest2 = CandidateDimPoles[topBub, {"j"["bubEqual", 0, 1]}, $d, 10];
 Print["bubEqual j[0,1] candidates: ", candTest2];
 Print["  Expected: {2,4,6,8,10,12}"];
 
@@ -154,7 +154,7 @@ Print["  Expected: {2,4,6,8,10,12}"];
        {1,2,3}: LS=2, NS=3 → d=2(3+k)/2 = 3+k → d=3,4,5,...
    → {2,3,4,5,6,7,8,9,10,11}
 *)
-candVC = CandidateDimPoles[topVC, {j["VC111", 1, 1, 1]}, $d, 10];
+candVC = CandidateDimPoles[topVC, {"j"["VC111", 1, 1, 1]}, $d, 10];
 Print["VC111 j[1,1,1] candidates (dMax=10): ", candVC];
 Print["  Expected: {2,3,4,5,6,7,8,9,10,11}"];
 
@@ -168,7 +168,7 @@ ibp = GenerateIBPSeeds[topVC, seeds];
 ibp = ZeroSectorFilter[ibp, PDList[topVC], SPRule[topVC], LoopMom[topVC], ExtMom[topVC]];
 ibp = TadpoleReduction[ibp, PDList[topVC], LoopMom[topVC], ExtMom[topVC]];
 ibpK = ibp /. {m1 -> 1, m2 -> 1, m3 -> 1};
-allF = Union[Cases[ibpK, _j, Infinity]];
+allF = Union[Cases[ibpK, "j"[___], Infinity]];
 Print["Integrals in VC111 r=2 system: ", Length[allF]];
 Print["  Samples: ", Take[allF, UpTo[5]]];
 
@@ -186,7 +186,7 @@ seedsB = IBPSeeds[{1, 1}, 3, 0];
 ibpB = GenerateIBPSeeds[topBub, seedsB];
 ibpB = ZeroSectorFilter[ibpB, PDList[topBub], SPRule[topBub], LoopMom[topBub], ExtMom[topBub]];
 ibpB = TadpoleReduction[ibpB, PDList[topBub], LoopMom[topBub], ExtMom[topBub]];
-allFB = Union[Cases[ibpB, _j, Infinity]];
+allFB = Union[Cases[ibpB, "j"[___], Infinity]];
 candAllB = CandidateDimPoles[topBub, allFB, $d, 10];
 Print["\nbubEqual all-system candidates: ", candAllB];
 Print["  Known physical: {2,4}"];
@@ -216,8 +216,8 @@ Print["    Expected: {j[VC111,1,0,0], j[VC111,0,1,0], j[VC111,0,0,1], j[VC111,1,
 (* 校验 6: SymbolicReduceD + MasterCoeffData + 极点提取          *)
 (* ============================================================ *)
 Print["\n=== Test 6: bubEqual end-to-end reduction + pole extraction ==="];
-m6 = {j["bubEqual", 1, 1], j["bubEqual", 1, 2], j["bubEqual", 1, 0], j["bubEqual", 0, 1]};
-t6 = {j["bubEqual", 2, 1], j["bubEqual", 1, 3]};
+m6 = {"j"["bubEqual", 1, 1], "j"["bubEqual", 1, 2], "j"["bubEqual", 1, 0], "j"["bubEqual", 0, 1]};
+t6 = {"j"["bubEqual", 2, 1], "j"["bubEqual", 1, 3]};
 red6 = SymbolicReduceD[ibpB, t6, m6];
 Print["  Resolved: ", Length[red6], "/", Length[t6]];
 Do[
@@ -245,9 +245,9 @@ ibp7 = GenerateIBPSeeds[topVC, seeds7];
 ibp7 = ZeroSectorFilter[ibp7, PDList[topVC], SPRule[topVC], LoopMom[topVC], ExtMom[topVC]];
 ibp7 = TadpoleReduction[ibp7, PDList[topVC], LoopMom[topVC], ExtMom[topVC]];
 ibp7K = ibp7 /. {m1 -> 1, m2 -> 1, m3 -> 1};
-m7 = {j["VC111", 1, 1, 1], j["VC111", 1, 0, 1], j["VC111", 0, 1, 1],
-      j["VC111", 1, 1, 0], j["VC111", 1, 0, 0], j["VC111", 0, 1, 0], j["VC111", 0, 0, 1]};
-t7 = {j["VC111", 2, 1, 1], j["VC111", 1, 2, 1], j["VC111", 1, 1, 2], j["VC111", 3, 1, 1]};
+m7 = {"j"["VC111", 1, 1, 1], "j"["VC111", 1, 0, 1], "j"["VC111", 0, 1, 1],
+      "j"["VC111", 1, 1, 0], "j"["VC111", 1, 0, 0], "j"["VC111", 0, 1, 0], "j"["VC111", 0, 0, 1]};
+t7 = {"j"["VC111", 2, 1, 1], "j"["VC111", 1, 2, 1], "j"["VC111", 1, 1, 2], "j"["VC111", 3, 1, 1]};
 red7 = SymbolicReduceD[ibp7K, t7, m7];
 Print["  Resolved: ", Length[red7], "/", Length[t7]];
 Do[
@@ -273,9 +273,9 @@ Print["\n=== Test 8: Cross-validation with Proto5 output ==="];
    c[j[1,2]]=1, c[j[1,0]]=(-2+d)/(2 m1 s), c[j[0,1]]=(2-d)/(2 m1 s) — all no d-poles
    The simpler RREF approach should reproduce these *)
 red6Map = Association[red6];
-With[{expr21 = red6Map[j["bubEqual", 2, 1]]},
-    Print["  j[2,1] coefficient on j[1,2]: ", Together[Coefficient[expr21, j["bubEqual", 1, 2]]]];
-    If[Together[Coefficient[expr21, j["bubEqual", 1, 2]]] === 1,
+With[{expr21 = red6Map["j"["bubEqual", 2, 1]]},
+    Print["  j[2,1] coefficient on j[1,2]: ", Together[Coefficient[expr21, "j"["bubEqual", 1, 2]]]];
+    If[Together[Coefficient[expr21, "j"["bubEqual", 1, 2]]] === 1,
         Print["    MATCH Proto5 (c=1)"],
         Print["    MISMATCH Proto5"]
     ]

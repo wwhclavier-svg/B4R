@@ -32,7 +32,7 @@ Do[
   (* masters: corner 约化 *)
   npd = Length[Propagators[top]];
   corners = Select[Tuples[{0, 1}, npd], Total[#] >= 1 &];
-  targs = j[fam, Sequence @@ #] & /@ corners;
+  targs = "j"[fam, Sequence @@ #] & /@ corners;
   t0 = AbsoluteTime[];
   res = TimeConstrained[BladeReduce[top, targs, "Numeric" -> kin], 1800, $Aborted];
   If[res === $Aborted || !AssociationQ[res] || !KeyExistsQ[res, "Rules"],
@@ -42,13 +42,13 @@ Do[
   seeds = Rest /@ (List @@ # & /@ masters);
   (* DRR *)
   drR = TimeConstrained[DimensionalRecurrence[top, fam, masters, seeds, Direction -> "Raising", Method -> "Blade"], 3600, $Aborted];
-  If[drR === $Aborted || !AssociationQ[drR] || !KeyExistsQ[drR, "CMatrix"],
+  If[drR === $Aborted || !AssociationQ[drR] || !KeyExistsQ[drR, "RaisingDRRMatrix"],
     Print["  raising FAILED"]; Continue[]];
-  CM = drR["CMatrix"] /. normD;
+  CM = drR["RaisingDRRMatrix"] /. normD;
   drL = TimeConstrained[DimensionalRecurrence[top, fam, masters, seeds, Direction -> "Lowering", Method -> "Blade"], 3600, $Aborted];
-  If[drL === $Aborted || !AssociationQ[drL] || !KeyExistsQ[drL, "CMatrix"],
+  If[drL === $Aborted || !AssociationQ[drL] || !KeyExistsQ[drL, "LoweringDRRMatrix"],
     Print["  lowering FAILED"]; Continue[]];
-  LM = drL["CMatrix"] /. normD;
+  LM = drL["LoweringDRRMatrix"] /. normD;
   n = Length[masters];
   Print["  dims: ", Dimensions[CM], " / ", Dimensions[LM]];
   (* 闭合 *)

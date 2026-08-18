@@ -19,7 +19,7 @@ BootstrapSummary::usage = "BootstrapSummary[ansatz] 打印 Bootstrap 结果摘�
 
 Begin["`Private`"]
 
-Needs["FIDev`FIDE`"]
+(* FIDev` 单上下文, 由 FIDev.wl 统一加载 *)
 
 (* ============================================================ *)
 (* 工具: 从 A(s) 提取有理函数的分子分母                              *)

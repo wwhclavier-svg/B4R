@@ -20,24 +20,24 @@ SetTopology["SR212m3", Association[
   "Top" -> {1, 0, 1, 0, 1}
 ]];
 
-cleanName[m_j] := j["SR212m3", Sequence @@ Drop[List @@ m, 1]];
+cleanName[m_ /; Head[m] === "j"] := "j"["SR212m3", Sequence @@ Drop[List @@ m, 1]];
 
 (* 聚焦目标: 4 个 rank-3 (有极点) + 若干 dot 目标 *)
 targets = {
-  j["SR212m3", 1, -3, 1, 0, 1],
-  j["SR212m3", 1, 0, 1, -3, 1],
-  j["SR212m3", 1, -2, 1, -1, 1],
-  j["SR212m3", 1, -1, 1, -2, 1],
-  j["SR212m3", 2, -1, 1, 0, 1],
-  j["SR212m3", 2, -2, 1, 0, 1],
-  j["SR212m3", 3, -1, 1, 0, 1],
-  j["SR212m3", 1, -1, 3, 0, 1]
+  "j"["SR212m3", 1, -3, 1, 0, 1],
+  "j"["SR212m3", 1, 0, 1, -3, 1],
+  "j"["SR212m3", 1, -2, 1, -1, 1],
+  "j"["SR212m3", 1, -1, 1, -2, 1],
+  "j"["SR212m3", 2, -1, 1, 0, 1],
+  "j"["SR212m3", 2, -2, 1, 0, 1],
+  "j"["SR212m3", 3, -1, 1, 0, 1],
+  "j"["SR212m3", 1, -1, 3, 0, 1]
 };
 
 preferredMasters = {
-  j["SR212m3", 1, 0, 1, 0, 0],
-  j["SR212m3", 1, 0, 1, 0, 1],
-  j["SR212m3", 1, -1, 1, -1, 1]
+  "j"["SR212m3", 1, 0, 1, 0, 0],
+  "j"["SR212m3", 1, 0, 1, 0, 1],
+  "j"["SR212m3", 1, -1, 1, -1, 1]
 };
 
 Print["Symbolic-kinematics BladeReduce for ", Length[targets], " targets..."];

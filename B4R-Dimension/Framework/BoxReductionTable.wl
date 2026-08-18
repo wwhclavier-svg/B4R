@@ -1,6 +1,6 @@
 (* box: 约化系数 零点/极点 表 *)
 Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
+$FIDevRoot = "/mnt/h/work/Projects/FIDev";
 Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
 
 dotTargets[top_, fam_, P_, maxDot_] := Module[{all, dot, nus},
@@ -8,7 +8,7 @@ dotTargets[top_, fam_, P_, maxDot_] := Module[{all, dot, nus},
   Do[
     nus = ConstantArray[1, P];
     parts = Flatten[Permutations /@ IntegerPartitions[dot, {P}, Range[0, dot]], 1];
-    Do[If[Max[parts[[k]]] <= dot, AppendTo[all, j[fam, Sequence @@ (nus + parts[[k]])]]],
+    Do[If[Max[parts[[k]]] <= dot, AppendTo[all, "j"[fam, Sequence @@ (nus + parts[[k]])]]],
       {k, Length[parts]}],
     {dot, 1, maxDot}];
   DeleteDuplicates[LaportaSort[all]]

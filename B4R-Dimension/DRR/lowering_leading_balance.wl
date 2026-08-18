@@ -3,8 +3,8 @@ Get["Common.wl"];
 
 
 
-masters = {j[fam,1,0,1,0,0], j[fam,1,1,1,0,0], j[fam,0,1,0,1,1], j[fam,0,1,-1,1,1],
-  j[fam,1,0,1,0,1], j[fam,1,-1,1,-1,1], j[fam,1,1,1,1,0], j[fam,1,1,1,1,1]};
+masters = {"j"[fam,1,0,1,0,0], "j"[fam,1,1,1,0,0], "j"[fam,0,1,0,1,1], "j"[fam,0,1,-1,1,1],
+  "j"[fam,1,0,1,0,1], "j"[fam,1,-1,1,-1,1], "j"[fam,1,1,1,1,0], "j"[fam,1,1,1,1,1]};
 
 Get["../SR212m3/sr212m3_lowering_v2.mx"];
 lmk = LM /. kinH;
@@ -24,7 +24,7 @@ ispBeta = {{{0, -2, 0, -1, 0}, -1/4}, {{0, -1, 0, -2, 0}, -1/4}, {{0, -1, 0, -1,
 ispBeta = Map[{#[[1]], #[[2]] /. kinH} &, ispBeta];
 
 leadVec[nu_List] := Module[{c8, dot},
-  c8 = Table[Together[Coefficient[hr[j[fam, Sequence @@ nu]], m]], {m, masters}] /. kinH /. $d -> d;
+  c8 = Table[Together[Coefficient[hr["j"[fam, Sequence @@ nu]], m]], {m, masters}] /. kinH /. $d -> d;
   dot = (nu[[1]] - 1) + (nu[[3]] - 1) + (nu[[5]] - 1);
   Table[Limit[c8[[i]]/d^dot, d -> Infinity], {i, 8}]
 ];
@@ -40,7 +40,7 @@ Do[
   Do[
     sh = ispBeta[[k, 1]]; bc = ispBeta[[k, 2]];
     nup = nu + sh;
-    If[!KeyExistsQ[hr, j[fam, Sequence @@ nup]], Print["  MISSING partner ", nup]; okAll = False; Break[]];
+    If[!KeyExistsQ[hr, "j"[fam, Sequence @@ nup]], Print["  MISSING partner ", nup]; okAll = False; Break[]];
     rp = leadVec[nup];
     rhs = rhs + pref0*bc*rp,
     {k, Length[ispBeta]}];

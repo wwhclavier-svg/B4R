@@ -1,6 +1,6 @@
 (* 验证: NeatIBP 15 MI vs Blade 8 masters — 15 MI 用 Blade 约化到 8 基 *)
 Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
+$FIDevRoot = "/mnt/h/work/Projects/FIDev";
 Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
 SetTopology["SR212m3", Association[
   "Label" -> "2L2P", "Loop" -> {l1, l2}, "Leg" -> {p},
@@ -16,8 +16,8 @@ neatMI = {{1,1,1,1,1},{1,1,1,1,0},{0,0,1,1,1},{0,1,-1,1,1},{0,1,0,1,1},
 (* Blade 8 masters (自动发现) *)
 bladeM = {{1,0,1,0,0},{1,1,1,0,0},{0,1,0,1,1},{0,1,-1,1,1},
           {1,0,1,0,1},{1,-1,1,-1,1},{1,1,1,1,0},{1,1,1,1,1}};
-targets = Map[j[fam, Sequence @@ #] &, neatMI];
-m8 = Map[j[fam, Sequence @@ #] &, bladeM];
+targets = Map["j"[fam, Sequence @@ #] &, neatMI];
+m8 = Map["j"[fam, Sequence @@ #] &, bladeM];
 t0 = AbsoluteTime[];
 res = TimeConstrained[BladeReduce[top, targets, m8, "Numeric" -> kin], 3600, $Aborted];
 t1 = AbsoluteTime[] - t0;
@@ -29,7 +29,7 @@ Do[
   t = targets[[k]]; r = Together[rules[t]];
   (* 提取非零系数项 *)
   terms = List @@ r;   (* 和式 *)
-  nz = Cases[r, c_.*j[_, __] :> {c, Cases[{r}, j[_, inds__] :> {inds}, Infinity]}, Infinity];
+  nz = Cases[r, c_.*"j"[_, __] :> {c, Cases[{r}, "j"[_, inds__] :> {inds}, Infinity]}, Infinity];
   (* 判断: 若是单个自身 → 是 master; 若是组合 → 可约化 *)
   Print["  MI[", ToString[neatMI[[k]], InputForm], "] -> 项数: ",
     If[Head[r] === Plus, Length[r], If[r === 0, 0, 1]]],

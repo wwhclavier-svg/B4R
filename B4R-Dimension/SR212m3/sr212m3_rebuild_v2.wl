@@ -7,8 +7,8 @@ Get["Common.wl"];
 
 
 
-masters = {j[fam,1,0,1,0,0], j[fam,1,1,1,0,0], j[fam,0,1,0,1,1], j[fam,0,1,-1,1,1],
-  j[fam,1,0,1,0,1], j[fam,1,-1,1,-1,1], j[fam,1,1,1,1,0], j[fam,1,1,1,1,1]};
+masters = {"j"[fam,1,0,1,0,0], "j"[fam,1,1,1,0,0], "j"[fam,0,1,0,1,1], "j"[fam,0,1,-1,1,1],
+  "j"[fam,1,0,1,0,1], "j"[fam,1,-1,1,-1,1], "j"[fam,1,1,1,1,0], "j"[fam,1,1,1,1,1]};
 seeds = Rest /@ (List @@ # & /@ masters);
 normD = {x_Symbol /; SymbolName[x] === "d" :> d};
 
@@ -19,8 +19,8 @@ t0 = AbsoluteTime[];
 drR = TimeConstrained[DimensionalRecurrence[Topology["SR212m3"], fam, masters, seeds,
       Direction -> "Raising", Method -> "Blade"], 7200, $Aborted];
 If[drR === $Aborted, Print["RAISING TIMEOUT"]; Quit[]];
-If[!AssociationQ[drR] || !KeyExistsQ[drR, "CMatrix"], Print["RAISING FAILED: ", drR]; Quit[]];
-CM = drR["CMatrix"] /. normD;
+If[!AssociationQ[drR] || !KeyExistsQ[drR, "RaisingDRRMatrix"], Print["RAISING FAILED: ", drR]; Quit[]];
+CM = drR["RaisingDRRMatrix"] /. normD;
 effR = drR["BladeMasters"];
 Print["  dims: ", Dimensions[CM], "  BladeMasters: ", Length[effR],
       "  (elapsed ", Round[AbsoluteTime[] - t0], " s)"];
@@ -38,8 +38,8 @@ t0 = AbsoluteTime[];
 drL = TimeConstrained[DimensionalRecurrence[Topology["SR212m3"], fam, masters, seeds,
       Direction -> "Lowering", Method -> "Blade"], 7200, $Aborted];
 If[drL === $Aborted, Print["LOWERING TIMEOUT"]; Quit[]];
-If[!AssociationQ[drL] || !KeyExistsQ[drL, "CMatrix"], Print["LOWERING FAILED: ", drL]; Quit[]];
-LM = drL["CMatrix"] /. normD;
+If[!AssociationQ[drL] || !KeyExistsQ[drL, "LoweringDRRMatrix"], Print["LOWERING FAILED: ", drL]; Quit[]];
+LM = drL["LoweringDRRMatrix"] /. normD;
 effL = drL["BladeMasters"];
 Print["  dims: ", Dimensions[LM], "  BladeMasters: ", Length[effL],
       "  (elapsed ", Round[AbsoluteTime[] - t0], " s)"];
@@ -52,11 +52,11 @@ Print["### [3] cross-check: R8 rows {1,5,6} vs verified R3 (kin msq=1, s=3/2) ##
 kinX = {msq -> 1, s -> 3/2};
 If[Length[CM] == 8 && FileExistsQ["sr212_3m_extra_rules.mx"] &&
    FileExistsQ["sr212_3m_isp_rules_v3.mx"] && FileExistsQ["sr212_3m_isp_rules_v4.mx"],
-  pm3 = {j[fam,1,0,1,0,0], j[fam,1,0,1,0,1], j[fam,1,-1,1,-1,1]};
+  pm3 = {"j"[fam,1,0,1,0,0], "j"[fam,1,0,1,0,1], "j"[fam,1,-1,1,-1,1]};
   Get["sr212_3m_extra_rules.mx"];
   Get["sr212_3m_isp_rules_v3.mx"]; rules3 = rulesA; Clear[rulesA, mast, targets];
   Get["sr212_3m_isp_rules_v4.mx"]; rules4 = rulesA; Clear[rulesA, mast, targets];
-  coeff3[nu_List] := Module[{tgt = j[fam, Sequence @@ nu], pos, expr},
+  coeff3[nu_List] := Module[{tgt = "j"[fam, Sequence @@ nu], pos, expr},
     pos = First[FirstPosition[pm3, tgt, {0}]];
     If[pos > 0, Return[UnitVector[3, pos]]];
     Which[KeyExistsQ[rules3, tgt], expr = rules3[tgt],
@@ -142,7 +142,7 @@ If[Length[CM] == 8 && FileExistsQ["sr212_3m_highrank.mx"],
   Get["sr212_3m_highrank.mx"];
   hr = rulesA; Clear[rulesA, mast, targets];
   cmk = CM /. {msq -> 1, s -> 3/2};
-  coeff8[nu_List] := Module[{tgt = j[fam, Sequence @@ nu], pos, expr},
+  coeff8[nu_List] := Module[{tgt = "j"[fam, Sequence @@ nu], pos, expr},
     pos = First[FirstPosition[masters, tgt, {0}]];
     If[pos > 0, Return[UnitVector[8, pos]]];
     If[!KeyExistsQ[hr, tgt], Return[$Missing[nu]]];

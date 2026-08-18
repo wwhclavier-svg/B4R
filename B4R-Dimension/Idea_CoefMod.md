@@ -345,7 +345,7 @@ analyticity；Bitoun–Bogner 等的 IBP D-模；Abramov–Bronstein 关于线�
    允许），但 rank≤3 未实现、rank≥5 才出现 $-2/3$（原"选择定则"实为 rank 阈值）。
    正确 $R_3$ 下 rank-5 残量 $\parallel \ker R_3(4/3)^T$ 已确认（`check_absorb2.wl`）。
    待解释：为何 $4/3$ 方向的激活要到 rank 5 才开启，及其与 $4/3$ 处
-   $\{M_1, M_5, M_6\}$ 间隐藏主积分关系（CMatrix nullspace）的联系。
+   $\{M_1, M_5, M_6\}$ 间隐藏主积分关系（DRRMatrix nullspace）的联系。
 5. **FIDev raising 单项式错位 bug ✓（2026-08-14 已修复）**：初判为
    `SymanzikMonomials`/`FPRepresentation` 对含 ISP 的族算错 $U$——
    **复核后修正**：$U$ 本身正确（与 $\det M$、AMFlow `EvaluateUF` 一致），

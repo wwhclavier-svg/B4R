@@ -2,7 +2,7 @@
    FIDev 手装后端给出上界 11; 预期扇区间对称后 ~6。
    目标集: top corner + dots + 全部 subsector corners (triangle/bubble)。
 *)
-Get["/home/ykm/work-knowledge/Projects/blade/Blade.wl"];
+Get["/root/blade/Blade.wl"];
 
 pd = {k1^2, (k1 - p1)^2, (k1 - p1 - p2)^2, (k1 - p1 - p2 - p3)^2};
 lm = {k1};

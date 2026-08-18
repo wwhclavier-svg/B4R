@@ -2,7 +2,7 @@
 (* 目标: J[1,1,1,1,1](d0) 在多个 d0 (间隔 2), 由比值重建 1x1 DRR r(d) *)
 Off[General::shdw];
 current = DirectoryName[$InputFileName];
-$AMFlowRoot = AbsoluteFileName[FileNameJoin[{current, "..", "..", "amflow"}]];
+$AMFlowRoot = "/root/.Mathematica/Applications/AMFlow";
 Get[FileNameJoin[{$AMFlowRoot, "AMFlow.m"}]];
 SetReductionOptions["IBPReducer" -> "Blade"];
 

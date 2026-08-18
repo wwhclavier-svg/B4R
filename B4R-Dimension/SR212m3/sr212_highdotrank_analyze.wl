@@ -4,8 +4,8 @@ Get["Common.wl"];
 
 
 
-masters = {j[fam,1,0,1,0,0], j[fam,1,1,1,0,0], j[fam,0,1,0,1,1], j[fam,0,1,-1,1,1],
-  j[fam,1,0,1,0,1], j[fam,1,-1,1,-1,1], j[fam,1,1,1,1,0], j[fam,1,1,1,1,1]};
+masters = {"j"[fam,1,0,1,0,0], "j"[fam,1,1,1,0,0], "j"[fam,0,1,0,1,1], "j"[fam,0,1,-1,1,1],
+  "j"[fam,1,0,1,0,1], "j"[fam,1,-1,1,-1,1], "j"[fam,1,1,1,1,0], "j"[fam,1,1,1,1,1]};
 
 Get["sr212_3m_highdotrank.mx"];   (* {rulesA, masters, targets, effM} *)
 hr = rulesA; Clear[rulesA, mast, effM];
@@ -71,7 +71,7 @@ Do[
 
 (* S4 rule check on one example *)
 idx0 = {4, -6, 1, 0, 1};
-c8x = Table[Together[Coefficient[hr[j[fam, Sequence @@ idx0]], m]], {m, masters}] /. kinH /. $d -> d;
+c8x = Table[Together[Coefficient[hr["j"[fam, Sequence @@ idx0]], m]], {m, masters}] /. kinH /. $d -> d;
 Print["### S4 rule check: target {4,-6,1,0,1}: measured deg = ",
   ToString[infOrder /@ c8x[[{1, 5, 6}]], InputForm],
   "; signed |nu| = ", Total[idx0], " (|nu_M1|=2 -> rule predicts ",

@@ -1,6 +1,6 @@
 (* sr212_blade_bench.wl — Blade 对照: SR212m3, 111 目标 (corner+dot=1), 分阶段 + 端到端计时 *)
 Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
+$FIDevRoot = "/mnt/h/work/Projects/FIDev";
 Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
 SetTopology["SR212m3", Association[
   "Label" -> "2L2P", "Loop" -> {l1, l2}, "Leg" -> {p},
@@ -16,7 +16,7 @@ corners = Select[Tuples[{0, 1}, 5], Total[#] >= 1 &];
 dot1 = DeleteDuplicates[Flatten[Table[
   If[c[[i]] == 1, ReplacePart[c, i -> 2], Nothing],
   {c, corners}, {i, 5}], 1]];
-targets = Map[j[fam, Sequence @@ #] &, Join[corners, dot1]];
+targets = Map["j"[fam, Sequence @@ #] &, Join[corners, dot1]];
 Print["目标数: ", Length[targets], " (corner ", Length[corners], " + dot1 ", Length[dot1], ")"];
 
 (* ── 阶段 1: master 发现 (BladeMasters) ── *)

@@ -1,7 +1,7 @@
 (* amflow_generic.wl — AMFlow 主积分在 generic d0 = 9/2, 5/2 的 ε 展开 *)
 Off[General::shdw];
 current = DirectoryName[$InputFileName];
-$AMFlowRoot = AbsoluteFileName[FileNameJoin[{current, "..", "..", "amflow"}]];
+$AMFlowRoot = "/root/.Mathematica/Applications/AMFlow";
 Get[FileNameJoin[{$AMFlowRoot, "AMFlow.m"}]];
 SetReductionOptions["IBPReducer" -> "Blade"];
 

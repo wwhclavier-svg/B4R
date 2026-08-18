@@ -10,7 +10,7 @@
   运行: wolframscript -script BladeApartTable.wl
 *)
 Off[General::shdw];
-$FIDevRoot = AbsoluteFileName[FileNameJoin[{DirectoryName[$InputFileName], "..", "..", "FIDev"}]];
+$FIDevRoot = "/mnt/h/work/Projects/FIDev";
 Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
 
 (* 系数分解: c -> {Apart, 分母因子, d极点, 运动学因子(分母), 分子因子, d零点, 运动学零点(分子)} *)
@@ -43,7 +43,7 @@ dotTargets[top_, fam_, P_, maxDot_] := Module[{all, dot, nus},
     parts = Flatten[Permutations /@ IntegerPartitions[dot, {P}, Range[0, dot]], 1];
     Do[
       If[Max[parts[[k]]] <= dot,
-        AppendTo[all, j[fam, Sequence @@ (nus + parts[[k]])]]],
+        AppendTo[all, "j"[fam, Sequence @@ (nus + parts[[k]])]]],
       {k, Length[parts]}],
     {dot, 1, maxDot}];
   DeleteDuplicates[LaportaSort[all]]
@@ -86,7 +86,7 @@ If[Length[$ScriptCommandLine] >= 3 && ToLowerCase[$ScriptCommandLine[[2]]] === "
   (* tri0-only 模式: 高 dot *)
   tTHi = dotTargets[topT, "tri0", 3, ToExpression[$ScriptCommandLine[[3]] /. {} -> 4]];
   table[topT, "tri0", tTHi,
-    {j["tri0", 1, 1, 1], j["tri0", 1, 1, 0], j["tri0", 1, 0, 1]}, $d, {},
+    {"j"["tri0", 1, 1, 1], "j"["tri0", 1, 1, 0], "j"["tri0", 1, 0, 1]}, $d, {},
     "tri0 (s3=0, M1=M2=1, 数值) — high dot"];
   Quit[],
   If[Length[$ScriptCommandLine] >= 3 && ToLowerCase[$ScriptCommandLine[[2]]] === "vc111",
@@ -94,25 +94,25 @@ If[Length[$ScriptCommandLine] >= 3 && ToLowerCase[$ScriptCommandLine[[2]]] === "
     topVHi = Topology["VC111", {m1 -> 1, m2 -> 2, m3 -> 3}];
     tVHi = dotTargets[topVHi, "VC111", 3, ToExpression[$ScriptCommandLine[[3]] /. {} -> 3]];
     table[topVHi, "VC111", tVHi,
-      {j["VC111", 1, 1, 1], j["VC111", 1, 1, 0], j["VC111", 1, 0, 1], j["VC111", 0, 1, 1]}, $d, {},
+      {"j"["VC111", 1, 1, 1], "j"["VC111", 1, 1, 0], "j"["VC111", 1, 0, 1], "j"["VC111", 0, 1, 1]}, $d, {},
       "VC111 (m=1,2,3, 数值) — high dot"];
     Quit[],
     (* 默认全部 *)
-    table[topT, "tri0", {j["tri0", 2, 1, 1], j["tri0", 1, 2, 1], j["tri0", 3, 1, 1], j["tri0", 2, 2, 1]},
-      {j["tri0", 1, 1, 1], j["tri0", 1, 1, 0], j["tri0", 1, 0, 1]}, $d, {},
+    table[topT, "tri0", {"j"["tri0", 2, 1, 1], "j"["tri0", 1, 2, 1], "j"["tri0", 3, 1, 1], "j"["tri0", 2, 2, 1]},
+      {"j"["tri0", 1, 1, 1], "j"["tri0", 1, 1, 0], "j"["tri0", 1, 0, 1]}, $d, {},
       "tri0 (s3=0, M1=M2=1, 数值)"]]
 ];
 
 (* ===== B: VC111 不等质量, 数值 ===== *)
 topV = Topology["VC111", {m1 -> 1, m2 -> 2, m3 -> 3}];
-table[topV, "VC111", {j["VC111", 2, 1, 1], j["VC111", 1, 1, 2], j["VC111", 3, 1, 1]},
-  {j["VC111", 1, 1, 1], j["VC111", 1, 1, 0], j["VC111", 1, 0, 1], j["VC111", 0, 1, 1]}, $d, {},
+table[topV, "VC111", {"j"["VC111", 2, 1, 1], "j"["VC111", 1, 1, 2], "j"["VC111", 3, 1, 1]},
+  {"j"["VC111", 1, 1, 1], "j"["VC111", 1, 1, 0], "j"["VC111", 1, 0, 1], "j"["VC111", 0, 1, 1]}, $d, {},
   "VC111 (m=1,2,3, 数值)"];
 
 (* ===== C: bubEqual 符号运动学 (对照: 分母含 4m1-s) ===== *)
 topB = Topology["bubEqual"];
-table[topB, "bubEqual", {j["bubEqual", 1, 2]},
-  {j["bubEqual", 1, 1], j["bubEqual", 1, 0]}, $d, {},
+table[topB, "bubEqual", {"j"["bubEqual", 1, 2]},
+  {"j"["bubEqual", 1, 1], "j"["bubEqual", 1, 0]}, $d, {},
   "bubEqual (符号运动学 m1,s, 对照)"];
 
 Quit[];

@@ -20,10 +20,10 @@ dr = TimeConstrained[
     Direction -> "Raising", Method -> "Blade"],
   7200, $Aborted];
 If[dr === $Aborted, Print["TIMEOUT"]; Quit[]];
-If[!AssociationQ[dr] || !KeyExistsQ[dr, "CMatrix"],
+If[!AssociationQ[dr] || !KeyExistsQ[dr, "RaisingDRRMatrix"],
   Print["DRR failed: ", dr]; Quit[]];
 
-CM = dr["CMatrix"];
+CM = dr["RaisingDRRMatrix"];
 effM = dr["BladeMasters"];
 Print["CMatrix dims: ", Dimensions[CM]];
 Print["BladeMasters (output basis): ", cleanName /@ effM];

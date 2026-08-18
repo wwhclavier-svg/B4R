@@ -3,7 +3,7 @@
 (* 数据: sr212m0_drr_raising.mx ({CM, masters, effM, drR}) + 同 lowering *)
 (* 运动学: s = 3/2 (kin1); 第二点 s = 1 (kin2, 运动学无关性) *)
 Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
+$FIDevRoot = "/mnt/h/work/Projects/FIDev";
 Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
 Get["Common.wl"];   (* numRoots 等族级工具; fam/SetTopology 由本脚本下文覆盖 *)
 

@@ -7,7 +7,7 @@
   运行: wolframscript -script BladeDotPoles.wl
 *)
 Off[General::shdw];
-$FIDevRoot = AbsoluteFileName[FileNameJoin[{DirectoryName[$InputFileName], "..", "..", "FIDev"}]];
+$FIDevRoot = "/mnt/h/work/Projects/FIDev";
 Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
 Get[FileNameJoin[{DirectoryName[$InputFileName], "DimBootstrap.wl"}]];
 
@@ -30,7 +30,7 @@ dotTargets[top_, fam_, P_, maxDot_] := Module[{all, dot, nus},
     parts = Flatten[Permutations /@ IntegerPartitions[dot, {P}, Range[0, dot]], 1];
     Do[
       If[Max[parts[[k]]] <= dot,
-        AppendTo[all, j[fam, Sequence @@ (nus + parts[[k]])]]],
+        AppendTo[all, "j"[fam, Sequence @@ (nus + parts[[k]])]]],
       {k, Length[parts]}],
     {dot, 1, maxDot}];
   DeleteDuplicates[LaportaSort[all]]
@@ -69,13 +69,13 @@ analyze[top_, fam_, targets_, masters_, dMax_] := Module[
 
 (* ===== tri0: 无质量三角, s3=0 (M1=M2=1, M3=0) ===== *)
 topT = Topology["tri0", {M1 -> 1, M2 -> 1, M3 -> 0}];
-mT = {j["tri0", 1, 1, 1], j["tri0", 1, 1, 0], j["tri0", 1, 0, 1]};
+mT = {"j"["tri0", 1, 1, 1], "j"["tri0", 1, 1, 0], "j"["tri0", 1, 0, 1]};
 tT = dotTargets[topT, "tri0", 3, 2];
 analyze[topT, "tri0-s3=0", tT, mT, 6];
 
 (* ===== VC111: 2L 真空, 不等质量 m=1,2,3 ===== *)
 topV = Topology["VC111", {m1 -> 1, m2 -> 2, m3 -> 3}];
-mV = {j["VC111", 1, 1, 1], j["VC111", 1, 1, 0], j["VC111", 1, 0, 1], j["VC111", 0, 1, 1]};
+mV = {"j"["VC111", 1, 1, 1], "j"["VC111", 1, 1, 0], "j"["VC111", 1, 0, 1], "j"["VC111", 0, 1, 1]};
 tV = dotTargets[topV, "VC111", 3, 2];
 analyze[topV, "VC111-123", tV, mV, 6];
 

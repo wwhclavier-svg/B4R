@@ -1,7 +1,7 @@
 (* tri_detL_analysis.wl — TRI/tri0: det R vs det L, 高 dot 极点 {6,8,10} 归属检验 *)
 (* 2026-08-14: 用户假设 — detL=0 齐次解解释高 dot 约化系数; 判据: det L(d)=1/det R(d+2) *)
 Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
+$FIDevRoot = "/mnt/h/work/Projects/FIDev";
 Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
 
 normD = {x_Symbol /; SymbolName[x] === "d" :> d};
@@ -40,7 +40,7 @@ RegisterAllFamilies[];
 num0 = {m1 -> 0, m2 -> 0, m3 -> 0, M1 -> 1, M2 -> 2, M3 -> 0};
 top0 = Topology["TRI", num0];
 corners = Select[Tuples[{0,1},3], Total[#] >= 1 &];
-targs = j["TRI", Sequence @@ #] & /@ corners;
+targs = "j"["TRI", Sequence @@ #] & /@ corners;
 res0 = TimeConstrained[BladeReduce[top0, targs, "Numeric" -> num0], 1800, $Aborted];
 If[res0 === $Aborted || !AssociationQ[res0] || !KeyExistsQ[res0, "Rules"],
   Print["  tri0 master discovery FAILED"]; Quit[]];
@@ -49,13 +49,13 @@ Print["  tri0 masters (", Length[mast0], "): ", ToString /@ mast0];
 seeds0 = Rest /@ (List @@ # & /@ mast0);
 t0 = AbsoluteTime[];
 drR0 = TimeConstrained[DimensionalRecurrence[top0, "TRI", mast0, seeds0, Direction -> "Raising", Method -> "Blade"], 3600, $Aborted];
-If[drR0 === $Aborted || !AssociationQ[drR0] || !KeyExistsQ[drR0, "CMatrix"], Print["  tri0 raising FAILED"]; Quit[]];
-CM0 = drR0["CMatrix"] /. normD;
+If[drR0 === $Aborted || !AssociationQ[drR0] || !KeyExistsQ[drR0, "RaisingDRRMatrix"], Print["  tri0 raising FAILED"]; Quit[]];
+CM0 = drR0["RaisingDRRMatrix"] /. normD;
 Print["  tri0 raising dims: ", Dimensions[CM0], "  (elapsed ", Round[AbsoluteTime[] - t0], " s)"];
 t0 = AbsoluteTime[];
 drL0 = TimeConstrained[DimensionalRecurrence[top0, "TRI", mast0, seeds0, Direction -> "Lowering", Method -> "Blade"], 3600, $Aborted];
-If[drL0 === $Aborted || !AssociationQ[drL0] || !KeyExistsQ[drL0, "CMatrix"], Print["  tri0 lowering FAILED"]; Quit[]];
-LM0 = drL0["CMatrix"] /. normD;
+If[drL0 === $Aborted || !AssociationQ[drL0] || !KeyExistsQ[drL0, "LoweringDRRMatrix"], Print["  tri0 lowering FAILED"]; Quit[]];
+LM0 = drL0["LoweringDRRMatrix"] /. normD;
 Print["  tri0 lowering dims: ", Dimensions[LM0], "  (elapsed ", Round[AbsoluteTime[] - t0], " s)"];
 If[Length[CM0] == Length[LM0] && Length[CM0] == Length[mast0],
   cm0 = CM0 /. num0; lm0 = LM0 /. num0;

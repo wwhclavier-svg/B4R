@@ -3,7 +3,7 @@
    (2) 无质量蝌蚪 scaleless=0 -> 单主积分 {j[1,1]}; (3) 目标 j[1,2] 在 d=2,4 均有极点
    (情况 B: 目标极点阶数 N_J>0)。全解析闭式 (Γ 函数)。 *)
 Off[General::shdw];
-$FIDevRoot = AbsoluteFileName[FileNameJoin[{DirectoryName[$InputFileName], "..", "..", "FIDev"}]];
+$FIDevRoot = "/mnt/h/work/Projects/FIDev";
 Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
 Get[FileNameJoin[{DirectoryName[$InputFileName], "DimBootstrap.wl"}]];
 Get[FileNameJoin[{DirectoryName[$InputFileName], "MatchingEngine.wl"}]];
@@ -18,9 +18,9 @@ seeds = IBPSeeds[{1, 1}, 2, 0];
 ibp = GenerateIBPSeeds[top, seeds];
 ibp = ZeroSectorFilter[ibp, PDList[top], SPRule[top], LoopMom[top], ExtMom[top]];
 ibp = TadpoleReduction[ibp, PDList[top], LoopMom[top], ExtMom[top]];
-red = Global`SymbolicReduceD[ibp, {j["bub0", 1, 2]}, {j["bub0", 1, 1], j["bub0", 1, 0], j["bub0", 0, 1]}];
+red = Global`SymbolicReduceD[ibp, {"j"["bub0", 1, 2]}, {"j"["bub0", 1, 1], "j"["bub0", 1, 0], "j"["bub0", 0, 1]}];
 Print["  reduction: ", red];
-cB = If[Length[red] > 0, Together[Coefficient[red[[1, 2]], j["bub0", 1, 1]]], $Failed];
+cB = If[Length[red] > 0, Together[Coefficient[red[[1, 2]], "j"["bub0", 1, 1]]], $Failed];
 Print["  c(d) = ", cB];
 
 (* 解析闭式 (归一化 1/(i pi^{d/2})) *)
@@ -59,9 +59,9 @@ ck["j12 simple pole at d=2,4 (order 1)", {o122, o124} == {1, 1}];
 
 (* 构造 Laurent DB (B1 schema) *)
 coefs[series_, ord_] := Table[N[Coefficient[series, e, k]], {k, -ord, 0}];
-db = B4R`MatchingEngine`NewLaurentDB["bub0", {s -> 1}, {j["bub0", 1, 1]}];
-db = B4R`MatchingEngine`LaurentDBAddPole[db, 4, j["bub0", 1, 1], 1, coefs[s114, 1]];
-db = B4R`MatchingEngine`LaurentDBAddPole[db, 2, j["bub0", 1, 1], 1, coefs[s112, 1]];
+db = B4R`MatchingEngine`NewLaurentDB["bub0", {s -> 1}, {"j"["bub0", 1, 1]}];
+db = B4R`MatchingEngine`LaurentDBAddPole[db, 4, "j"["bub0", 1, 1], 1, coefs[s114, 1]];
+db = B4R`MatchingEngine`LaurentDBAddPole[db, 2, "j"["bub0", 1, 1], 1, coefs[s112, 1]];
 Do[db = B4R`MatchingEngine`LaurentDBAddPoint[db, d0, {N[j11[d0]]}], {d0, {5, 7, 9}}];
 Print["  Laurent DB built (d*=2,4 + points 5,7,9)"];
 

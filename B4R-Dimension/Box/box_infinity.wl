@@ -5,18 +5,18 @@ Get["oneloop_Box_drr.mx"];
 Get["box_rules.mx"];
 If[FileExistsQ["box_rules_drr.mx"],
   Get["box_rules_drr.mx"];
-  rulesFamsB = Select[DeleteDuplicates[Cases[rulesB, j[fn_String, ___] :> fn, Infinity]],
+  rulesFamsB = Select[DeleteDuplicates[Cases[rulesB, "j"[fn_String, ___] :> fn, Infinity]],
     StringMatchQ[#, "FIIBP" ~~ __] &];
-  remapB = {j[fn_String, inds__] /; MemberQ[rulesFamsB, fn] :> j[drrFam, inds]};
+  remapB = {"j"[fn_String, inds__] /; MemberQ[rulesFamsB, fn] :> "j"[drrFam, inds]};
   rulesA = Join[rulesA, Association[# -> (rulesB[#] /. remapB) & /@ Keys[rulesB]]]];
 
 CMd = CM /. normD;
 LMd = LM /. normD;
 n = Length[masters];
 drrFam = First[masters][[1]];
-rulesFams = Select[DeleteDuplicates[Cases[rulesA, j[fn_String, ___] :> fn, Infinity]],
+rulesFams = Select[DeleteDuplicates[Cases[rulesA, "j"[fn_String, ___] :> fn, Infinity]],
   StringMatchQ[#, "FIIBP" ~~ __] &];
-remap = {j[fn_String, inds__] /; MemberQ[rulesFams, fn] :> j[drrFam, inds]};
+remap = {"j"[fn_String, inds__] /; MemberQ[rulesFams, fn] :> "j"[drrFam, inds]};
 rulesA = Association[# -> (rulesA[#] /. remap) & /@ Keys[rulesA]];
 targInfo = Association[];
 Do[t = t0; nu = Rest[List @@ t];
@@ -69,7 +69,7 @@ Print["[3] 约化系数在 kappa 空间: 零点/极点与无穷远行为"];
 Print["=================================================================="];
 Print["c(nu,i)(1/kappa) ~ (领先系数)/kappa^dot;  kappa 零点 = d 零点的倒数"];
 Print["--- 整数 d 零点扫描: 每个目标每个分量在 s in {0..10} 的取值 ---"];
-intZeros[nu_] := Module[{t = j["BOX", Sequence @@ nu], cv, tab},
+intZeros[nu_] := Module[{t = "j"["BOX", Sequence @@ nu], cv, tab},
   cv = coeffVec[t];
   tab = {};
   Do[s = s0;
@@ -109,7 +109,7 @@ Do[s = s0;
 Print["\n=================================================================="];
 Print["[4] 领先系数向量 L_nu (d^dot 项系数) 与斜率矩阵的递推"];
 Print["=================================================================="];
-leadVec[nu_] := Module[{t = j["BOX", Sequence @@ nu], cv},
+leadVec[nu_] := Module[{t = "j"["BOX", Sequence @@ nu], cv},
   cv = coeffVec[t];
   Table[If[cv[[i]] === 0, 0, Coefficient[cv[[i]], d, Total[nu] - 4]], {i, n}]];
 checkLead[nu_] := Module[{ok, lhs, rhs},
@@ -118,7 +118,7 @@ checkLead[nu_] := Module[{ok, lhs, rhs},
   Simplify[Map[Together, lhs - rhs, {1}]] === ConstantArray[0, n]];
 Do[nu = nv;
   Print["nu=", ToString[nu], ": B^T L_nu = -Sum_a nu_a L_{nu+e_a} ? ",
-    If[AllTrue[Range[4], KeyExistsQ[rulesA, j["BOX", Sequence @@ (nu + UnitVector[4, #])]] &],
+    If[AllTrue[Range[4], KeyExistsQ[rulesA, "j"["BOX", Sequence @@ (nu + UnitVector[4, #])]] &],
       checkLead[nu], "(伙伴缺失)"]],
   {nv, {{2,1,1,1}, {2,2,1,1}, {3,1,1,1}, {2,2,2,1}, {2,2,2,2}, {3,3,1,1}}}];
 Print["\n领先系数向量示例 (dot1, 支撑与符号):"];

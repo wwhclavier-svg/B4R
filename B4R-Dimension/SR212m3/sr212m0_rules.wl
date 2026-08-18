@@ -1,7 +1,7 @@
 (* sr212m0_rules.wl — 无质量 SR212 约化规则: corner + dot<=4 目标 *)
 (* 输出: sr212m0_rules.mx ({rulesA, masters, targetsAll}) *)
 Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
+$FIDevRoot = "/mnt/h/work/Projects/FIDev";
 Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
 
 SetTopology["SR212m0", Association[
@@ -25,7 +25,7 @@ Do[dot = dk;
 (* 直接构造: 所有指标 >=1 且 Total[inds]-5 <= dotMax 的目标 *)
 dotMax = 4;
 targetsAll = Select[
-  Flatten[Table[j[fam, Sequence @@ i], {i, Tuples[Range[1, 5], 5]}]],
+  Flatten[Table["j"[fam, Sequence @@ i], {i, Tuples[Range[1, 5], 5]}]],
   Total[Rest[List @@ #]] - 5 <= dotMax &];
 Print["目标数 (dot<=4): ", Length[targetsAll]];
 

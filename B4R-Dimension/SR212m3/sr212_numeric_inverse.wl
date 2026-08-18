@@ -1,7 +1,7 @@
 (* 数值核对各对角块互逆 (msq=1, s=3/2, 多个 d 点) *)
 Get["Common.wl"];
 Get["sr212_lowering_drr.mx"];
-Ld = (LM /. FIDev`FIDRR`Private`d -> d) /. {msq -> 1, s -> 3/2};
+Ld = (LM /. "d" -> d) /. {msq -> 1, s -> 3/2};
 Get["sr212_raising_subgraph2.mx"];
 Cd = CdNew /. {msq -> 1, s -> 3/2};
 Cd[[1,1]] = (d - 2)^2/4;   (* 解析 tadpole^2 *)

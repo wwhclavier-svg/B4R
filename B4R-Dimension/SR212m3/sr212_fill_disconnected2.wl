@@ -27,7 +27,7 @@ Print["C[7,*] = ", Together[Cd[[7]]]];
 
 (* 读 lowering L, 代 msq=1,s=3/2 *)
 Get["sr212_lowering_drr.mx"];
-Ld = (LM /. FIDev`FIDRR`Private`d -> d) /. {msq -> 1, s -> 3/2};
+Ld = (LM /. "d" -> d) /. {msq -> 1, s -> 3/2};
 
 (* 互逆检查 *)
 Id = IdentityMatrix[8];

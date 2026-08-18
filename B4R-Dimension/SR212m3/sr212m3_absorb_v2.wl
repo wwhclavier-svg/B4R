@@ -5,8 +5,8 @@ Get["Common.wl"];
 
 
 
-masters = {j[fam,1,0,1,0,0], j[fam,1,1,1,0,0], j[fam,0,1,0,1,1], j[fam,0,1,-1,1,1],
-  j[fam,1,0,1,0,1], j[fam,1,-1,1,-1,1], j[fam,1,1,1,1,0], j[fam,1,1,1,1,1]};
+masters = {"j"[fam,1,0,1,0,0], "j"[fam,1,1,1,0,0], "j"[fam,0,1,0,1,1], "j"[fam,0,1,-1,1,1],
+  "j"[fam,1,0,1,0,1], "j"[fam,1,-1,1,-1,1], "j"[fam,1,1,1,1,0], "j"[fam,1,1,1,1,1]};
 
 normD = {x_Symbol /; SymbolName[x] === "d" :> d};
 
@@ -48,7 +48,7 @@ Print["### [C] absorption at kin {1,3/2} ###"];
 Get["sr212_3m_highrank.mx"];  (* {rulesA, masters, targets, effM} *)
 hr = rulesA; Clear[rulesA, mast, targets];
 cmk = CM /. kinH;
-coeff8[nu_List] := Module[{tgt = j[fam, Sequence @@ nu], pos, expr},
+coeff8[nu_List] := Module[{tgt = "j"[fam, Sequence @@ nu], pos, expr},
   pos = First[FirstPosition[masters, tgt, {0}]];
   If[pos > 0, Return[UnitVector[8, pos]]];
   If[!KeyExistsQ[hr, tgt], Return[$Missing[nu]]];

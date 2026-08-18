@@ -1,7 +1,7 @@
 (* ASCII probe v2: Blade on 1-loop Box family, Blade-native kinematics
    scalar products given directly; p4 = -p1-p2-p3
 *)
-Get["/home/ykm/work-knowledge/Projects/blade/Blade.wl"];
+Get["/root/blade/Blade.wl"];
 Print["[probe] Blade loaded"];
 
 pd = {k1^2, (k1 - p1)^2, (k1 - p1 - p2)^2, (k1 + p4)^2};

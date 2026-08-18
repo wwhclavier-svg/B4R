@@ -8,7 +8,7 @@
    运行: 需先跑 build_tri_data.wl 生成 /tmp/tri_data.mx (WP20 一致求值); 本脚本内联
    WP40 Laurent 对数矩 (~8 min)。盲测试阈值: Tri 1e-6, Bub/Tad 1e-2。 *)
 Off[General::shdw];
-$FIDevRoot = AbsoluteFileName[FileNameJoin[{DirectoryName[$InputFileName], "..", "..", "FIDev"}]];
+$FIDevRoot = "/mnt/h/work/Projects/FIDev";
 Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
 Get[FileNameJoin[{DirectoryName[$InputFileName], "MatchingEngine.wl"}]];
 
@@ -57,13 +57,13 @@ If[FileExistsQ["/tmp/tri_final_laurent.mx"],
 Print["  WP40 Laurent ready (cached)"];
 
 db = B4R`MatchingEngine`NewLaurentDB["triEqual", {m -> 1, M1 -> 1, M2 -> 1, M3 -> 1},
-      {j["triEqual", 1, 1, 1], j["triEqual", 1, 1, 0], j["triEqual", 1, 0, 0]}];
-db = B4R`MatchingEngine`LaurentDBAddPole[db, 4, j["triEqual", 1, 1, 1], 0, tri4c];
-db = B4R`MatchingEngine`LaurentDBAddPole[db, 4, j["triEqual", 1, 1, 0], 1, bub4c];
-db = B4R`MatchingEngine`LaurentDBAddPole[db, 4, j["triEqual", 1, 0, 0], 1, tad4c];
-db = B4R`MatchingEngine`LaurentDBAddPole[db, 2, j["triEqual", 1, 1, 1], 0, tri2c];
-db = B4R`MatchingEngine`LaurentDBAddPole[db, 2, j["triEqual", 1, 1, 0], 0, bub2c];
-db = B4R`MatchingEngine`LaurentDBAddPole[db, 2, j["triEqual", 1, 0, 0], 1, tad2c];
+      {"j"["triEqual", 1, 1, 1], "j"["triEqual", 1, 1, 0], "j"["triEqual", 1, 0, 0]}];
+db = B4R`MatchingEngine`LaurentDBAddPole[db, 4, "j"["triEqual", 1, 1, 1], 0, tri4c];
+db = B4R`MatchingEngine`LaurentDBAddPole[db, 4, "j"["triEqual", 1, 1, 0], 1, bub4c];
+db = B4R`MatchingEngine`LaurentDBAddPole[db, 4, "j"["triEqual", 1, 0, 0], 1, tad4c];
+db = B4R`MatchingEngine`LaurentDBAddPole[db, 2, "j"["triEqual", 1, 1, 1], 0, tri2c];
+db = B4R`MatchingEngine`LaurentDBAddPole[db, 2, "j"["triEqual", 1, 1, 0], 0, bub2c];
+db = B4R`MatchingEngine`LaurentDBAddPole[db, 2, "j"["triEqual", 1, 0, 0], 1, tad2c];
 pts = {5, 7, 9, 11, 13, 15, 17, 19};
 Do[db = B4R`MatchingEngine`LaurentDBAddPoint[db, d0,
      {data[{"tri", d0}], data[{"bub", d0}], data[{"tad", d0}]}], {d0, pts}];

@@ -1,6 +1,6 @@
 (* 诊断: 指定 masters vs 自动 masters 路径的规则差异 *)
 Off[General::shdw];
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
+$FIDevRoot = "/mnt/h/work/Projects/FIDev";
 Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
 SetTopology["SR212m3", Association[
   "Label" -> "2L2P", "Loop" -> {l1, l2}, "Leg" -> {p},
@@ -12,8 +12,8 @@ top = Topology["SR212m3"];
 corners = Select[Tuples[{0, 1}, 5], Total[#] >= 1 &];
 dot1 = DeleteDuplicates[Flatten[Table[
   If[c[[i]] == 1, ReplacePart[c, i -> 2], Nothing], {c, corners}, {i, 5}], 1]];
-targets = Map[j[fam, Sequence @@ #] &, Join[corners, dot1]];
-masters8 = Map[j[fam, Sequence @@ #] &,
+targets = Map["j"[fam, Sequence @@ #] &, Join[corners, dot1]];
+masters8 = Map["j"[fam, Sequence @@ #] &,
   {{1,0,1,0,0},{1,1,1,0,0},{0,1,0,1,1},{0,1,-1,1,1},{1,0,1,0,1},{1,-1,1,-1,1},{1,1,1,1,0},{1,1,1,1,1}}];
 (* 指定 masters 路径 *)
 res1 = BladeReduce[top, targets, masters8, "Numeric" -> kin];

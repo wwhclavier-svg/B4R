@@ -8,14 +8,14 @@ kinerep = {SProd[p, p] -> s};
 krep = Join[BaikovTrans[dlist /. kinerep][[2]], kinerep];
 Pstd = GramDet[{l1, l2, p}] /. krep // Expand;
 
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
+$FIDevRoot = "/mnt/h/work/Projects/FIDev";
 Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
 SetTopology["SR212m3", Association[
   "Label" -> "2L2P", "Loop" -> {l1, l2}, "Leg" -> {p},
   "Propagators" -> {l1^2 - msq, (l1 + p)^2, l2^2 - msq, (l2 + p)^2, (l1 + l2 + p)^2 - msq},
   "MomCons" -> {}, "Replacements" -> {p^2 -> s}, "Top" -> {1, 0, 1, 0, 1}
 ]];
-PFIDev = BaikovPolynomial[Topology["SR212m3"]] /. FIDev`FIRep`Private`z[i_] :> Subscript[x, i];
+PFIDev = BaikovPolynomial[Topology["SR212m3"]] /. "z"[i_] :> Subscript[x, i];
 
 (* 数值对比: 随机代入 msq, s, x1..x5 *)
 vals = {msq -> 1, s -> 3/2, Subscript[x,1]->1.3, Subscript[x,2]->-0.7, Subscript[x,3]->0.5, Subscript[x,4]->2.1, Subscript[x,5]->-1.9};

@@ -22,7 +22,7 @@ SetTopology["SR212m3", Association[
 ]];
 
 
-cleanName[m_j] := j["SR212m3", Sequence @@ Drop[List @@ m, 1]];
+cleanName[m_ /; Head[m] === "j"] := "j"["SR212m3", Sequence @@ Drop[List @@ m, 1]];
 
 (* 生成 targets: dot = (n1-1)+(n3-1)+(n5-1), rank = |n2|+|n4| *)
 (* 约束: dot <= 2, rank 1..3 (dot=0) / 1..2 (dot=1,2), n2,n4 <= 0 *)
@@ -34,7 +34,7 @@ genTargets[] := Module[{list = {}, n1, n2, n3, n4, n5, dot, rank},
     If[rank < 1, Continue[]];
     If[rank > 3, Continue[]];
     If[dot >= 1 && rank > 2, Continue[]];
-    AppendTo[list, j["SR212m3", n1, n2, n3, n4, n5]],
+    AppendTo[list, "j"["SR212m3", n1, n2, n3, n4, n5]],
     {n1, 1, 3}, {n3, 1, 3}, {n5, 1, 3},
     {n2, -3, 0}, {n4, -3, 0}
   ];
@@ -45,9 +45,9 @@ targets = genTargets[];
 
 (* 显式 preferred masters (3 个) *)
 preferredMasters = {
-  j["SR212m3", 1, 0, 1, 0, 0],
-  j["SR212m3", 1, 0, 1, 0, 1],
-  j["SR212m3", 1, -1, 1, -1, 1]
+  "j"["SR212m3", 1, 0, 1, 0, 0],
+  "j"["SR212m3", 1, 0, 1, 0, 1],
+  "j"["SR212m3", 1, -1, 1, -1, 1]
 };
 
 Print["SR212m3 ISP targets (dot<=2, rank 1..3): ", Length[targets]];

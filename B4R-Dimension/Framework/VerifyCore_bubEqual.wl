@@ -23,7 +23,7 @@
     (3-master 基完整解: c1=(d-3)/(4m1-s), cT=(2-d)/((4m1-s)s), cT2=(d-2)/(2m1(4m1-s)s))
 *)
 Off[General::shdw];
-$FIDevRoot = AbsoluteFileName[FileNameJoin[{DirectoryName[$InputFileName], "..", "..", "FIDev"}]];
+$FIDevRoot = "/mnt/h/work/Projects/FIDev";
 Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
 Get[FileNameJoin[{DirectoryName[$InputFileName], "DimBootstrap.wl"}]];
 Get[FileNameJoin[{DirectoryName[$InputFileName], "MatchingEngine.wl"}]];
@@ -34,17 +34,17 @@ ck[t_, c_] := If[TrueQ[c], pass++; Print["  PASS: ", t], fail++; Print["  FAIL: 
 (* ============ Test A: 符号真解 (FIDev Native IBP) ============ *)
 Print["==== Test A: FIDev Native IBP — symbolic true solution ===="];
 top = Topology["bubEqual"];
-targets = {j["bubEqual", 1, 2]};
-masters3 = {j["bubEqual", 1, 1], j["bubEqual", 1, 0], j["bubEqual", 0, 1]};
+targets = {"j"["bubEqual", 1, 2]};
+masters3 = {"j"["bubEqual", 1, 1], "j"["bubEqual", 1, 0], "j"["bubEqual", 0, 1]};
 seeds = IBPSeeds[{1, 1}, 2, 0];
 ibp = GenerateIBPSeeds[top, seeds];
 ibp = ZeroSectorFilter[ibp, PDList[top], SPRule[top], LoopMom[top], ExtMom[top]];
 ibp = TadpoleReduction[ibp, PDList[top], LoopMom[top], ExtMom[top]];
 red3 = Global`SymbolicReduceD[ibp, targets, masters3];
 expr3 = red3[[1, 2]];
-c1s = Together[Coefficient[expr3, j["bubEqual", 1, 1]]];
-cTs = Together[Coefficient[expr3, j["bubEqual", 1, 0]]];
-cT2s = Together[Coefficient[expr3, j["bubEqual", 0, 1]]];
+c1s = Together[Coefficient[expr3, "j"["bubEqual", 1, 1]]];
+cTs = Together[Coefficient[expr3, "j"["bubEqual", 1, 0]]];
+cT2s = Together[Coefficient[expr3, "j"["bubEqual", 0, 1]]];
 Print["  c1 = ", c1s];
 Print["  cT = ", cTs];
 Print["  cT2 = ", cT2s];
@@ -67,7 +67,7 @@ Do[
 
 (* Laurent DB (B1 schema): 解析闭式 + 对数矩 NIntegrate *)
 db = B4R`MatchingEngine`NewLaurentDB["bubEqual", {m1 -> 1, s -> 1},
-      {j["bubEqual", 1, 1], j["bubEqual", 1, 0]}];
+      {"j"["bubEqual", 1, 1], "j"["bubEqual", 1, 0]}];
 g = EulerGamma;
 Mk1 = NIntegrate[Log[1 - x + x^2], {x, 0, 1}, WorkingPrecision -> 30];
 Mk2 = NIntegrate[Log[1 - x + x^2]^2, {x, 0, 1}, WorkingPrecision -> 30];
@@ -75,15 +75,15 @@ j11c4 = {1.0, -(g + Mk1), (g^2/2 + Pi^2/12) + g*Mk1 + Mk2/2};
 Tc4 = {N[Coefficient[Series[-Gamma[-1 + e], {e, 0, 2}], e, -1]],
        N[Coefficient[Series[-Gamma[-1 + e], {e, 0, 2}], e, 0]],
        N[Coefficient[Series[-Gamma[-1 + e], {e, 0, 2}], e, 1]]};
-db = B4R`MatchingEngine`LaurentDBAddPole[db, 4, j["bubEqual", 1, 1], 1, j11c4];
-db = B4R`MatchingEngine`LaurentDBAddPole[db, 4, j["bubEqual", 1, 0], 1, Tc4];
+db = B4R`MatchingEngine`LaurentDBAddPole[db, 4, "j"["bubEqual", 1, 1], 1, j11c4];
+db = B4R`MatchingEngine`LaurentDBAddPole[db, 4, "j"["bubEqual", 1, 0], 1, Tc4];
 Nk0 = NIntegrate[1/(1 - x + x^2), {x, 0, 1}, WorkingPrecision -> 30];
 Nk1 = NIntegrate[Log[1 - x + x^2]/(1 - x + x^2), {x, 0, 1}, WorkingPrecision -> 30];
 j11c2 = {Nk0, -Nk1 - g*Nk0};
 Tc2 = {N[Coefficient[Series[-Gamma[e], {e, 0, 2}], e, -1]],
        N[Coefficient[Series[-Gamma[e], {e, 0, 2}], e, 0]]};
-db = B4R`MatchingEngine`LaurentDBAddPole[db, 2, j["bubEqual", 1, 1], 0, j11c2];
-db = B4R`MatchingEngine`LaurentDBAddPole[db, 2, j["bubEqual", 1, 0], 1, Tc2];
+db = B4R`MatchingEngine`LaurentDBAddPole[db, 2, "j"["bubEqual", 1, 1], 0, j11c2];
+db = B4R`MatchingEngine`LaurentDBAddPole[db, 2, "j"["bubEqual", 1, 0], 1, Tc2];
 Do[db = B4R`MatchingEngine`LaurentDBAddPoint[db, d0, {N[j11[d0]], N[tad[d0]]}],
    {d0, {5, 7, 9, 11}}];
 Print["  Laurent DB built (d*=2,4 + regular points 5,7,9,11)"];

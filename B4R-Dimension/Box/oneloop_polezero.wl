@@ -20,14 +20,14 @@ runFam[fam_, kin_, tgGen_] := Module[{top, masters, seeds, drR, CM, res, r6, tg6
   top = Topology[fam, kin];
   npd = Length[Propagators[top]];
   corners = Select[Tuples[{0, 1}, npd], Total[#] >= 1 &];
-  res = TimeConstrained[BladeReduce[top, j[fam, Sequence @@ #] & /@ corners, "Numeric" -> kin], 1800, $Aborted];
+  res = TimeConstrained[BladeReduce[top, "j"[fam, Sequence @@ #] & /@ corners, "Numeric" -> kin], 1800, $Aborted];
   If[res === $Aborted || !AssociationQ[res] || !KeyExistsQ[res, "Rules"], Print["  masters FAILED"]; Return[]];
   masters = res["Masters"];
   Print["  masters: ", Length[masters]];
   seeds = Rest /@ (List @@ # & /@ masters);
   drR = TimeConstrained[DimensionalRecurrence[top, fam, masters, seeds, Direction -> "Raising", Method -> "Blade"], 3600, $Aborted];
-  If[drR === $Aborted || !AssociationQ[drR] || !KeyExistsQ[drR, "CMatrix"], Print["  DRR FAILED"]; Return[]];
-  CM = drR["CMatrix"] /. normD;
+  If[drR === $Aborted || !AssociationQ[drR] || !KeyExistsQ[drR, "RaisingDRRMatrix"], Print["  DRR FAILED"]; Return[]];
+  CM = drR["RaisingDRRMatrix"] /. normD;
   cmk = CM /. kin;
   dtC = TimeConstrained[Together[Det[Map[Together, cmk, {2}]]], 600, $Aborted];
   If[dtC === $Aborted, Print["  det TIMEOUT"]; Return[]];
@@ -63,12 +63,12 @@ runFam[fam_, kin_, tgGen_] := Module[{top, masters, seeds, drR, CM, res, r6, tg6
 ];
 
 (* triEqual: 三角高 dot *)
-triTg[npd_] := j["triEqual", Sequence @@ #] & /@ {
+triTg[npd_] := "j"["triEqual", Sequence @@ #] & /@ {
   {2, 1, 1}, {1, 2, 1}, {1, 1, 2}, {3, 1, 1}, {2, 2, 1}, {1, 1, 3}, {4, 1, 1}, {1, 1, 4}};
 (* bubEqual: 泡泡高 dot *)
-bubTg[npd_] := j["bubEqual", Sequence @@ #] & /@ {{1, 2}, {1, 3}, {2, 1}, {3, 1}, {1, 4}, {4, 1}};
+bubTg[npd_] := "j"["bubEqual", Sequence @@ #] & /@ {{1, 2}, {1, 3}, {2, 1}, {3, 1}, {1, 4}, {4, 1}};
 (* BOX: 盒高 dot *)
-boxTg[npd_] := j["BOX", Sequence @@ #] & /@ {
+boxTg[npd_] := "j"["BOX", Sequence @@ #] & /@ {
   {2, 1, 1, 1}, {1, 2, 1, 1}, {1, 1, 1, 2}, {3, 1, 1, 1}, {2, 2, 1, 1}, {1, 1, 1, 3}};
 
 runFam["triEqual", {s -> 3, m1 -> 1}, triTg];

@@ -8,7 +8,7 @@ kinerep = {SProd[p, p] -> s};
 krep = Join[BaikovTrans[dlist /. kinerep][[2]], kinerep];
 Pstd = GramDet[{l1, l2, p}] /. krep // Expand;
 
-$FIDevRoot = "/home/ykm/work-knowledge/Projects/FIDev";
+$FIDevRoot = "/mnt/h/work/Projects/FIDev";
 Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
 SetTopology["SR212m3", Association[
   "Label" -> "2L2P", "Loop" -> {l1, l2}, "Leg" -> {p},
@@ -18,7 +18,7 @@ SetTopology["SR212m3", Association[
 PFIDev = BaikovPolynomial[Topology["SR212m3"]];
 
 (* 正确映射: FIDev Private z -> x *)
-PFIDevX = PFIDev /. FIDev`FIRep`Private`z[i_] :> Subscript[x, i];
+PFIDevX = PFIDev /. "z"[i_] :> Subscript[x, i];
 diff = Expand[Pstd - PFIDevX];
 Print["Pstd - PFIDev(映射后) 项数: ", Length[diff]];
 Print["一致? ", Simplify[diff === 0]];

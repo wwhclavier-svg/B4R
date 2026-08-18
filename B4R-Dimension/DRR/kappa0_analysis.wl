@@ -4,8 +4,8 @@ Get["Common.wl"];
 
 
 
-masters = {j[fam,1,0,1,0,0], j[fam,1,1,1,0,0], j[fam,0,1,0,1,1], j[fam,0,1,-1,1,1],
-  j[fam,1,0,1,0,1], j[fam,1,-1,1,-1,1], j[fam,1,1,1,1,0], j[fam,1,1,1,1,1]};
+masters = {"j"[fam,1,0,1,0,0], "j"[fam,1,1,1,0,0], "j"[fam,0,1,0,1,1], "j"[fam,0,1,-1,1,1],
+  "j"[fam,1,0,1,0,1], "j"[fam,1,-1,1,-1,1], "j"[fam,1,1,1,1,0], "j"[fam,1,1,1,1,1]};
 
 Get["../SR212m3/sr212m3_drr8_v2.mx"];      (* {CM, masters, effR, drR} *)
 Get["../SR212m3/sr212m3_lowering_v2.mx"];  (* {LM, masters, effL, drL} *)
@@ -30,7 +30,7 @@ Print["### [B] leading growth vector r of c (dot=3 target {4,0,1,-3,1}) ###"];
 Get["../SR212m3/sr212_3m_highdotrank.mx"];
 hr = rulesA; Clear[rulesA, mast, effM];
 nu0 = {4, 0, 1, -3, 1};
-c8 = Table[Together[Coefficient[hr[j[fam, Sequence @@ nu0]], m]], {m, masters}] /. kinH /. $d -> d;
+c8 = Table[Together[Coefficient[hr["j"[fam, Sequence @@ nu0]], m]], {m, masters}] /. kinH /. $d -> d;
 r = Table[Limit[c8[[i]]/d^3, d -> Infinity], {i, 8}];
 Print["  leading vector r (coeff of d^3): ", ToString[N[r, 6], InputForm]];
 Print["  ||r|| = ", Norm[r]];

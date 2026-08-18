@@ -145,7 +145,7 @@ $$c_{m_1}(d) = \frac{24506025552123403}{154710378620421120}
 
 ## 8. 管线精确复核（恒等式层）
 
-- **DRR 行构造 15/15 精确一致**：CMatrix 每行 = prefactor·Σ Tarasov 移位组合的约化
+- **DRR 行构造 15/15 精确一致**：DRRMatrix 每行 = prefactor·Σ Tarasov 移位组合的约化
   （`box_verify.wl` [A]）。
 - **Tarasov 恒等式**（U = x₁+x₂+x₃+x₄，Poch(ν, e_a) = ν_a，prefactor −1）：
   $$C(d)^{\mathsf T} c_\nu(d-2) = -\sum_a \nu_a\, c_{\nu+e_a}(d)$$

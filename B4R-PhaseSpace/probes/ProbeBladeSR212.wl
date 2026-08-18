@@ -3,7 +3,7 @@
    SR212-5m 的固定 targets 收敛测试给 6 masters (可疑: corner 被约化掉)。
    这里对无质量 SR212 用 Blade 判定。
 *)
-Get["/home/ykm/work-knowledge/Projects/blade/Blade.wl"];
+Get["/root/blade/Blade.wl"];
 
 pd = {l1^2, (l1 + p)^2, l2^2, (l2 + p)^2, (l1 + l2 + p)^2};
 lm = {l1, l2};

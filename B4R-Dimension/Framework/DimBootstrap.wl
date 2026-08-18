@@ -23,7 +23,7 @@ SymbolicReduceD[ibpEqs_List, targets_List, masters_List] := Module[{
     exprMap, pivotCol, k, expr, subExpr,
     missingTargets, unresolvable
 },
-    nonMasters = Complement[Union[Cases[ibpEqs, _j, Infinity], targets], masters];
+    nonMasters = Complement[Union[Cases[ibpEqs, "j"[___], Infinity], targets], masters];
     allInts = Join[nonMasters, masters];
     nn = Length[nonMasters]; nm = Length[masters]; ntotal = nn + nm;
     If[nn == 0, Return[Table[t -> t, {t, targets}]]];
@@ -187,7 +187,7 @@ VerifyReduction[ibpEqs_List, reductions_List] := Module[{eqs, res, resMax, numRu
 SectorBaseIntegrals[top_, ibpEqs_List] := Module[{
     pdList = PDList[top], allInts, fam, P, sectors, intIdx
 },
-    allInts = Union[Cases[ibpEqs, _j, Infinity]];
+    allInts = Union[Cases[ibpEqs, "j"[___], Infinity]];
     (* 从 IBP 系统中的第一个积分提取注册族名 (j["fam",...] → "fam") *)
     fam = allInts[[1, 1]];
     P = Length[pdList];
@@ -198,7 +198,7 @@ SectorBaseIntegrals[top_, ibpEqs_List] := Module[{
         ] & /@ allInts
     ];
     Sort[Table[
-        j[fam, Sequence @@ Table[If[MemberQ[sec, k], 1, 0], {k, P}]],
+        "j"[fam, Sequence @@ Table[If[MemberQ[sec, k], 1, 0], {k, P}]],
         {sec, sectors}
     ]]
 ];
@@ -249,7 +249,7 @@ VerifyDimBootstrap[top_, sector_List, rSeed_Integer, sSeed_Integer,
     res = VerifyReduction[ibpK, resolved];
 
     (* 候选极点集: 系统全部积分 *)
-    allF = LaportaSort@Union@Cases[ibpK, _j, Infinity];
+    allF = LaportaSort@Union@Cases[ibpK, "j"[___], Infinity];
     candidate = CandidateDimPoles[top, allF, $d, dMax];
 
     (* 实际极点: 所有系数 *)

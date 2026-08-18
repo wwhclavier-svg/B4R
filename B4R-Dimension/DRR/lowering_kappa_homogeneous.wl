@@ -5,8 +5,8 @@ Get["Common.wl"];
 
 
 
-masters = {j[fam,1,0,1,0,0], j[fam,1,1,1,0,0], j[fam,0,1,0,1,1], j[fam,0,1,-1,1,1],
-  j[fam,1,0,1,0,1], j[fam,1,-1,1,-1,1], j[fam,1,1,1,1,0], j[fam,1,1,1,1,1]};
+masters = {"j"[fam,1,0,1,0,0], "j"[fam,1,1,1,0,0], "j"[fam,0,1,0,1,1], "j"[fam,0,1,-1,1,1],
+  "j"[fam,1,0,1,0,1], "j"[fam,1,-1,1,-1,1], "j"[fam,1,1,1,1,0], "j"[fam,1,1,1,1,1]};
 
 Get["../SR212m3/sr212m3_lowering_v2.mx"];
 lmk = LM /. kinH;
@@ -26,7 +26,7 @@ Print["nullity(L0 - pref0 b0 I) = ", Length[NullSpace[eff]]];
 Print["nullity(L0) = ", Length[NullSpace[L0]]];
 
 leadVec[nu_List] := Module[{c8, dot},
-  c8 = Table[Together[Coefficient[hr[j[fam, Sequence @@ nu]], m]], {m, masters}] /. kinH /. $d -> d;
+  c8 = Table[Together[Coefficient[hr["j"[fam, Sequence @@ nu]], m]], {m, masters}] /. kinH /. $d -> d;
   dot = (nu[[1]] - 1) + (nu[[3]] - 1) + (nu[[5]] - 1);
   Table[Limit[c8[[i]]/d^dot, d -> Infinity], {i, 8}]
 ];
@@ -45,7 +45,7 @@ Print["### all targets: ||r.(L0-pref0 b0 I)|| vs ||r.L0|| ###"];
 stats = {};
 Do[
   nu = Rest[List @@ tg];
-  If[!KeyExistsQ[hr, j[fam, Sequence @@ nu]], Continue[]];
+  If[!KeyExistsQ[hr, "j"[fam, Sequence @@ nu]], Continue[]];
   r = leadVec[nu];
   If[Norm[r] < 10^-8, Continue[]];
   AppendTo[stats, {Norm[r . eff]/Norm[r], Norm[r . L0]/Norm[r]}],

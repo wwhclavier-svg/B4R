@@ -22,12 +22,12 @@ R = CM /. norm; Clear[CM];
 R[[1]] = UnitVector[8, 1] (d-2)^2/(4 msq^2);
 
 (* --- 主积分位置: 8-basis 中 j100→1, j101→5, j-1-11→6 --- *)
-m8 = {j["SR212m3",1,0,1,0,0], j["SR212m3",1,1,1,0,0], j["SR212m3",0,1,0,1,1], j["SR212m3",0,1,-1,1,1],
-      j["SR212m3",1,0,1,0,1], j["SR212m3",1,-1,1,-1,1], j["SR212m3",1,1,1,1,0], j["SR212m3",1,1,1,1,1]};
+m8 = {"j"["SR212m3",1,0,1,0,0], "j"["SR212m3",1,1,1,0,0], "j"["SR212m3",0,1,0,1,1], "j"["SR212m3",0,1,-1,1,1],
+      "j"["SR212m3",1,0,1,0,1], "j"["SR212m3",1,-1,1,-1,1], "j"["SR212m3",1,1,1,1,0], "j"["SR212m3",1,1,1,1,1]};
 posOf[m_] := First[FirstPosition[m8, m, 0]];
 
 (* 从 rules 构造 8 分量系数向量 (d 的函数) *)
-coeffVec[nu_List] := Module[{tgt = j["SR212m3", Sequence @@ nu], expr, v = ConstantArray[0, 8], src},
+coeffVec[nu_List] := Module[{tgt = "j"["SR212m3", Sequence @@ nu], expr, v = ConstantArray[0, 8], src},
   Which[KeyExistsQ[rules3, tgt], src = {rules3, mast3},
         KeyExistsQ[rules4, tgt], src = {rules4, mast4},
         True, Return[$Missing[nu]]];
@@ -39,7 +39,7 @@ coeffVec[nu_List] := Module[{tgt = j["SR212m3", Sequence @@ nu], expr, v = Const
 (* --- raising 移位及系数 (含 n_i 因子) --- *)
 {prefR, rulesR} = RaisingDRR[top];
 nu0 = {1, -3, 1, 0, 1};
-nSub = Table[Symbol["FIDev`FIDRR`Private`n"][i] -> nu0[[i]], {i, 5}];
+nSub = Table["n"[i] -> nu0[[i]], {i, 5}];
 terms = Table[
   kc = (mon[[1]] /. nSub) /. kin;   (* coefficient with n_i substituted *)
   sh = mon[[2]];

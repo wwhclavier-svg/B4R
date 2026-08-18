@@ -7,8 +7,8 @@ num = {m1 -> 1, m2 -> 4, m3 -> 2, m4 -> 5, m5 -> 3, s -> 3/2};
 top = Topology["SR212", num];
 
 fam = "SR212";
-targets = {j[fam, 1, -3, 1, 0, 1], j[fam, 1, 0, 1, -3, 1], j[fam, 1, -2, 1, -1, 1], j[fam, 1, -1, 1, -2, 1]};
-masters = {j[fam, 1, 0, 1, 0, 0], j[fam, 1, 0, 1, 0, 1], j[fam, 1, -1, 1, -1, 1]};
+targets = {"j"[fam, 1, -3, 1, 0, 1], "j"[fam, 1, 0, 1, -3, 1], "j"[fam, 1, -2, 1, -1, 1], "j"[fam, 1, -1, 1, -2, 1]};
+masters = {"j"[fam, 1, 0, 1, 0, 0], "j"[fam, 1, 0, 1, 0, 1], "j"[fam, 1, -1, 1, -1, 1]};
 
 res = BladeReduce[top, targets, masters, "Numeric" -> num];
 If[!AssociationQ[res] || !KeyExistsQ[res,"Rules"], Print["FAIL: ", res]; Quit[]];

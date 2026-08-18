@@ -3,11 +3,11 @@
                        + (1-2eps)/(eps s) j[1,1,1,1,0]
    FP 数值积分, s=-1 (欧氏), eps=2/5 (d=3.2, 收敛域内)。
 *)
-Get["/home/ykm/work-knowledge/Projects/FIDev/FIDev.wl"];
+Get["/mnt/h/work/Projects/FIDev/FIDev.wl"];
 RegisterAllFamilies[];
 top = Topology["SR212", {}];
 {U0, F0} = FPRepresentation[top];
-xx = FIDev`FIRep`Private`x;
+xx = "x";
 toZ = Table[xx[i] -> Symbol["z" <> ToString[i]], {i, 5}];
 {z1, z2, z3, z4, z5} = Table[Symbol["z" <> ToString[i]], {i, 5}];
 

@@ -3,7 +3,7 @@
 
 Module[{$FIDevRoot, $BootstrapRoot, testDir},
   testDir = DirectoryName[$InputFileName];
-  $FIDevRoot = AbsoluteFileName[FileNameJoin[{testDir, "..", "..", "..", "FIDev"}]];
+  $FIDevRoot = "/mnt/h/work/Projects/FIDev";
   $BootstrapRoot = FileNameJoin[{testDir, "..", "src"}];
   Get[FileNameJoin[{$FIDevRoot, "FIDev.wl"}]];
   Get[FileNameJoin[{$BootstrapRoot, "BootstrapPhaseSpace.wl"}]];
@@ -36,7 +36,7 @@ SymbolicDE[top_, param_, master_, seedsR_ : 2, seedsS_ : 0] := Module[{
             Sum[
                 If[pdDeriv[[a]] =!= 0,
                     -idxList[[a+1]] * pdDeriv[[a]] *
-                        j[fam, Sequence @@ (Rest[idxList] + UnitVector[npr, a])],
+                        "j"[fam, Sequence @@ (Rest[idxList] + UnitVector[npr, a])],
                     0
                 ],
                 {a, npr}
@@ -44,11 +44,11 @@ SymbolicDE[top_, param_, master_, seedsR_ : 2, seedsS_ : 0] := Module[{
         ],
         {i, nm}
     ];
-    shiftedInts = Union[Cases[derivExprs, _j, Infinity]];
+    shiftedInts = Union[Cases[derivExprs, "j"[___], Infinity]];
 
     (* 符号约化: 将位移积分约化到主积分 *)
     nonMasters = Complement[
-        Union[Cases[ibp, _j, Infinity], shiftedInts],
+        Union[Cases[ibp, "j"[___], Infinity], shiftedInts],
         master
     ];
     allInts = Join[nonMasters, master];
@@ -95,8 +95,8 @@ SymbolicDE[top_, param_, master_, seedsR_ : 2, seedsS_ : 0] := Module[{
     Do[
         terms = If[Head[derivExprs[[i]]] === Plus, List @@ derivExprs[[i]], {derivExprs[[i]]}];
         Do[
-            coeff = If[Head[term] === Times, term /. j[__] -> 1, 1];
-            shiftedInt = Cases[term, _j, Infinity];
+            coeff = If[Head[term] === Times, term /. "j"[__] -> 1, 1];
+            shiftedInt = Cases[term, "j"[___], Infinity];
             If[shiftedInt === {}, Continue[]];
             shiftedInt = shiftedInt[[1]];
             reduced = redRules[shiftedInt];
@@ -104,8 +104,8 @@ SymbolicDE[top_, param_, master_, seedsR_ : 2, seedsS_ : 0] := Module[{
             rterms = If[Head[reduced] === Plus, List @@ reduced, {reduced}];
             Do[
                 If[Head[rt] === Times,
-                    c = rt /. j[__] -> 1;
-                    masterInReduced = Cases[rt, _j, Infinity];
+                    c = rt /. "j"[__] -> 1;
+                    masterInReduced = Cases[rt, "j"[___], Infinity];
                 ,
                     c = 1;
                     masterInReduced = {rt};
@@ -163,7 +163,7 @@ Print["VALIDATION 1: bub0 (1-loop massless bubble, d/ds)"];
 Print["========================================================="];
 
 top = Topology["bub0"];
-master = {j["bub0", 1, 1]};
+master = {"j"["bub0", 1, 1]};
 Print["Master: ", master];
 
 deSym = SymbolicDE[top, s, master, 2, 0];
@@ -204,7 +204,7 @@ Print["VALIDATION 2: bubEqual (equal-mass bubble, d/ds)"];
 Print["========================================================="];
 
 topE = Topology["bubEqual"];
-masterE = {j["bubEqual", 1, 1]};  (* 只追踪扇区积分 *)
+masterE = {"j"["bubEqual", 1, 1]};  (* 只追踪扇区积分 *)
 Print["Master (sector only): ", masterE];
 
 deSymE = SymbolicDE[topE, s, masterE, 3, 0];
@@ -246,7 +246,7 @@ ibpE = ZeroSectorFilter[ibpE, PDList[topE], SPRule[topE], LoopMom[topE], ExtMom[
 ibpE = TadpoleReduction[ibpE, PDList[topE], LoopMom[topE], ExtMom[topE]];
 
 (* 符号约化: j[1,2] → j[1,1] *)
-nonM = Complement[Union[Cases[ibpE, _j, Infinity], {j["bubEqual", 1, 2]}], masterE];
+nonM = Complement[Union[Cases[ibpE, "j"[___], Infinity], {"j"["bubEqual", 1, 2]}], masterE];
 allM = Join[nonM, masterE];
 {rhsM, matM} = CoefficientArrays[ibpE, allM];
 rrefM = RowReduce[Join[matM, Transpose[{rhsM}], 2]];
@@ -275,7 +275,7 @@ Do[
 ];
 
 Print["Symbolic reduction:"];
-cRed = Together[exprMapM[j["bubEqual", 1, 2]] /. j["bubEqual", 1, 1] -> 1];
+cRed = Together[exprMapM["j"["bubEqual", 1, 2]] /. "j"["bubEqual", 1, 1] -> 1];
 Print["  j[1,2] = c_red(s) · j[1,1]"];
 Print["  c_red(s) = ", cRed];
 

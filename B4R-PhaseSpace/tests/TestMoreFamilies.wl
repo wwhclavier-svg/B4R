@@ -21,9 +21,9 @@ Get[FileNameJoin[{$B4RDir, "src", "BootstrapPhaseSpace.wl"}]];
 RegisterAllFamilies[];
 Print["[driver] libraries loaded."];
 
-(* 清除 Global` 遮蔽符号: FIDev 加载时子模块在 Global` 创建了 j, s 等,
+(* 清除 Global` 遮蔽符号: 历史原因 FIDev 加载时子模块曾在 Global` 创建 j, s 等,
    导致脚本代码中的 _j / s / m / msq 解析到 Global` 而与包内符号不匹配。
-   移除后 $ContextPath 上的 FIDev`FIIBP`j, FIDev`FIFam`s 等生效。 *)
+   2026-08-17: 积分头已改为字符串 "j", 不再有 j 遮蔽问题; 保留对其他符号的清理。 *)
 Scan[
     Function[nm,
         If[Names["FIDev`*`" <> nm] =!= {} &&

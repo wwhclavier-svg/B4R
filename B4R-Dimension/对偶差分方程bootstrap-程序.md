@@ -34,9 +34,9 @@ $r_{d_0,k}$ 为 22 维未知残量向量，$P_\nu(d)$ 为多项式部分（次�
 
 对偶方程 $c_\nu(d_0)\cdot R(d_0+2) = \sum_\alpha U_\alpha\,[\prod_a(\nu_a+\alpha_a-1)_{\alpha_a}]\,c_{\nu+\alpha}(d_0+2)$ 在每个候选极点 $d_0$ 做 Laurent 展开，逐阶匹配（最负阶起、从下至上）：
 
-$$\sum_k r_k \cdot R_{n-k}(d_0+2) = \sum_\alpha U_\alpha\, kc(\nu,\alpha)\, s_n^{(\alpha)}$$
+$$\sum_k r_k \cdot R_{n-k}(d_0+2) = \sum_\alpha U_\alpha\, (\nu)^{\alpha}\, s_n^{(\alpha)}$$
 
-实现上直接对 $E(d) = c_\nu(d)\cdot R(d+2) - \sum_\alpha U_\alpha kc\, c_{\nu+\alpha}(d+2)$ 在每个候选极点用 `SeriesCoefficient[E, {d, p, n}]` 提取逐阶系数并令其为零（避免全局 `Together`，稳健）。
+其中 $(\nu)^{\alpha} = \prod_a (\nu_a)^{\alpha_a}$（上升 Pochhammer 记号，$\alpha_a\in\{0,1\}$ 时与 Theory.md 的 $(\nu+\alpha-1)_{\alpha}$ 一致）。实现上直接对 $E(d) = c_\nu(d)\cdot R(d+2) - \sum_\alpha U_\alpha (\nu)^{\alpha}\, c_{\nu+\alpha}(d+2)$ 在每个候选极点用 `SeriesCoefficient[E, {d, p, n}]` 提取逐阶系数并令其为零（避免全局 `Together`，稳健）。
 
 ### Step 4 — 约束（含核约化）
 
