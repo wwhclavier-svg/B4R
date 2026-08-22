@@ -27,8 +27,8 @@
 
 ### 0.3 驱动层发现 (不改库)
 
-3. **Global` 遮蔽符号**: FIDev 加载时在 `Global`` 创建 `j`,`s` 等 → 脚本中的 `_j`/`s`
-   解析错误; 驱动加载库后 `Remove` 同名 Global` 符号。
+3. **``Global` `` 遮蔽符号**: FIDev 加载时在 ``Global` `` 创建 `j`,`s` 等 → 脚本中的 `_j`/`s`
+   解析错误; 驱动加载库后 `Remove` 同名 ``Global` `` 符号。
 4. **FindMasters 基方向**: 返回*非 pivot*变量; vars 需按 LaportaSort **降序**传入才得
    简单基。且单点有限域赋值对 Tri 严重低估秩 (给出 14–16 个假 masters) ——
    这是 Tri 在手装后端失败的根因; Blade 的 maximal-cut 主积分判定无此问题。

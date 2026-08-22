@@ -147,7 +147,7 @@ rank 1/2 全部无极点；dot≥1 的所有目标（即使 rank=2）也无极�
 
 `M_i(d-2) = Σ_j DRRMatrix[[i,j]] M_j(d)`，符号 `msq, s`。完整因子化结果在 `sr212_3m_drr8.txt`（数据 `sr212_3m_drr8.mx`）。
 
-结构要点（`d` = 文中的 `FIDev`Private`d`）：
+结构要点（`d` = 文中的 ``FIDev`Private`d``）：
 - 行 1（`M[1]=j100`）恒为零：tadpole² 的 raising 移位不产生可约化目标。
 - 行 2–4（bubble·tadpole 子扇区）只耦合自身子扇区，分母含 `(msq-s)^3`、`(d-4)`。
 - 行 5–6（sunrise topsector + 双 ISP）耦合 `M[1], M[5], M[6]`，分母含 `(msq-s)^2`, `(9msq-s)^2`, `msq`。

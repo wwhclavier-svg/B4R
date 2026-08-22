@@ -251,7 +251,7 @@ make -j4 && make install
 |------|------|------|
 | `fflowmlink.so cannot be loaded` | 旧库 Mathematica ABI 不匹配 | 从 GitHub 源码重新编译 |
 | 编译后仍失败 | **Mathematica 自带 GMP 与 FLINT 冲突** | `-DFFLOW_USE_FLINT=0`（FAQ 明确答案） |
-| `<<FiniteFlow\`` 加载旧版 | `/root/.Mathematica/Applications/FiniteFlow.m` 是旧版 | `cp` 新版覆盖 |
+| ``<<FiniteFlow` `` 加载旧版 | `/root/.Mathematica/Applications/FiniteFlow.m` 是旧版 | `cp` 新版覆盖 |
 
 ### 8.3 验证（TestFFWorking.wl, TestFFPrime.wl）
 - **FFSparseSolve**: 3×3 系统 → `{x -> -3a/5+b/5+c/5, ...}` 代入验证 True ✓
