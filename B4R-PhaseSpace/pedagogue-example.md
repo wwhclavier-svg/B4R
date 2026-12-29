@@ -342,7 +342,7 @@ $$\text{c 的极点集} \subseteq \text{T 的 Landau 集} \subseteq \text{族的
 
 ### 6.6 解析版 `TargetSingularity`（已实现，零数值求值）
 
-把 §6.2 的条件性约束落地为工具 `B4R`TargetSingularity``（`TargetSingularity.wl`）：
+把 §6.2 的条件性约束落地为工具 ``B4R`TargetSingularity``（`TargetSingularity.wl`）：
 **输入** `(pd, sprule, svar, s0, ν)`，**输出** `α_T`（`T ~ (s−s0)^{α_T}`），全程符号/缩放分析，不积分目标。
 
 **算法**（1-loop，F 对 s 线性，`F = F₀ − (s−s₀)F₁`）：
@@ -455,7 +455,7 @@ $$\dim V_a^{(m)} = \sum_{k\ge 1} \#\{i : \lambda_i \ge k - m\}\qquad(\text{截�
 
 ### 7.5 FIRep 接入与 DB313 评估（2026-08-11）
 
-**`TargetSingularity` 接入 FIRep**：新增 `"LoopMom"`/`"ExtMom"` 选项——提供后自动调用 `FIDev`Private`SymanzikPolynomials`（圈-边矩阵行列式法）构造**任意 L 圈**的 U,F（生成树和/1-tree 和），无需手写。验证：
+**`TargetSingularity` 接入 FIRep**：新增 `"LoopMom"`/`"ExtMom"` 选项——提供后自动调用 ``FIDev`Private`SymanzikPolynomials``（圈-边矩阵行列式法）构造**任意 L 圈**的 U,F（生成树和/1-tree 和），无需手写。验证：
 
 | 族 | 模式 | 结果 |
 |---|---|---|

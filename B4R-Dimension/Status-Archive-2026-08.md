@@ -314,8 +314,8 @@ A5 验证 VC111+Sun2LT                 │   B6 合成数据测试
 |------|------|
 | 状态 | **✅ 已验证** |
 | 安装位置 | `/root/.Mathematica/Applications/DREAM/` |
-| 版本 | DREAM v2.0r (2018-09-23)，依赖 Objects` v1.31 |
-| 加载测试 | `Get["DREAM\`"]` 成功，63 个导出符号 |
+| 版本 | DREAM v2.0r (2018-09-23)，依赖 ``Objects` `` v1.31 |
+| 加载测试 | ``Get["DREAM`"]`` 成功，63 个导出符号 |
 | 核心 API | `CreateMaster`, `CreateMasters`, `mEvaluate`, `mGetSolution`, `mSetDim`, `mSendRequests`, `FindSingularities`, `Asymptotics*`, `ConvergenceAccelerate`, `SummingFactor` |
 | 与 DRRMatrix 对接方式 | `CreateMasters[nameprefix, mat, var]` 接受矩阵递推 $M(\nu) = \mathrm{mat}(\nu)\cdot M(\nu+1)$，处理块对角分解、高阶递推、极点求和构造。我们的 DRRMatrix 通过 $M(d) = \mathrm{pref}(d)\cdot C(d)\cdot M(d+2)$ 乘 prefactor 后，做变量替换 $\nu=d/2$ 即可直接输入 |
 | 文档 | `/root/.Mathematica/Applications/DREAM/DREAM.nb` (Guide notebook) |

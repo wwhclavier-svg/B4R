@@ -133,7 +133,7 @@ laurent/kr/semi 缺 `R15.mx` 时程序报错并提示改用 clean 模式（FIDev
   对应模式。git 历史（提交 f655de3）保留全部原文件，可随时恢复。
 - clean 模式的 R/L 生成确为 FIDev 函数：`DimensionalRecurrence` 定义于
   `FIDev/FIDev/FIDRR/FIDRR.wl:370`（`Method->"Blade"` 走
-  `FIDev\`FIDRR\`BladeDimensionalRecurrence`）；`R22_fidev.mx`/`L22_fidev.mx`
+  ``FIDev`FIDRR`BladeDimensionalRecurrence``）；`R22_fidev.mx`/`L22_fidev.mx`
   即其 DumpSave 产物——缓存存在时直接读缓存，缺缓存才内联生成。
 - 统一程序共享加载/工具（uTerms、candPoles、leadM/absorbKer、coeffBlade/coeffSym），
   各模式逻辑与原独立脚本一致；semi 模式内部符号（r[nu,p,k,i]、pc[nu,j,i]）与其他
